@@ -1,0 +1,126 @@
+--- PAGE 1 ---
+NỀN TẢNG NODE.JS  •  Tài liệu học tập 
+NỀN TẢNG NODE.JS 
+VÀ PHÁT TRIỂN ỨNG DỤNG WEB 
+Tài liệu học tập • Tổng quan, HTTP API, Event Loop và thực hành 
+ 
+Mục tiêu học tập: Hiểu Node.js là gì, cách hoạt động của HTTP Server, req/res, phương thức 
+HTTP, cơ chế bất đồng bộ và cách bắt đầu xây dựng REST API. 
+1. Node.js là gì? 
+Node.js là môi trường chạy JavaScript ngoài trình duyệt, được xây dựng trên V8 JavaScript 
+Engine. Node.js thường được dùng để phát triển backend, HTTP API, ứng dụng realtime, công 
+cụ CLI và các dịch vụ mạng. 
+Các đặc điểm: mô hình lập trình hướng sự kiện; I/O bất đồng bộ, không chặn; hệ sinh thái 
+npm phong phú; phù hợp với nhiều ứng dụng có lưu lượng kết nối và I/O lớn. 
+
+--- PAGE 2 ---
+NỀN TẢNG NODE.JS  •  Tài liệu học tập 
+2. Kiến trúc ứng dụng Web 
+Luồng tổng quát: Client (trình duyệt) → HTTP Request → Node.js Server → xử lý nghiệp vụ 
+→ cơ sở dữ liệu hoặc dịch vụ khác → HTTP Response → Client. 
+• Client: gửi yêu cầu như GET /users hoặc POST /users. 
+• Server: nhận yêu cầu, xác thực, xử lý dữ liệu, gọi database và tạo phản hồi. 
+• Database: lưu trữ dữ liệu, ví dụ PostgreSQL hoặc MongoDB. 
+• Dịch vụ hỗ trợ: WebSocket cho realtime, cache, queue, email và dịch vụ thanh toán. 
+3. Tạo HTTP Server đầu tiên 
+const http = require("node:http"); 
+ 
+const server = http.createServer((req, res) => { 
+  res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" }); 
+  res.end("Hello Node.js!"); 
+}); 
+ 
+server.listen(3000, () => { 
+  console.log("Server running on port 3000"); 
+}); 
+ 
+Lưu thành app.js, chạy lệnh node app.js, sau đó truy cập http://localhost:3000. Hàm 
+createServer() đăng ký callback được gọi khi server nhận HTTP request; listen(3000) bắt đầu 
+lắng nghe trên cổng 3000. 
+4. Phân biệt req và res 
+Đối tượng Chức năng Thuộc tính / phương thức 
+tiêu biểu 
+req (Request) Thông tin từ client gửi tới req.method, req.url, 
+req.headers, sự kiện 
+data/end 
+res (Response) Kết quả server gửi về client res.statusCode, 
+res.setHeader(), 
+res.writeHead(), res.end() 
+ 
+Ví dụ: GET /users đi vào req.method và req.url. Server dùng res.statusCode = 200, đặt 
+Content-Type là application/json rồi gọi res.end(JSON.stringify(users)). 
+ 
+ 
+ 
+--- PAGE 3 ---
+NỀN TẢNG NODE.JS  •  Tài liệu học tập 
+5. HTTP Methods và REST API 
+Method Mục đích phổ biến Ví dụ endpoint 
+GET Lấy danh sách hoặc chi tiết GET /users 
+POST Tạo một tài nguyên POST /users 
+PUT Thay thế tài nguyên PUT /users/1 
+PATCH Cập nhật một phần PATCH /users/1 
+DELETE Xóa tài nguyên DELETE /users/1 
+ 
+Các status code thường dùng: 200 OK; 201 Created; 204 No Content; 400 Bad Request; 401 
+Unauthorized; 404 Not Found; 500 Internal Server Error. PUT và DELETE có tính idempotent 
+về hiệu ứng dự kiến; GET là phương thức safe. 
+6. Event Loop và Non-blocking I/O 
+JavaScript của Node.js thông thường chạy trên main thread. Khi khởi tạo tác vụ I/O bất đồng 
+bộ (ví dụ truy vấn cơ sở dữ liệu, mạng hoặc đọc tệp qua API bất đồng bộ), Node.js có thể 
+tiếp tục phục vụ công việc khác. Khi kết quả sẵn sàng, Event Loop điều phối callback hoặc 
+phần tiếp theo của Promise/await. 
+Hệ điều hành hỗ trợ nhiều thao tác I/O mạng; libuv cung cấp Event Loop và một thread pool 
+cho một số loại tác vụ (như một số thao tác file system, DNS, crypto). Vì vậy Node.js không 
+cần tạo một JavaScript thread riêng cho từng request. 
+6.1. Blocking và non-blocking 
+// Blocking: chiếm main thread gần 3 giây 
+const start = Date.now(); 
+while (Date.now() - start < 3000) {} 
+ 
+// Non-blocking: đăng ký timer, không chiếm main thread trong lúc chờ 
+setTimeout(() => console.log("Timer completed"), 3000); 
+ 
+Timer chỉ minh họa việc không chặn khi chờ, không phải một thao tác I/O thật. Nếu callback 
+làm tính toán CPU nặng, Event Loop vẫn bị chặn. Với CPU-intensive workload, cân nhắc 
+worker_threads, tiến trình riêng hoặc hệ thống job queue. 
+6.2. Thứ tự chạy mã 
+console.log("1. Start"); 
+setTimeout(() => console.log("4. Timeout"), 0); 
+Promise.resolve().then(() => console.log("3. Promise")); 
+console.log("2. End"); 
+ 
+--- PAGE 4 ---
+NỀN TẢNG NODE.JS  •  Tài liệu học tập 
+Thứ tự thường thấy: 1. Start → 2. End → 3. Promise → 4. Timeout. JavaScript đồng bộ chạy 
+trước; Promise microtask được xử lý trước callback timer ở tình huống minh họa này. 
+7. Xây dựng REST API đơn giản 
+const http = require("node:http"); 
+let users = [{ id: 1, name: "An" }, { id: 2, name: "Bình" }]; 
+ 
+const server = http.createServer((req, res) => { 
+  res.setHeader("Content-Type", "application/json; charset=utf-8"); 
+  if (req.method === "GET" && req.url === "/users") { 
+    res.statusCode = 200; 
+    return res.end(JSON.stringify(users)); 
+  } 
+  res.statusCode = 404; 
+  res.end(JSON.stringify({ message: "Không tìm thấy API" })); 
+}); 
+server.listen(3000); 
+ 
+Đây là API đọc dữ liệu tối giản. Để hỗ trợ POST/PUT, cần đọc và giới hạn request body, parse 
+JSON có xử lý lỗi, kiểm tra đầu vào, quản lý ID và kết nối database. Với ứng dụng thực tế có 
+thể sử dụng Express.js hoặc Fastify. 
+8. Hệ sinh thái và công nghệ đi kèm 
+Công nghệ Vai trò 
+Express.js Framework xây dựng API và middleware 
+MongoDB Cơ sở dữ liệu tài liệu (NoSQL) 
+PostgreSQL Cơ sở dữ liệu quan hệ 
+Socket.IO / WebSocket Giao tiếp realtime 
+Docker Đóng gói và triển khai ứng dụng 
+npm Quản lý các package JavaScript 
+9. Tóm tắt 
+Node.js là lựa chọn mạnh để xây dựng backend/API và ứng dụng realtime nhờ JavaScript, lập 
+trình hướng sự kiện và kh ả năng xử lý I/O không ch ặn. Cần hiểu rõ HTTP, Event Loop, b ất 
+đồng bộ, kiểm tra dữ liệu và thiết kế API để xây dựng ứng dụng Web đáng tin cậy. 

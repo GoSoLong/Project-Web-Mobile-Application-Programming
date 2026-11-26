@@ -1,0 +1,228 @@
+THỰC HÀNH 1
+Hello Web
+Tạo và chạy trang HTML đầu tiên
+Họ và tên
+........................................
+Mã sinh viên
+........................................
+Nhóm/Lớp
+........................................
+Ngày thực hành
+........................................
+✓
+Sản phẩm cuối bài: 
+Một thư mục hello-web chứa index.html chạy được bằng Live Server; sinh viên xác định đúng phần tử h1 trong cây DOM và kiểm tra nội dung bằng Console.
+1  Mục tiêu học tập
+☐ 
+Tạo đúng cấu trúc tối thiểu của một tài liệu HTML5.
+☐ 
+Chạy trang HTML bằng Live Server hoặc mở trực tiếp trong trình duyệt.
+☐ 
+Phân biệt mã nguồn HTML với cây DOM mà trình duyệt xây dựng.
+☐ 
+Sử dụng DevTools để tìm, chọn và kiểm tra phần tử h1.
+2  Chuẩn bị
+Thành phần
+Yêu cầu
+Cách kiểm tra
+Visual Studio Code
+Bản Desktop trên Windows, macOS hoặc Linux
+Mở được thư mục dự án
+Trình duyệt
+Chrome hoặc Microsoft Edge
+Mở được DevTools bằng F12
+Live Server
+Live Server của Ritwick Dey
+Publisher: Ritwick Dey; ID: ritwickdey.LiveServer
+3  Quy trình thực hành
+Bước 1  Tạo thư mục dự án
+Tạo thư mục có tên hello-web. Trong VS Code, chọn File > Open Folder và mở đúng thư mục này.
+i
+Lưu ý: 
+Hãy mở cả thư mục dự án, không chỉ mở riêng một tệp. Live Server hoạt động ổn định hơn khi VS Code biết thư mục gốc của dự án.
+Bước 2  Tạo tệp index.html
+Trong vùng Explorer của VS Code, tạo tệp index.html tại thư mục gốc. Cấu trúc dự án lúc này:
+hello-web/
+└── index.html
+Bước 3  Nhập cấu trúc HTML5 tối thiểu
+Nhập chính xác nội dung sau rồi lưu bằng Ctrl + S:
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Web</title>
+</head>
+<body>
+  <h1>Xin chào Web!</h1>
+</body>
+</html>
+Giải thích nhanh cấu trúc
+Thành phần
+Vai trò
+<!DOCTYPE html>
+Khai báo tài liệu sử dụng chuẩn HTML5.
+<html lang="vi">
+Phần tử gốc và khai báo ngôn ngữ tiếng Việt.
+<head>
+Chứa siêu dữ liệu, mã hóa ký tự và tiêu đề tab.
+<body>
+Chứa nội dung hiển thị trên trang.
+<h1>
+Tiêu đề cấp cao nhất của nội dung trang.
+Bước 4  Chạy trang bằng Live Server
+Mở index.html và thực hiện một trong hai cách:
+Nhấn Go Live ở góc dưới bên phải VS Code.
+Nhấp chuột phải trong index.html và chọn Open with Live Server.
+Trình duyệt thường mở tại địa chỉ:
+http://127.0.0.1:5500/index.html
+✓
+Kết quả mong đợi: 
+Trang hiển thị dòng chữ lớn “Xin chào Web!”. Khi sửa nội dung và lưu tệp, trình duyệt tự tải lại.
+Bước 5  Quan sát phần tử h1 trong cây DOM
+Mở DevTools bằng F12 hoặc Ctrl + Shift + I, sau đó chọn tab Elements. Mở rộng lần lượt các nút html và body rồi chọn dòng h1.
+html
+├── head
+│   ├── meta
+│   ├── meta
+│   └── title
+└── body
+    └── h1  “Xin chào Web!”
+i
+Điểm cần hiểu: 
+Tab Elements đang hiển thị cây DOM. Khi nhấn vào <h1>Xin chào Web!</h1>, DevTools chỉ chọn và tô sáng phần tử; không mở thêm một cửa sổ “Cây DOM” riêng.
+Ba cách chọn đúng phần tử h1
+Cách
+Thao tác
+Dấu hiệu đúng
+Duyệt cây DOM
+Elements > html > body > h1
+Dòng h1 được chọn và nội dung trên trang được phủ màu.
+Bộ chọn phần tử
+Ctrl + Shift + C, rồi nhấp dòng chữ trên trang
+DevTools tự chuyển đến đúng h1.
+Tìm trong Elements
+Ctrl + F, nhập h1
+DevTools đánh dấu kết quả tìm thấy.
+Quan sát khi chọn h1
+☐ 
+Dòng <h1> trong tab Elements được tô sáng.
+☐ 
+Vùng chữ “Xin chào Web!” trên trang được đánh dấu bằng lớp màu.
+☐ 
+Khung bên phải hiển thị Styles, Computed và Layout.
+☐ 
+Di chuyển chuột lên dòng h1 để thấy kích thước vùng nội dung trên trang.
+Bước 6  Kiểm tra phần tử bằng Console
+Chọn tab Console, nhập từng lệnh và nhấn Enter:
+document.querySelector('h1')
+Kết quả mong đợi:
+<h1>Xin chào Web!</h1>
+Tiếp tục kiểm tra nội dung văn bản:
+document.querySelector('h1').textContent
+Kết quả mong đợi: 'Xin chào Web!'
+4  Xử lý lỗi thường gặp
+Hiện tượng
+Nguyên nhân có thể
+Cách xử lý
+Không thấy Go Live
+Extension chưa cài, bị vô hiệu hóa hoặc chỉ mở riêng tệp
+Cài Live Server của Ritwick Dey; mở File > Open Folder; khởi động lại VS Code.
+Trang trắng
+Chưa lưu tệp, sai tên hoặc nội dung nằm ngoài body
+Nhấn Ctrl + S; kiểm tra index.html và cấu trúc thẻ.
+Không thấy h1 trong Elements
+Các nút html/body đang thu gọn hoặc đang ở tab khác
+Chọn Elements; mở tam giác trước html và body; dùng Ctrl + F tìm h1.
+Nhấn h1 nhưng không có cây DOM mới
+Hiểu nhầm thao tác
+Cây DOM chính là cấu trúc đang có trong Elements; chọn h1 chỉ làm nổi bật phần tử.
+Console trả về null
+Trang hiện tại không chứa h1 hoặc chưa tải lại
+Kiểm tra đúng tab/trang; lưu tệp; tải lại rồi chạy lại lệnh.
+Thay đổi chưa xuất hiện
+Tệp chưa lưu hoặc Live Server chưa chạy
+Lưu bằng Ctrl + S; kiểm tra trạng thái Port: 5500 hoặc Go Live.
+5  Nhiệm vụ mở rộng
+Thực hiện lần lượt, lưu tệp sau mỗi thay đổi và quan sát Live Server tự tải lại:
+☐ 
+Đổi nội dung h1 thành “Tôi đang học HTML”.
+☐ 
+Thêm một đoạn văn: <p>
+H
+ọ
+c ph
+ầ
+n ET471
+1
+: L
+ậ
+p trình 
+Web và 
+Ứ
+ng d
+ụ
+ng di đ
+ộ
+ng
+.</p>.
+☐ 
+Thêm tiêu đề cấp hai: <h2>Mục tiêu học tập</h2>.
+☐ 
+Quan sát các phần tử mới trong cây DOM và xác định quan hệ cha, con, anh em.
+☐ 
+Trong Console, dùng document.querySelectorAll('h1, h2, p') để đếm các phần tử vừa tạo.
+6  Tiêu chí nghiệm thu
+TT
+Tiêu chí
+Điểm
+Kết quả
+1
+Đúng cấu trúc thư mục hello-web và tệp index.html
+1,5
+☐ Đạt  ☐ Chưa đạt
+2
+Mã HTML5 hợp lệ, có lang, charset, viewport, title và h1
+2,5
+☐ Đạt  ☐ Chưa đạt
+3
+Trang chạy bằng Live Server và hiển thị đúng nội dung
+2,0
+☐ Đạt  ☐ Chưa đạt
+4
+Tìm và chọn đúng h1 trong cây DOM của tab Elements
+2,0
+☐ Đạt  ☐ Chưa đạt
+5
+Kiểm tra thành công h1 và textContent bằng Console
+1,0
+☐ Đạt  ☐ Chưa đạt
+6
+Hoàn thành tối thiểu hai nhiệm vụ mở rộng
+1,0
+☐ Đạt  ☐ Chưa đạt
+7  Câu hỏi cuối bài
+1. HTML có vai trò gì trong một trang web?
+ 
+ 
+2. Khác biệt giữa mã nguồn HTML và cây DOM là gì?
+ 
+ 
+3. Vì sao tab Elements có thể hiển thị cấu trúc khác đôi chút so với tệp HTML ban đầu?
+ 
+ 
+4. document.querySelector('h1') trả về giá trị gì? Khi nào lệnh này trả về null?
+ 
+ 
+8  Bài nộp
+☐ 
+Nén thư mục hello-web thành hello-web_MSSV.zip.
+☐ 
+Ảnh chụp trang hiển thị “Xin chào Web!”.
+☐ 
+Ảnh chụp tab Elements đang chọn đúng phần tử h1.
+☐ 
+Ảnh chụp Console hiển thị kết quả của querySelector và textContent.
+✓
+Hoàn thành: 
+Sinh viên có thể giải thích được chuỗi xử lý: mã HTML → trình duyệt phân tích → tạo cây DOM → DevTools cho phép quan sát và kiểm tra DOM.

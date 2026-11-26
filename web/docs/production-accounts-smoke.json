@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "source": "dist served by Node backend; isolated in-memory SQLite",
+  "visited": [
+    "demo/overview",
+    "demo/live",
+    "demo/history",
+    "demo/sharing",
+    "demo/analytics",
+    "demo/notifications",
+    "demo/settings",
+    "account/overview",
+    "account/live",
+    "account/history",
+    "account/sharing",
+    "account/analytics",
+    "account/notifications",
+    "account/settings"
+  ],
+  "pageErrors": [],
+  "at": "2026-11-26T16:24:27.771Z"
+}

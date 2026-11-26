@@ -1,0 +1,233 @@
+--- PAGE 1 ---
+HTTP MINI LAB  •  Học liệu thực hành Client–Server  •  Phiên bản 1.0 
+ET4711. HỌC LIỆU THỰC HÀNH 
+MINI MESSAGE BOARD 
+Gửi và nhận thông điệp qua HTTP 
+MVP thực hành nguyên lý Client–Server | HTML + JavaScript + Node.js + Express 
+1. Mục tiêu 
+• Giải thích được nguyên lý trao đổi thông tin HTTP Request → Server → HTTP Response. 
+• Tự chạy được Web Server Node.js và giao diện Client trên localhost. 
+• Quan sát được GET, POST, JSON Payload, Status Code 200/201/400/404 bằng Chrome 
+DevTools. 
+• Biết dùng Terminal, VS Code, npm và tab Network để tìm lỗi. 
+2. Tiêu chí nghiệm thu toàn bài 
+Mã Tiêu chí PASS Bằng chứng 
+P1 Máy có Node.js/npm hoạt động Ảnh terminal: node -v, npm -v 
+P2 Server chạy tại localhost:3000 Ảnh terminal + trang web 
+P3 GET trả JSON, status 200 Network → Response 
+P4 POST hợp lệ trả 201 Network → Payload / Response 
+P5 POST rỗng trả 400 Network → Status 
+P6 Đường dẫn sai trả 404 Network → Status 
+P7 Giải thích mất dữ liệu khi restart Ghi nhận kết quả thử nghiệm 
+3. Mô hình trao đổi 
+Người dùng → trình duyệt (Client) → HTTP Request → Node.js/Express (Server) → lưu 
+mảng messages → HTTP Response (JSON + Status) → trình duyệt cập nhật danh sách. 
+Lưu ý: Server và Client có th ể cùng chạy trên m ột máy nhưng v ẫn là hai vai trò khác 
+nhau. Dữ liệu chỉ lưu trên RAM, không có database hoặc đăng nhập trong MVP. 
+4. Chuẩn bị công cụ 
+Công cụ Mục đích 
+Node.js LTS + npm Chạy server, quản lý package 
+Visual Studio Code Soạn mã nguồn 
+Chrome/Edge + DevTools Gửi request, xem Network 
+Terminal Tạo dự án và chạy lệnh 
+--- PAGE 2 ---
+HTTP MINI LAB  •  Học liệu thực hành Client–Server  •  Phiên bản 1.0 
+BƯỚC 1 — Kiểm tra môi trường 
+node -v 
+npm -v 
+ 
+CHECK PASS  ✓  Cả hai lệnh hiển thị số phiên bản, không báo “command not found”. 
+Cách kiểm tra: Mở Terminal, chạy từng lệnh và chụp màn hình. 
+Nếu chưa PASS: Cài Node.js LTS từ nodejs.org; đóng/mở lại terminal; kiểm tra PATH. 
+BƯỚC 2 — Tạo dự án và cài Express 
+mkdir http-mini-lab 
+cd http-mini-lab 
+npm init -y 
+npm install express 
+ 
+Tạo thư mục public và hai tệp server.js, public/index.html. Cấu trúc: 
+http-mini-lab/ 
+  ├── server.js 
+  ├── public/ 
+  │   └── index.html 
+  ├── package.json 
+  └── node_modules/ 
+ 
+CHECK PASS  ✓  Có package.json, node_modules và Express nằm trong dependencies. 
+Cách kiểm tra: Chạy npm ls express; mở Explorer của VS Code để đối chiếu thư mục. 
+Nếu chưa PASS: Đảm bảo đang ở http-mini-lab; chạy lại npm install express, đọc lỗi 
+mạng/quyền truy cập. 
+BƯỚC 3 — Lập trình HTTP Server (server.js) 
+const express = require("express"); 
+const path = require("node:path"); 
+const app = express(); 
+const PORT = 3000; 
+ 
+app.use(express.json()); 
+app.use((req, res, next) => { 
+  console.log(`${req.method} ${req.url}`); 
+  next(); 
+}); 
+app.use(express.static(path.join(__dirname, "public"))); 
+ 
+const messages = [{ id: 1, message: "Xin chào HTTP!" }]; 
+ 
+app.get("/api/messages", (req, res) => { 
+  res.status(200).json(messages); 
+}); 
+--- PAGE 3 ---
+HTTP MINI LAB  •  Học liệu thực hành Client–Server  •  Phiên bản 1.0 
+ 
+app.post("/api/messages", (req, res) => { 
+  const message = req.body?.message; 
+  if (typeof message !== "string" || !message.trim()) { 
+    return res.status(400).json({ error: "Thông điệp không hợp lệ" }); 
+  } 
+  const item = { id: messages.length + 1, message: message.trim() }; 
+  messages.push(item); 
+  res.status(201).json(item); 
+}); 
+ 
+app.listen(PORT, () => { 
+  console.log(`Server: http://localhost:${PORT}`); 
+}); 
+ 
+Chạy Server trong terminal tại thư mục dự án: 
+node server.js 
+ 
+CHECK PASS  ✓  Terminal hiển thị “Server: http://localhost:3000” và không thoát 
+ngay. 
+Cách kiểm tra: Mở http://localhost:3000/api/messages trong trình duyệt; thấy mảng 
+JSON có “Xin chào HTTP!”. 
+Nếu chưa PASS: Kiểm tra tên file, dấu ngoặc, đã npm install express; nếu cổng 3000 
+bận, dừng tiến trình khác hoặc đổi PORT. 
+BƯỚC 4 — Lập trình giao diện Client (public/index.html) 
+<!DOCTYPE html> 
+<html lang="vi"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>HTTP Mini Lab</title> 
+</head> 
+<body> 
+  <h1>HTTP Mini Lab</h1> 
+  <input id="message" placeholder="Nhập thông điệp"> 
+  <button onclick="sendMessage()">Gửi (POST)</button> 
+  <button onclick="loadMessages()">Tải (GET)</button> 
+  <ul id="list"></ul> 
+  <pre id="status"></pre> 
+  <script> 
+    const statusBox = document.getElementById("status"); 
+    async function loadMessages() { 
+      try { 
+        const response = await fetch("/api/messages"); 
+        if (!response.ok) throw new Error("GET thất bại"); 
+        const data = await response.json(); 
+        const list = document.getElementById("list"); 
+        list.replaceChildren(); 
+        for (const item of data) { 
+--- PAGE 4 ---
+HTTP MINI LAB  •  Học liệu thực hành Client–Server  •  Phiên bản 1.0 
+          const li = document.createElement("li"); 
+          li.textContent = item.message; 
+          list.appendChild(li); 
+        } 
+        statusBox.textContent = `GET → HTTP ${response.status}`; 
+      } catch (error) { statusBox.textContent = error.message; } 
+    } 
+    async function sendMessage() { 
+      const input = document.getElementById("message"); 
+      try { 
+        const response = await fetch("/api/messages", { 
+          method: "POST", 
+          headers: { "Content-Type": "application/json" }, 
+          body: JSON.stringify({ message: input.value }) 
+        }); 
+        const data = await response.json(); 
+        statusBox.textContent = `POST → HTTP ${response.status}`; 
+        if (!response.ok) { alert(data.error); return; } 
+        input.value = ""; 
+        await loadMessages(); 
+      } catch (error) { statusBox.textContent = error.message; } 
+    } 
+    loadMessages(); 
+  </script> 
+</body> 
+</html> 
+CHECK PASS  ✓  Trang hiển thị tiêu đề, ô nhập, nút GET/POST và danh sách mặc định. 
+Cách kiểm tra: Truy cập http://localhost:3000; mở Console (F12) và xác nhận không có 
+lỗi JavaScript. 
+Nếu chưa PASS: Chỉ mở bằng http://localhost:3000, không mở trực tiếp file://; kiểm tra 
+public/index.html và server đang chạy. 
+BƯỚC 5 — Quan sát GET bằng DevTools 
+F12 → Network → Fetch/XHR → nhấn “Tải (GET)” → chọn dòng messages. Xem Headers 
+(Request Method, Status Code), Response (mảng JSON). 
+CHECK PASS  ✓  GET /api/messages có HTTP 200; Response là mảng JSON. 
+Cách kiểm tra: Chụp màn hình Network thể hiện Method GET, Status 200, Response. 
+Nếu chưa PASS: Bật Preserve log khi cần; bỏ bộ lọc sai; refresh trang; xem 
+Console/Terminal. 
+BƯỚC 6 — Quan sát POST hợp lệ 
+Nhập “Hello Node.js” rồi nhấn Gửi (POST); trong Network chọn request POST tới 
+/api/messages. Quan sát Payload và Response. 
+Payload (minh họa): { "message": "Hello Node.js" } 
+Response (minh họa): { "id": 2, "message": "Hello Node.js" } 
+Status: 201 Created 
+--- PAGE 5 ---
+HTTP MINI LAB  •  Học liệu thực hành Client–Server  •  Phiên bản 1.0 
+CHECK PASS  ✓  POST nhận HTTP 201; Response có id và message; danh sách hiển thị 
+thông điệp mới. 
+Cách kiểm tra: Chụp màn hình Payload, Response, Status; kiểm tra log POST 
+/api/messages trên Terminal. 
+Nếu chưa PASS: Nếu 400, xác minh body JSON có thuộc tính message dạng chuỗi không 
+rỗng; kiểm tra Content-Type. 
+BƯỚC 7 — Kiểm tra dữ liệu lỗi và đường dẫn sai 
+A. Để trống ô nhập → Gửi (POST): Server phải trả 400 với {"error":"Thông điệp không 
+hợp lệ"}. B. Truy cập http://localhost:3000/api/khong-ton-tai: Server phải trả 404. 
+CHECK PASS  ✓  Tình huống A có status 400 và B có status 404. 
+Cách kiểm tra: Ghi lại mã trạng thái bằng Network và nội dung phản hồi. 
+Nếu chưa PASS: Nếu POST rỗng vẫn 201, xem lại điều kiện !message.trim(); nếu 404 
+không hiển thị, thử đường dẫn mới chính xác. 
+BƯỚC 8 — Kiểm chứng bộ nhớ tạm trên Server 
+Gửi 2 thông điệp mới. Tải lại trang (F5) → dữ liệu vẫn tồn tại vì Server còn chạy. Dừng 
+Node.js bằng Ctrl+C, chạy lại node server.js, tải lại → chỉ còn dữ liệu mặc định. 
+CHECK PASS  ✓  Sau F5 dữ liệu còn, sau restart Server dữ liệu trở về ban đầu. 
+Cách kiểm tra: Ghi nhận số thông điệp trước F5, sau F5, sau restart và giải thích sự khác 
+biệt. 
+Nếu chưa PASS: Nếu vẫn còn dữ liệu sau restart, xác minh đã dừng đúng tiến trình, đang 
+dùng đúng cổng và đúng mã nguồn. 
+5. Bảng nhật ký CHECK PASS (sinh viên tự điền) 
+Bước PASS (✓) Bằng chứng / lỗi nếu FAIL 
+1 ☐ ............................................. 
+2 ☐ ............................................. 
+3 ☐ ............................................. 
+4 ☐ ............................................. 
+5 ☐ ............................................. 
+6 ☐ ............................................. 
+7 ☐ ............................................. 
+8 ☐ ............................................. 
+ 
+--- PAGE 6 ---
+HTTP MINI LAB  •  Học liệu thực hành Client–Server  •  Phiên bản 1.0 
+6. Câu hỏi phân tích cuối buổi 
+□ Client và Server nằm ở đâu trong dự án? 
+□ HTTP Request của GET khác POST ở điểm nào? 
+□ Payload khác Response Body như thế nào? 
+□ Vì sao POST hợp lệ trả 201, POST rỗng trả 400? 
+□ Vì sao làm mới trang không mất dữ liệu nhưng khởi động lại Server thì mất? 
+□ Điều gì thay đổi nếu thay mảng messages bằng cơ sở dữ liệu? 
+7. Nộp bài và thang điểm 
+Mục Điểm 
+Chạy được dự án theo bước 1–4 3 
+Minh chứng Network GET/POST 3 
+Kiểm tra 400/404 và RAM restart 2 
+Giải thích 6 câu hỏi + nhật ký PASS 2 
+Tổng 10 
+ 
+Gói nộp: (1) mã nguồn server.js và public/index.html; (2) README ngắn cách chạy; (3) 
+ảnh chụp PASS/Network; (4) bảng nhật ký PASS và trả lời câu hỏi. Không cần gửi thư 
+mục node_modules. 
+8. Nâng cấp tùy chọn sau MVP 
+MVP 2: DELETE; MVP 3: SQLite; MVP 4: xác thực; MVP 5: triển khai HTTPS. Chỉ bắt đầu 
+mở rộng sau khi hoàn thành đủ 8 CHECK PASS. 
+Tài liệu tham khảo: https://nodejs.org/en/learn | https://expressjs.com/ | 
+https://developer.mozilla.org/en-US/docs/Web/HTTP 

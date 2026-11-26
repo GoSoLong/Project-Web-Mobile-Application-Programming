@@ -1,0 +1,1000 @@
+--- PAGE 1 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+PHÂN TÍCH MÃ NGUỒN JAVASCRIPT
+Hello Calculator MVP v1.0
+Ánh xạ chi tiết sang lý thuyết JavaScript cần nắm vững để thực thi dự án
+Hình. Poster khái quát vai trò JavaScript trong Hello Calculator MVP v1.0.
+Mục tiêu tài liệu
+--- PAGE 2 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+Sau khi học xong, người đọc phải có thể đọc và giải thích calculator.js/app.js, hiểu luồng Event  State  Logic  → → →
+Render  DOM, tự viết lại core logic, kết nối DOM, kiểm thử bằng Node.js và mở rộng dự án mà không sao chép máy →
+móc mã nguồn.
+--- PAGE 3 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+1. Bản đồ kiến thức JavaScript cần nắm
+Nhóm lý thuyết Khái niệm cần nắm Vị trí trong dự án
+Ngôn ngữ cơ bản const/let, string, number, boolean, null, 
+operator, template literal state và xử lý dữ liệu
+Điều khiển if/else, switch, return, guard clause inputNumber(), chooseOperator(), 
+handleAction()
+Hàm & method function, parameter, return value, 
+method call calculate(), render(), handleAction()
+Object/Class object literal, class, constructor, this, 
+instance CalculatorModel và dom object
+ES Modules export/import, type="module" calculator.js  app.js↔
+Array/String APIs includes(), forEach(), slice(), startsWith() operator, backspace, render
+Number APIs Number(), isFinite(), EPSILON, 
+Math.round tính toán và formatResult()
+DOM API querySelector(), textContent, classList, 
+dataset app.js
+Events addEventListener(), event.target, closest(), 
+preventDefault() click + keydown
+State-driven UI state, render, derived view Model  render()  DOM→ →
+Testing assert, module import, test sequence model_test.mjs
+Mô hình trung tâm
+Người dùng tạo Event. app.js chuẩn hóa Event thành action/value. CalculatorModel cập nhật State và tính Logic. 
+render() đọc State để cập nhật DOM. Vì vậy UI là kết quả biểu diễn của State, không phải nơi lưu logic.
+2. Kiến trúc JavaScript của project
+Luồng kiến trúc
+Browser / User
+    click / keydown↓
+app.js (Controller + DOM Adapter)
+    handleAction(action, value)↓
+calculator.js (Model + State + Logic)
+    state mới↓
+app.js render()
+    textContent / classList↓
+DOM / UI
+File Trách nhiệm Không nên làm
+js/calculator.js lưu state, xử lý input, toán tử, tính toán, 
+error, expression không truy cập document/DOM
+js/app.js bắt event, đọc data-*, gọi model, render 
+DOM không chứa business logic phép tính
+tests/model_test.mjs kiểm thử CalculatorModel bằng Node.js không phụ thuộc browser
+--- PAGE 4 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+3. ES Module và strict mode
+Trích mã nguồn
+'use strict';
+export class CalculatorModel { ... }
+// app.js
+import { CalculatorModel } from './calculator.js';
+ `type="module"` trong HTML khiến app.js được chạy như ES Module.
+ `export` công khai symbol từ calculator.js; `import` nhận symbol đó trong app.js.
+ ES Module có scope riêng, không làm ô nhiễm global namespace.
+ Module script mặc định chạy ở strict mode; project vẫn ghi `'use strict'` để nhấn mạnh tính nghiêm ngặt.
+ Đường dẫn `./calculator.js` là relative module specifier và phải đúng vị trí file.
+Thực thi
+Browser tải index.html  gặp `<script type="module" src="js/app.js">`  tải app.js  phân tích dependency import  → → → →
+tải calculator.js  evaluate module graph  tạo model và đăng ký event listeners.→ →
+4. Constant Object và Object.freeze()
+Mapping ký hiệu toán tử
+export const OPERATOR_LABELS = Object.freeze({
+  '+': '+',
+  '-': ' ',−
+  '*': '×',
+  '/': '÷'
+});
+ Object literal lưu cặp key/value.
+ Key `*` và `/` dùng cho logic/bàn phím; value `×` và `÷` dùng cho hiển thị.
+ `Object.freeze()` ngăn thay đổi trực tiếp các property ở mức nông (shallow freeze).
+ `const` ngăn gán lại biến OPERATOR_LABELS; không tự động làm object immutable, vì vậy freeze bổ sung ý 
+nghĩa.
+5. Class, constructor, instance và `this`
+Khởi tạo model
+export class CalculatorModel {
+  constructor() {
+    this.reset();
+    this.lastEvent = 'init';
+    this.lastValue = '—';
+  }
+}
+const model = new CalculatorModel();
+ `class` là cú pháp tổ chức constructor và methods trên prototype.
+ `new CalculatorModel()` tạo một object instance.
+ `constructor()` chạy ngay khi tạo instance.
+ `this` trong method trỏ đến instance model đang được gọi.
+ `reset()` được tái sử dụng để thiết lập state mặc định thay vì lặp code trong constructor.
+--- PAGE 5 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+Lý thuyết cần nhớ
+Class trong JavaScript dùng prototype ở phía dưới. Cú pháp class giúp code dễ đọc nhưng không biến JavaScript 
+thành ngôn ngữ class-based theo cách giống Java/C# hoàn toàn.
+--- PAGE 6 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+6. State của CalculatorModel
+State initialization
+reset() {
+  this.currentInput = '0';
+  this.firstOperand = null;
+  this.operator = null;
+  this.waitingForOperand = false;
+  this.justCalculated = false;
+  this.error = false;
+  this.completedExpression = '';
+}
+State Kiểu dữ liệu điển hình Vai trò
+currentInput string giá trị đang hiển thị; giữ dạng chuỗi để 
+nhập từng ký tự
+firstOperand number | null toán hạng thứ nhất hoặc chưa có
+operator string | null +, -, *, / hoặc chưa chọn
+waitingForOperand boolean đã chọn operator và đang chờ số thứ hai
+justCalculated boolean vừa bấm =; nhập số mới sẽ reset
+error boolean đang ở trạng thái Error
+completedExpression string biểu thức hoàn tất để hiển thị
+lastEvent / lastValue string dữ liệu dành cho Learning Panel
+6.1 Vì sao `currentInput` là string?
+Người dùng nhập calculator theo từng ký tự. Chuỗi giúp nối digit, kiểm tra dấu thập phân và backspace dễ dàng. 
+Chỉ khi tính toán, source chuyển chuỗi thành Number bằng `Number(this.currentInput)`.
+Chuyển đổi representation
+'1' + '2'  '12'       // nhập ký tự→
+Number('12')  12        // tính toán→
+String(19)  '19'        // trả lại display→
+7. Null, boolean và sentinel state
+ `null` biểu diễn “chưa có giá trị” rõ ràng cho firstOperand/operator.
+ Boolean flags biểu diễn phase của state machine đơn giản.
+ `firstOperand === null` được dùng thay vì truthiness vì 0 là toán hạng hợp lệ.
+ `operator === null` cho biết chưa có phép toán đang active.
+So sánh đúng với null
+if (this.firstOperand === null) {
+  this.firstOperand = inputValue;
+}
+Sai lầm cần tránh
+Không viết `if (!this.firstOperand)` để kiểm tra chưa có toán hạng: firstOperand = 0 cũng là falsy và sẽ bị hiểu sai.
+--- PAGE 7 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+8. inputNumber(): guard clause và state transition
+Phân tích hàm inputNumber()
+inputNumber(digit) {
+  if (this.error || this.justCalculated) this.reset();
+  if (this.waitingForOperand) {
+    this.currentInput = digit;
+    this.waitingForOperand = false;
+    return;
+  }
+  this.currentInput = this.currentInput === '0'
+    ? digit
+    : this.currentInput + digit;
+}
+ Guard clause đầu tiên reset state nếu đang Error hoặc vừa tính xong.
+ Nhánh waitingForOperand bắt đầu toán hạng mới và `return` sớm.
+ Ternary operator `condition ? A : B` thay thế if/else ngắn.
+ Phép `+` giữa string là concatenation; đây là hành vi mong muốn khi nhập digit.
+ Hàm không render UI; nó chỉ thay đổi state.
+State trước Action State sau
+currentInput="0" number "7" currentInput="7"
+currentInput="1" number "2" currentInput="12"
+waitingForOperand=true number "7" currentInput="7", waiting=false
+justCalculated=true number "2" reset rồi currentInput="2"
+9. inputDecimal(): validation bằng String API
+Ngăn nhiều dấu thập phân
+if (!this.currentInput.includes('.')) {
+  this.currentInput += '.';
+}
+ `includes()` trả boolean, phù hợp với validation đơn giản.
+ `+=` với string là nối chuỗi.
+ Khi bắt đầu một operand mới bằng decimal, source đặt `0.` thay vì chỉ `.` để display rõ ràng.
+ Đây là ví dụ validation ở lớp Model, nên cả click và keyboard đều được hưởng cùng rule.
+Nguyên tắc kiến trúc
+Validation quan trọng nên nằm trong model/core logic, không chỉ trong event handler. Khi có nhiều loại input 
+(mouse, keyboard, test), mọi đường vào đều dùng chung quy tắc.
+10. chooseOperator(): điều khiển luồng phức tạp hơn
+Phân tích chooseOperator()
+chooseOperator(nextOperator) {
+  if (this.error) return;
+  const inputValue = Number(this.currentInput);
+  if (this.operator && this.waitingForOperand) {
+    this.operator = nextOperator;
+    return;
+  }
+--- PAGE 8 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+  if (this.firstOperand === null) {
+    this.firstOperand = inputValue;
+  } else if (this.operator) {
+    const result = this.calculate(this.firstOperand, this.operator, inputValue);
+    if (result === null) { this.setError(); return; }
+    this.currentInput = this.formatResult(result);
+    this.firstOperand = result;
+  }
+  this.operator = nextOperator;
+  this.waitingForOperand = true;
+  this.justCalculated = false;
+}
+ `Number()` chuyển display string sang number.
+ Nhánh `operator && waitingForOperand` cho phép thay operator liên tiếp mà không tính.
+ Nếu đã có firstOperand và operator, source tính kết quả trung gian trước khi nhận operator mới.
+ `result === null` là sentinel cho lỗi chia 0.
+ Cuối hàm chuyển state sang phase “đang chờ toán hạng tiếp theo”.
+Vì tính trung gian khi operator mới được chọn, calculator là kiểu sequential calculator. Ví dụ `2 + 3 * 4` được thực 
+hiện như `(2 + 3) * 4`, không phải expression parser có precedence.
+--- PAGE 9 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+11. calculate(): switch, pure function và return value
+Core arithmetic
+calculate(a, operator, b) {
+  switch (operator) {
+    case '+': return a + b;
+    case '-': return a - b;
+    case '*': return a * b;
+    case '/': return b === 0 ? null : a / b;
+    default: return b;
+  }
+}
+ `switch` phù hợp với tập operator hữu hạn.
+ Mỗi `case` return ngay, không cần `break`.
+ Hàm gần như pure: output phụ thuộc vào a/operator/b và không sửa state.
+ Chia 0 trả `null` thay vì Infinity để caller chuyển sang error state.
+ Pure function dễ unit test và dễ tái sử dụng.
+11.1 Pure function là gì?
+Đặc tính calculate() render()
+Cùng input  cùng output→ Có Không hoàn toàn; phụ thuộc model/DOM
+Side effect Không Có: sửa DOM
+Dễ unit test Rất dễ Cần DOM/browser hoặc mock
+12. performEquals(): template literal và hoàn tất transaction
+Các bước chính
+const secondOperand = Number(this.currentInput);
+const completed = `${this.formatDisplayNumber(this.firstOperand)} ${OPERATOR_LABELS[this.operator]} $
+{this.formatDisplayNumber(secondOperand)} =`;
+const result = this.calculate(this.firstOperand, this.operator, secondOperand);
+ Template literal dùng backtick và `${...}` để ghép biểu thức dễ đọc.
+ `OPERATOR_LABELS[this.operator]` là computed property access.
+ Khi thành công, source xóa firstOperand/operator và bật justCalculated.
+ Khi lỗi, setError(completed) giữ lại expression để UI giải thích thao tác gây lỗi.
+ Guard clause đầu hàm chặn equals khi state chưa hợp lệ.
+Guard clause của equals
+if (this.error || this.operator === null ||
+    this.firstOperand === null || this.waitingForOperand) return;
+13. backspace(): String.length, startsWith() và slice()
+Xóa ký tự cuối
+if (this.currentInput.length <= 1 ||
+    (this.currentInput.length === 2 && this.currentInput.startsWith('-'))) {
+  this.currentInput = '0';
+} else {
+  this.currentInput = this.currentInput.slice(0, -1);
+}
+ `.length` cho số code units của string; với digits ASCII hoàn toàn phù hợp.
+ `startsWith('-')` xử lý riêng kết quả âm một chữ số.
+--- PAGE 10 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+ `slice(0,-1)` lấy mọi ký tự trừ ký tự cuối.
+ Backspace không có tác dụng khi waitingForOperand vì chưa có operand mới để sửa.
+--- PAGE 11 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+14. Error state và defensive programming
+setError()
+setError(expression = '') {
+  this.currentInput = 'Error';
+  this.firstOperand = null;
+  this.operator = null;
+  this.waitingForOperand = false;
+  this.justCalculated = false;
+  this.error = true;
+  this.completedExpression = expression;
+}
+ Error được biểu diễn bằng state rõ ràng thay vì throw exception vì chia 0 là user-level invalid operation, 
+không phải lỗi chương trình.
+ Các state liên quan được reset nhất quán để không giữ operator cũ.
+ inputNumber/inputDecimal có cơ chế hồi phục: thao tác mới sẽ reset error state.
+ UI render dựa trên model.error để đổi badge và CSS class.
+15. Floating-point và formatResult()
+Giảm nhiễu floating-point
+formatResult(value) {
+  if (!Number.isFinite(value)) return 'Error';
+  const rounded = Math.round((value + Number.EPSILON) * 1e10) / 1e10;
+  return String(rounded);
+}
+ JavaScript Number dùng IEEE-754 double precision; nhiều decimal không biểu diễn chính xác nhị phân.
+ Ví dụ 0.1 + 0.2 có thể thành 0.30000000000000004.
+ `Number.EPSILON` là khoảng cách giữa 1 và số representable tiếp theo; ở đây được dùng như một trợ giúp 
+rounding đơn giản.
+ `Math.round(x * 1e10) / 1e10` giữ tối đa khoảng 10 chữ số thập phân cho display.
+ `Number.isFinite()` loại Infinity/-Infinity/NaN.
+Lưu ý
+Đây là chiến lược hiển thị cho calculator cơ bản, không phải giải pháp số học chính xác cho tài chính/khoa học. Nếu 
+yêu cầu precision nghiêm ngặt, cần decimal library hoặc integer scaling.
+16. buildExpression(): derived state
+Biểu thức được suy ra từ state
+buildExpression() {
+  if (this.error) return this.completedExpression || 'Invalid operation';
+  if (this.justCalculated && this.completedExpression) return this.completedExpression;
+  if (this.firstOperand !== null && this.operator) {
+    const left = this.formatDisplayNumber(this.firstOperand);
+    const op = OPERATOR_LABELS[this.operator];
+    return this.waitingForOperand
+      ? `${left} ${op}`
+      : `${left} ${op} ${this.currentInput}`;
+  }
+  return '\u00A0';
+}
+ Biểu thức không được lưu cho mọi bước; nó được suy ra (derived) từ state hiện tại.
+--- PAGE 12 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+ `||` cung cấp fallback khi completedExpression rỗng.
+ Ternary trả hai format tùy waitingForOperand.
+ ` ` là non-breaking space để vùng expression vẫn giữ chiều cao layout.
+--- PAGE 13 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+17. handleAction(): Command Dispatcher
+Một điểm vào chung cho mọi input
+handleAction(action, value, eventName = 'click') {
+  this.setLastInteraction(eventName, value ?? action);
+  switch (action) {
+    case 'number': this.inputNumber(value); break;
+    case 'decimal': this.inputDecimal(); break;
+    case 'operator': this.chooseOperator(value); break;
+    case 'equals': this.performEquals(); break;
+    case 'clear': this.reset(); break;
+    case 'backspace': this.backspace(); break;
+  }
+}
+ Action string chuẩn hóa nhiều nguồn event thành vocabulary chung.
+ Default parameter `eventName = 'click'` cung cấp giá trị mặc định.
+ Nullish coalescing `value ?? action` chỉ fallback khi value là null/undefined, không khi value là 0 hay chuỗi 
+rỗng.
+ Switch đóng vai trò dispatcher gọi method tương ứng.
+ Unit test cũng gọi handleAction, vì vậy test mô phỏng cùng contract như UI.
+Kiến trúc
+Mouse, keyboard và test đều hội tụ về cùng action API. Đây là ví dụ tốt của “normalize input at the boundary, keep 
+core logic independent”.
+18. app.js: tạo model và cache DOM references
+Khởi tạo controller layer
+const model = new CalculatorModel();
+const dom = {
+  keypad: document.querySelector('#keypad'),
+  display: document.querySelector('#display'),
+  expression: document.querySelector('#expression'),
+  statusBadge: document.querySelector('#status-badge'),
+  ...
+};
+ `const model` giữ một instance duy nhất - single source of truth cho state.
+ `document.querySelector()` trả phần tử đầu tiên match CSS selector.
+ Object `dom` cache references để tránh query lặp lại ở nhiều nơi.
+ Các id trong HTML là contract giữa markup và JavaScript.
+Điều kiện thực thi
+Nếu HTML đổi id nhưng app.js không đổi theo, querySelector có thể trả null và render/event wiring sẽ lỗi. Do đó 
+selector là một phần của interface giữa HTML và JS.
+19. render(): State → DOM
+Render UI từ model state
+function render() {
+  dom.display.textContent = model.currentInput;
+  dom.expression.textContent = model.buildExpression();
+  dom.display.classList.toggle('is-error', model.error);
+--- PAGE 14 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+  dom.statusBadge.textContent = model.error ? 'Error' : 'Ready';
+  dom.statusBadge.classList.toggle('error', model.error);
+  ...
+}
+ `textContent` đặt text an toàn, không parse HTML như innerHTML.
+ `classList.toggle(name, force)` thêm class khi force=true, bỏ khi false.
+ Ternary chọn text Ready/Error.
+ render() có side effects vì sửa DOM.
+ UI được tái tạo từ state; event handler không tự sửa từng chi tiết giao diện.
+19.1 Render operator selected
+NodeList + forEach + dataset
+document.querySelectorAll('[data-action="operator"]').forEach((button) => {
+  button.classList.toggle(
+    'is-selected',
+    !model.error && model.operator === button.dataset.value
+  );
+});
+ `querySelectorAll()` trả NodeList các operator buttons.
+ `forEach()` chạy callback cho từng button.
+ `dataset.value` đọc `data-value` của HTML.
+ Arrow function giữ cú pháp callback ngắn gọn.
+ Visual selected là derived từ model.operator.
+--- PAGE 15 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+20. Event delegation cho keypad
+Một listener cho toàn keypad
+dom.keypad.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  handleAction(button.dataset.action, button.dataset.value, 'click');
+});
+ Event bubbling cho phép click từ button nổi lên container keypad.
+ `event.target` là node thực tế phát sinh event.
+ `closest(selector)` đi ngược ancestor chain để tìm button phù hợp.
+ Guard `if (!button) return` bỏ click vào vùng trống.
+ Event delegation giảm số listener và hỗ trợ button con có icon/text.
+Luồng click
+HTML data-action/data-value
+         dataset↓
+app.js handleAction(action,value)
+        ↓
+CalculatorModel.handleAction(...)
+        ↓
+State mutation  render()→
+21. Keyboard events và Regular Expression
+Keyboard mapping
+window.addEventListener('keydown', (event) => {
+  if (/^[0-9]$/.test(event.key)) {
+    handleAction('number', event.key, 'keydown');
+  } else if (event.key === '.') {
+    handleAction('decimal', '.', 'keydown');
+  } else if (['+', '-', '*', '/'].includes(event.key)) {
+    handleAction('operator', event.key, 'keydown');
+  }
+  ...
+});
+ `keydown` xảy ra khi phím được nhấn xuống.
+ RegExp `/^[0-9]$/` đảm bảo đúng một digit 0-9.
+ `.test()` trả boolean.
+ Array literal + `.includes()` kiểm tra operator hợp lệ.
+ `event.key` là giá trị phím theo ngữ nghĩa, thuận tiện hơn keyCode cũ.
+21.1 preventDefault()
+Enter và Backspace
+event.preventDefault();
+handleAction('equals', '=', 'keydown');
+preventDefault() ngăn hành vi mặc định của browser khi hành vi đó có thể xung đột với ứng dụng. Không nên gọi 
+tràn lan; chỉ dùng khi cần kiểm soát tương tác.
+22. Initial render và vòng đời khởi động
+Thứ tự khởi động
+--- PAGE 16 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+const model = new CalculatorModel();
+// cache DOM
+// register listeners
+render();
+ Module được evaluate một lần.
+ Model được tạo với state mặc định.
+ DOM references được tìm sau khi HTML đã parse tới module script/deferred execution.
+ Event listeners được đăng ký.
+ `render()` đầu tiên đồng bộ DOM với state initial.
+Event loop
+Sau khởi động, JavaScript chờ event. Khi click/keydown vào task queue và callback chạy trên main thread, callback 
+cập nhật state rồi render synchronously. Dự án không dùng async/Promise nên luồng tương đối dễ quan sát.
+--- PAGE 17 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+23. Trace thực thi đầy đủ: 12 + 7 = 19
+Bước Event/Action State quan trọng sau bước DOM sau render
+1 click 1  number→ currentInput="1" display=1
+2 click 2  number→ currentInput="12" display=12
+3 click +  operator→ firstOperand=12, operator="+", 
+waiting=true expression="12 +"
+4 click 7  number→ currentInput="7", 
+waiting=false display=7, expression="12 + 7"
+5 click =  equals→
+currentInput="19", 
+firstOperand=null, 
+operator=null, 
+justCalculated=true
+display=19, expression="12 + 7 
+="
+Chuỗi thực thi
+Event  app.js  model.handleAction()  method chuyên biệt→ → →
+       state mới  render()  DOM/UI→ → →
+24. Trace edge case: 10 / 0 = Error
+ 10 được lưu ở firstOperand khi chọn /.
+ 0 trở thành secondOperand.
+ calculate(10,"/",0) trả null.
+ performEquals() gọi setError(completed).
+ model.error=true, currentInput="Error".
+ render() thêm class is-error và đổi status badge sang Error.
+Logic  Visual state→
+calculate(10, '/', 0)  null→
+setError('10 ÷ 0 =')
+render()
+  display.textContent = 'Error'
+  display.classList.toggle('is-error', true)
+25. Trace edge case: thay operator liên tiếp
+State transition
+12 + - 5 =
+Sau '+' : firstOperand=12, operator='+', waiting=true
+Bấm '-' : operator='-' (không tính)
+Bấm 5   : currentInput='5', waiting=false
+Bấm '=' : 12 - 5 = 7
+Guard trong chooseOperator() là chìa khóa: nếu đã có operator và đang chờ operand, operator mới chỉ thay 
+operator cũ.
+26. Unit test với Node.js và assert
+Test harness
+import assert from 'node:assert/strict';
+import { CalculatorModel } from '../js/calculator.js';
+function run(sequence) {
+  const m = new CalculatorModel();
+--- PAGE 18 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+  for (const [action, value] of sequence)
+    m.handleAction(action, value, 'test');
+  return m;
+}
+ Node.js có thể chạy calculator.js vì core logic không phụ thuộc DOM.
+ `assert.equal(actual, expected)` làm test fail bằng exception nếu không khớp.
+ `for...of` lặp qua sequence; destructuring `[action, value]` tách tuple.
+ Test sequence mô phỏng user actions ở mức model API.
+ Đây là unit test/behavior test của model, không phải browser E2E test.
+Arrange/Act thông qua sequence, Assert kết quả
+m = run([['number','2'],['operator','+'],['number','3'],['equals','=']]);
+assert.equal(m.currentInput, '5');
+Tư duy kiểm thử
+Mỗi test nên kiểm tra một behavior quan trọng và edge case. Khi nâng cấp tính năng, chạy baseline tests để phát hiện 
+regression trước khi deploy.
+--- PAGE 19 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+27. Những khái niệm JavaScript nâng cao vừa đủ cho project
+Khái niệm Ví dụ project Cần hiểu
+Short-circuit OR error || justCalculated dừng khi operand trái quyết định kết quả
+Nullish coalescing value ?? action fallback chỉ null/undefined
+Template literal `${left} ${op}` interpolation
+Destructuring for (const [action,value] of sequence) tách array tuple
+Arrow function (event) => {...} callback lexical this (dù không dùng this ở 
+đây)
+Method chaining event.target.closest(...) gọi method trên object
+Computed property OPERATOR_LABELS[this.operator] key được tính runtime
+Default parameter eventName = "click" giá trị mặc định khi omitted/undefined
+Strict equality === không coercion
+28. Type coercion và vì sao source chuyển kiểu rõ ràng
+ JavaScript có implicit coercion, ví dụ `"2" + 3`  `"23"`.→
+ Project chủ động dùng `Number(currentInput)` trước tính toán.
+ Project dùng `String(result)` trước đưa kết quả lại display state.
+ Project dùng `String(model.lastValue)` khi render panel.
+ Explicit conversion giúp code dễ dự đoán hơn.
+String/Number semantics
+Number('12.5')   // 12.5
+String(19)       // '19'
+'2' + '3'        // '23'
+2 + 3            // 5
+29. DOM security: textContent thay cho innerHTML
+Project dùng `textContent` cho display/state panel. Đây là lựa chọn phù hợp vì dữ liệu cần hiển thị là text, không 
+phải HTML. `textContent` không parse markup, giảm nguy cơ injection nếu sau này value có nguồn bên ngoài.
+Cập nhật text an toàn
+dom.display.textContent = model.currentInput;
+// Không cần: dom.display.innerHTML = ...
+30. State-driven UI và Single Source of Truth
+ Model là nguồn state chính.
+ Event handler không tự duy trì state song song trong DOM.
+ CSS class selected/error được suy ra từ state mỗi lần render.
+ Learning Panel cũng đọc từ model state, không tự ghi riêng.
+ Cách này giảm inconsistent UI và là bước đệm để hiểu React/Vue state rendering.
+Công thức
+UI = render(State). Event không “sửa giao diện trực tiếp” theo nghĩa kiến trúc; Event làm thay đổi State, rồi render 
+phản ánh State lên DOM.
+--- PAGE 20 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+31. Debug JavaScript bằng DevTools
+ Console: xem error và thử expression nhanh.
+ Sources: đặt breakpoint trong handleAction(), chooseOperator(), performEquals(), render().
+ Step Over/Into: theo dõi call stack.
+ Watch: theo dõi model.currentInput, firstOperand, operator, waitingForOperand.
+ Event Listener Breakpoints: dừng ở click/keyboard.
+ Elements: quan sát class is-selected/is-error thay đổi sau render.
+Trace với DevTools
+// Trong Console (nếu model không expose global thì dùng breakpoint/watch)
+// Breakpoint gợi ý:
+handleAction()  CalculatorModel.handleAction()  inputNumber()/chooseOperator()  render()→ → →
+Triệu chứng Nguyên nhân JS thường gặp Cách kiểm tra
+Nút không phản hồi listener không gắn / selector null Console + Event Listeners
+State đúng nhưng UI sai render/selector/CSS class breakpoint render + Elements
+Keyboard không chạy event.key mapping sai log event.key
+Error sau đổi HTML id querySelector trả null Console stack trace
+Test fail nhưng UI có vẻ đúng logic regression/edge case chạy model_test.mjs
+32. Anti-pattern cần tránh khi nâng cấp JavaScript
+ Nhét toàn bộ logic vào click handler và bỏ Model.
+ Dùng biến global rời rạc thay vì state có tổ chức.
+ Copy logic riêng cho keyboard và mouse.
+ Sửa style inline trực tiếp ở nhiều nơi thay vì class + render.
+ Dùng innerHTML cho text không cần markup.
+ Không kiểm tra null từ querySelector.
+ Thêm feature nhưng không thêm unit/regression tests.
+ Dùng eval() để tính biểu thức người dùng nhập.
+--- PAGE 21 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+33. Ma trận lý thuyết JavaScript ↔ mã nguồn dự án
+Lý thuyết Ví dụ source Phải giải thích được
+Class/instance CalculatorModel + new constructor, this, method
+State currentInput/operator/... kiểu và state transition
+Condition if/else/guard flow theo phase
+switch calculate/handleAction dispatch theo operator/action
+String API includes/slice/startsWith input editing
+Number API Number/isFinite/EPSILON convert + rounding
+ES Module export/import dependency graph
+DOM Query querySelector/All selector contract
+DOM Update textContent/classList render
+Events addEventListener callback/event object
+Event Delegation closest + bubbling một listener keypad
+dataset data-action/data-value HTML  JS data contract↔
+RegExp /^[0-9]$/ keyboard validation
+Testing assert + sequence behavior verification
+34. Cách rebuild JavaScript từ đầu
+Bước Thực hiện
+1 Viết CalculatorModel.reset() và state fields.
+2 Viết inputNumber() và inputDecimal(); test thủ công bằng 
+Node/console.
+3 Viết calculate() như pure function.
+4 Viết chooseOperator(), performEquals(), backspace(), setError().
+5 Viết buildExpression() và handleAction().
+6 Tạo unit tests cho core model; phải PASS trước DOM.
+7 Trong app.js, import model và cache DOM references.
+8 Viết render() từ state  DOM.→
+9 Gắn click bằng event delegation.
+10 Gắn keydown mapping, luôn gọi cùng handleAction().
+11 Chạy local, test DevTools, rồi regression + deploy.
+Checkpoint quan trọng
+Nếu model_test.mjs chưa PASS, không nên debug CSS/DOM trước. Tách vấn đề: Core logic  DOM adapter  visual UI.→ →
+35. Bài thực hành kiểm chứng JavaScript
+Lab Nhiệm vụ
+JS-01 Dùng breakpoint theo trace 12 + 7 = 19 và ghi state sau mỗi 
+action.
+JS-02 Thêm test cho buildExpression() sau equals.
+JS-03 Thêm test cho waitingForOperand sau chọn operator.
+JS-04 Thay operator liên tiếp và giải thích guard clause.
+JS-05 Tạm bỏ preventDefault ở Backspace; quan sát khác biệt trong 
+browser.
+JS-06 Cache operatorButtons trong dom object thay vì 
+querySelectorAll mỗi render.
+JS-07 Thêm nút ± ở Model trước, sau đó mới nối HTML/app.js.
+JS-08 Thêm history array nhưng không làm calculator.js phụ thuộc 
+DOM.
+36. Checklist kiến thức tối thiểu trước khi tự thực thi
+ Tôi phân biệt string/number/boolean/null và biết explicit conversion.
+--- PAGE 22 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+ Tôi đọc được if, switch, ternary, return và guard clause.
+ Tôi hiểu function/method, parameter, return value và side effect.
+ Tôi hiểu class, constructor, instance và this.
+ Tôi hiểu export/import và module path.
+ Tôi dùng được Array/String/Number APIs xuất hiện trong project.
+ Tôi hiểu DOM query, textContent, classList, dataset.
+ Tôi hiểu event object, bubbling, delegation và preventDefault.
+ Tôi giải thích được Event  State  Logic  Render  DOM.→ → → →
+ Tôi chạy được unit test bằng Node.js và đọc assertion failure.
+Ready to Code
+Nếu chưa giải thích được một mục trong checklist, nên quay lại section tương ứng và làm lab nhỏ trước khi tự 
+rebuild toàn bộ app.
+--- PAGE 23 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+Phụ lục A. Toàn bộ mã nguồn `calculator.js` có đánh số dòng
+Source baseline - calculator.js
+001  'use strict';
+002 
+003  export const OPERATOR_LABELS = Object.freeze({
+004    '+': '+',
+005    '-': ' ',−
+006    '*': '×',
+007    '/': '÷'
+008  });
+009 
+010  export class CalculatorModel {
+011    constructor() {
+012      this.reset();
+013      this.lastEvent = 'init';
+014      this.lastValue = '—';
+015    }
+016 
+017    reset() {
+018      this.currentInput = '0';
+019      this.firstOperand = null;
+020      this.operator = null;
+021      this.waitingForOperand = false;
+022      this.justCalculated = false;
+023      this.error = false;
+024      this.completedExpression = '';
+025    }
+026 
+027    setLastInteraction(eventName, value) {
+028      this.lastEvent = eventName;
+029      this.lastValue = value ?? '—';
+030    }
+031 
+032    inputNumber(digit) {
+033      if (this.error || this.justCalculated) this.reset();
+034 
+035      if (this.waitingForOperand) {
+036        this.currentInput = digit;
+037        this.waitingForOperand = false;
+038        return;
+039      }
+040 
+041      this.currentInput = this.currentInput === '0' ? digit : this.currentInput + digit;
+042    }
+043 
+044    inputDecimal() {
+045      if (this.error || this.justCalculated) {
+046        this.reset();
+047        this.currentInput = '0.';
+048        return;
+049      }
+050 
+051      if (this.waitingForOperand) {
+052        this.currentInput = '0.';
+053        this.waitingForOperand = false;
+054        return;
+055      }
+056 
+057      if (!this.currentInput.includes('.')) this.currentInput += '.';
+058    }
+059 
+060    chooseOperator(nextOperator) {
+061      if (this.error) return;
+062 
+063      const inputValue = Number(this.currentInput);
+064 
+065      if (this.operator && this.waitingForOperand) {
+066        this.operator = nextOperator;
+067        return;
+068      }
+069 
+070      if (this.firstOperand === null) {
+--- PAGE 24 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+071        this.firstOperand = inputValue;
+072      } else if (this.operator) {
+073        const result = this.calculate(this.firstOperand, this.operator, inputValue);
+074        if (result === null) {
+075          this.setError();
+076          return;
+077        }
+078        this.currentInput = this.formatResult(result);
+079        this.firstOperand = result;
+080      }
+081 
+082      this.operator = nextOperator;
+083      this.waitingForOperand = true;
+084      this.justCalculated = false;
+085    }
+086 
+087    calculate(a, operator, b) {
+088      switch (operator) {
+089        case '+': return a + b;
+090        case '-': return a - b;
+091        case '*': return a * b;
+092        case '/': return b === 0 ? null : a / b;
+093        default: return b;
+094      }
+095    }
+096 
+097    performEquals() {
+098      if (this.error || this.operator === null || this.firstOperand === null || this.waitingForOperand) return;
+099 
+100      const secondOperand = Number(this.currentInput);
+101      const completed = `${this.formatDisplayNumber(this.firstOperand)} ${OPERATOR_LABELS[this.operator]} ${this.formatDisplayNumber(secondOperand)} =`;
+102      const result = this.calculate(this.firstOperand, this.operator, secondOperand);
+103 
+104      if (result === null) {
+105        this.setError(completed);
+106        return;
+107      }
+108 
+109      this.currentInput = this.formatResult(result);
+110      this.firstOperand = null;
+111      this.operator = null;
+112      this.waitingForOperand = false;
+113      this.justCalculated = true;
+114      this.error = false;
+115      this.completedExpression = completed;
+116    }
+117 
+118    backspace() {
+119      if (this.error || this.justCalculated) {
+120        this.reset();
+121        return;
+122      }
+123      if (this.waitingForOperand) return;
+124 
+125      if (this.currentInput.length <= 1 || (this.currentInput.length === 2 && this.currentInput.startsWith('-'))) {
+126        this.currentInput = '0';
+127      } else {
+128        this.currentInput = this.currentInput.slice(0, -1);
+129      }
+130    }
+131 
+132    setError(expression = '') {
+133      this.currentInput = 'Error';
+134      this.firstOperand = null;
+135      this.operator = null;
+136      this.waitingForOperand = false;
+137      this.justCalculated = false;
+138      this.error = true;
+139      this.completedExpression = expression;
+140    }
+141 
+142    formatResult(value) {
+143      if (!Number.isFinite(value)) return 'Error';
+144      const rounded = Math.round((value + Number.EPSILON) * 1e10) / 1e10;
+--- PAGE 25 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+145      return String(rounded);
+146    }
+147 
+148    formatDisplayNumber(value) {
+149      return String(value);
+150    }
+151 
+152    buildExpression() {
+153      if (this.error) return this.completedExpression || 'Invalid operation';
+154      if (this.justCalculated && this.completedExpression) return this.completedExpression;
+155      if (this.firstOperand !== null && this.operator) {
+156        const left = this.formatDisplayNumber(this.firstOperand);
+157        const op = OPERATOR_LABELS[this.operator];
+158        return this.waitingForOperand ? `${left} ${op}` : `${left} ${op} ${this.currentInput}`;
+159      }
+160      return '\u00A0';
+161    }
+162 
+163    handleAction(action, value, eventName = 'click') {
+164      this.setLastInteraction(eventName, value ?? action);
+165      switch (action) {
+166        case 'number': this.inputNumber(value); break;
+167        case 'decimal': this.inputDecimal(); break;
+168        case 'operator': this.chooseOperator(value); break;
+169        case 'equals': this.performEquals(); break;
+170        case 'clear': this.reset(); break;
+171        case 'backspace': this.backspace(); break;
+172      }
+173    }
+174  }
+--- PAGE 26 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+Phụ lục B. Toàn bộ mã nguồn `app.js` có đánh số dòng
+Source baseline - app.js
+001  'use strict';
+002 
+003  import { CalculatorModel } from './calculator.js';
+004 
+005  const model = new CalculatorModel();
+006 
+007  const dom = {
+008    keypad: document.querySelector('#keypad'),
+009    display: document.querySelector('#display'),
+010    expression: document.querySelector('#expression'),
+011    statusBadge: document.querySelector('#status-badge'),
+012    event: document.querySelector('#state-event'),
+013    value: document.querySelector('#state-value'),
+014    currentInput: document.querySelector('#state-current-input'),
+015    firstOperand: document.querySelector('#state-first-operand'),
+016    operator: document.querySelector('#state-operator'),
+017    waiting: document.querySelector('#state-waiting')
+018  };
+019 
+020  function render() {
+021    dom.display.textContent = model.currentInput;
+022    dom.expression.textContent = model.buildExpression();
+023    dom.display.classList.toggle('is-error', model.error);
+024    dom.statusBadge.textContent = model.error ? 'Error' : 'Ready';
+025    dom.statusBadge.classList.toggle('error', model.error);
+026 
+027    document.querySelectorAll('[data-action="operator"]').forEach((button) => {
+028      button.classList.toggle('is-selected', !model.error && model.operator === button.dataset.value);
+029    });
+030 
+031    dom.event.textContent = model.lastEvent;
+032    dom.value.textContent = String(model.lastValue);
+033    dom.currentInput.textContent = JSON.stringify(model.currentInput);
+034    dom.firstOperand.textContent = model.firstOperand === null ? 'null' : String(model.firstOperand);
+035    dom.operator.textContent = model.operator === null ? 'null' : JSON.stringify(model.operator);
+036    dom.waiting.textContent = String(model.waitingForOperand);
+037  }
+038 
+039  function handleAction(action, value, eventName = 'click') {
+040    model.handleAction(action, value, eventName);
+041    render();
+042  }
+043 
+044  dom.keypad.addEventListener('click', (event) => {
+045    const button = event.target.closest('button[data-action]');
+046    if (!button) return;
+047    handleAction(button.dataset.action, button.dataset.value, 'click');
+048  });
+049 
+050  window.addEventListener('keydown', (event) => {
+051    if (/^[0-9]$/.test(event.key)) {
+052      handleAction('number', event.key, 'keydown');
+053    } else if (event.key === '.') {
+054      handleAction('decimal', '.', 'keydown');
+055    } else if (['+', '-', '*', '/'].includes(event.key)) {
+056      handleAction('operator', event.key, 'keydown');
+057    } else if (event.key === 'Enter' || event.key === '=') {
+058      event.preventDefault();
+059      handleAction('equals', '=', 'keydown');
+060    } else if (event.key === 'Backspace') {
+061      event.preventDefault();
+062      handleAction('backspace', ' ', 'keydown');⌫
+063    } else if (event.key === 'Escape') {
+064      handleAction('clear', 'C', 'keydown');
+065    }
+066  });
+067 
+068  render();
+--- PAGE 27 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+Phụ lục C. Toàn bộ `model_test.mjs` có đánh số dòng
+Regression baseline - model_test.mjs
+001  import assert from 'node:assert/strict';
+002  import { CalculatorModel } from '../js/calculator.js';
+003 
+004  function run(sequence) {
+005    const m = new CalculatorModel();
+006    for (const [action, value] of sequence) m.handleAction(action, value, 'test');
+007    return m;
+008  }
+009 
+010  let m = run([['number','2'],['operator','+'],['number','3'],['equals','=']]);
+011  assert.equal(m.currentInput, '5');
+012 
+013  m = run([['number','9'],['operator','-'],['number','4'],['equals','=']]);
+014  assert.equal(m.currentInput, '5');
+015 
+016  m = run([['number','6'],['operator','*'],['number','7'],['equals','=']]);
+017  assert.equal(m.currentInput, '42');
+018 
+019  m = run([['number','2'],['number','0'],['operator','/'],['number','5'],['equals','=']]);
+020  assert.equal(m.currentInput, '4');
+021 
+022  m = run([['number','1'],['decimal','.'],['number','5'],['operator','+'],['number','2'],['equals','=']]);
+023  assert.equal(m.currentInput, '3.5');
+024 
+025  m = run([['number','1'],['number','0'],['operator','/'],['number','0'],['equals','=']]);
+026  assert.equal(m.currentInput, 'Error');
+027  assert.equal(m.error, true);
+028 
+029  m = run([['number','1'],['decimal','.'],['number','2'],['decimal','.'],['number','3']]);
+030  assert.equal(m.currentInput, '1.23');
+031 
+032  m = run([['number','1'],['number','2'],['number','3'],['backspace',' ']]);⌫
+033  assert.equal(m.currentInput, '12');
+034 
+035  m = run([['number','1'],['number','2'],['operator','+'],['operator','-'],['number','5'],['equals','=']]);
+036  assert.equal(m.currentInput, '7');
+037 
+038  m = run([['number','5'],['operator','+'],['number','3'],['equals','='],['number','2']]);
+039  assert.equal(m.currentInput, '2');
+040 
+041  m = run([['number','8'],['operator','*'],['number','9'],['equals','=']]);
+042  assert.equal(m.currentInput, '72');
+043 
+044  m.handleAction('clear', 'C', 'test');
+045  assert.equal(m.currentInput, '0');
+046  assert.equal(m.firstOperand, null);
+047  assert.equal(m.operator, null);
+048 
+049  console.log('PASS: 12 calculator model tests');
+Phụ lục D. Tóm tắt công thức tư duy
+Kiến trúc cốt lõi
+Input (click / keyboard)
+        ↓
+Event Adapter (app.js)
+         action + value↓
+Model (CalculatorModel)
+         state transition / logic↓
+State
+        ↓
+render()
+        ↓
+DOM + CSS classes
+--- PAGE 28 ---
+HELLO CALCULATOR MVP v1.0 | JAVASCRIPT SOURCE ANALYSIS
+ET4711 | Web Programming | JavaScript Theory  Source Code↔
+        ↓
+Visual UI
+Thông điệp kết thúc
+JavaScript của Hello Calculator MVP v1.0 là một case-study tốt để học cách tách logic khỏi giao diện. Hãy hiểu state 
+transition và contract giữa HTML  app.js  CalculatorModel trước khi thêm tính năng mới.↔ ↔

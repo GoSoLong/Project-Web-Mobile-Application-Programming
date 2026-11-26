@@ -1,0 +1,608 @@
+--- PAGE 1 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 1 
+TÀI LIỆU BÀI GIẢNG 
+Nội dung 1 
+Ngôn ngữ HTML 
+Từ Hello Web đến website tĩnh nhiều trang 
+ 
+Đối tượng Sinh viên học phần Lập trình Web và Ứng dụng di động 
+Phạm vi HTML, semantic HTML, DOM và website tĩnh nhiều trang 
+Phương pháp Giải thích ngắn, ví dụ trực tiếp, thực hành tăng dần 
+Sản phẩm cuối Website Hello Web gồm nhiều trang liên kết 
+Tài liệu dùng cho giảng dạy, tự học và thực hành trên lớp 
+  
+--- PAGE 2 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 2 
+Hướng dẫn sử dụng tài liệu 
+Tài liệu đưa người học đi từ việc tạo một tệp HTML đầu tiên đến tổ chức một website tĩnh nhiều trang. Trọng tâm 
+không phải là ghi nh ớ danh sách th ẻ, mà là hi ểu cách HTML mô t ả cấu trúc và ý nghĩa n ội dung đ ể trình duyệt 
+tạo thành cây DOM. 
+Mục tiêu học tập 
+• Giải thích được vai trò của HTML trong hệ sinh thái web và phân biệt HTML với CSS, JavaScript. 
+• Tạo được tài liệu HTML5 hợp lệ, có cấu trúc rõ ràng và metadata thiết yếu. 
+• Sử dụng đúng các phần tử trình bày văn bản, liên kết, hình ảnh, danh sách, bảng và biểu mẫu. 
+• Áp dụng semantic HTML, cấu trúc heading và nguyên tắc accessibility cơ bản. 
+• Mô tả được cây DOM và quan hệ giữa document, element, attribute và text node. 
+• Xây dựng và tự kiểm tra website tĩnh nhiều trang bằng đường dẫn tương đối. 
+Lộ trình học tập 
+Chặng Nội dung Sản phẩm 
+1 Thiết lập công cụ và Hello Web Trang index.html chạy trong trình duyệt 
+2 Cú pháp và cấu trúc HTML Tài liệu HTML5 hoàn chỉnh 
+3 Biểu diễn nội dung Trang giới thiệu có đa dạng phần tử 
+4 Semantic HTML và accessibility Trang có cấu trúc ngữ nghĩa 
+5 DOM Sơ đồ cây và quan sát bằng DevTools 
+6 Website nhiều trang Website 4 trang, không có liên kết hỏng 
+ 
+Quy ước ví dụ 
+Mã trong tài li ệu dùng HTML5 và ti ếng Vi ệt. Tên thư m ục, tên t ệp và thu ộc tính đư ợc vi ết b ằng ch ữ thường, 
+không dấu và không chứa khoảng trắng. Các ví dụ có thể chạy trực tiếp bằng trình duyệt mà chưa cần máy chủ 
+ứng dụng. 
+  
+--- PAGE 3 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 3 
+Nội dung 
+Mục Chủ đề Trọng tâm 
+1.1 Giới thiệu và thiết lập môi trường Web, công cụ, workspace, Hello Web, DevTools 
+1.2 Khái niệm về HTML Cú pháp, cấu trúc tài liệu, thẻ, phần tử, thuộc tính 
+1.3 Trình bày nội dung bằng HTML Văn bản, liên kết, ảnh, danh sách, bảng, biểu mẫu 
+1.4 Các phần tử HTML Ngữ nghĩa, block và inline, accessibility, validation 
+1.5 Khái niệm về DOM Cây DOM, nút, quan hệ, quan sát và truy vấn 
+1.6 Xây dựng website tĩnh nhiều trang Cấu trúc thư mục, liên kết, kiểm thử, nghiệm thu 
+Phụ lục Ôn tập và tài liệu tham khảo Cheat sheet, câu hỏi, rubric, nguồn học tiếp 
+ 
+  
+--- PAGE 4 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 4 
+1.1 Giới thiệu và thiết lập môi trường làm việc 
+1.1.1 Bản chất của một trang web 
+Một trang web là tài li ệu mà trình duy ệt có thể tải, phân tích và hi ển thị. HTML mô tả cấu trúc cùng ý nghĩa c ủa 
+nội dung; CSS điều khiển hình thức trình bày; JavaScript bổ sung hành vi và tương tác. Trong giai đoạn đầu, ta cố 
+ý dùng HTML thuần để quan sát rõ vai trò của lớp cấu trúc. 
+Khái niệm Giải thích ngắn Ví dụ 
+Internet Hạ tầng mạng kết nối các thiết bị và mạng máy tính Máy tính truy cập máy chủ qua TCP/IP 
+World Wide Web Hệ thống tài nguyên liên kết và truy cập qua URL Trang web, hình ảnh, tài liệu 
+Website Tập hợp các webpage có liên quan Website của trường đại học 
+Webpage Một tài liệu web cụ thể index.html hoặc trang liên hệ 
+Trình duyệt Phần mềm tải, phân tích và hiển thị tài nguyên web Chrome, Edge, Firefox 
+ 
+1.1.2 Bộ công cụ tối thiểu 
+• Visual Studio Code: tạo và chỉnh sửa tệp với tô màu cú pháp, gợi ý và quản lý thư mục. 
+• Chrome hoặc Edge: chạy trang và kiểm tra kết quả. 
+• Live Server: phục vụ tệp qua địa chỉ cục bộ và tự làm mới khi lưu. 
+• Developer Tools: kiểm tra Elements, Console, Network và Accessibility. 
+• HTML Validator: phát hiện lỗi cú pháp và cấu trúc khó nhận thấy bằng mắt. 
+1.1.3 Thiết lập workspace 
+Cấu trúc ban đầu 
+hello-web/ 
+├── index.html 
+├── pages/ 
+├── images/ 
+└── README.md 
+ 
+Workspace là thư mục gốc chứa toàn bộ tài nguyên của một website. Mở cả thư mục bằng VS Code thay vì m ở 
+riêng từng tệp giúp đường dẫn, tìm kiếm và quản lý dự án nhất quán. 
+Thực hành 1 Hello Web 
+Mục tiêu: Tạo và chạy trang HTML đầu tiên. 
+1. Tạo thư mục hello-web và mở thư mục bằng VS Code. 
+2. Tạo tệp index.html tại thư mục gốc. 
+3. Nhập cấu trúc HTML5 tối thiểu như ví dụ dưới đây. 
+4. Lưu tệp, mở bằng Live Server hoặc mở trực tiếp trong trình duyệt. 
+5. Mở DevTools và tìm phần tử h1 trong thẻ Elements. 
+Sản phẩm: Ảnh chụp trang chạy thành công và tệp index.html có cấu trúc hợp lệ. 
+ 
+--- PAGE 5 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 5 
+Ví dụ 1 Trang Hello Web 
+<!doctype html> 
+<html lang="vi"> 
+<head> 
+  <meta charset="utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>Hello Web</title> 
+</head> 
+<body> 
+  <h1>Xin chào Web!</h1> 
+  <p>Đây là trang web đầu tiên của tôi.</p> 
+</body> 
+</html> 
+ 
+1.1.4 DevTools như một phòng thí nghiệm 
+DevTools cho phép quan sát trang sau khi trình duy ệt đã phân tích HTML. Thay đ ổi trong bảng Elements chỉ tác 
+động tạm thời lên bản đang hiển thị; tải lại trang sẽ đọc lại tệp gốc. Đây là cách an toàn đ ể thử nghiệm và hiểu 
+mối liên hệ giữa mã nguồn với DOM. 
+Bảng Công dụng trong bài HTML 
+Elements Xem cây DOM, thuộc tính và thứ tự lồng nhau 
+Console Quan sát lỗi và thử truy vấn DOM đơn giản 
+Network Xem tệp HTML, ảnh và tài nguyên được tải 
+Accessibility Quan sát tên truy cập và vai trò ngữ nghĩa 
+ 
+Câu hỏi tự kiểm tra 1.1 
+1. HTML, CSS và JavaScript đảm nhiệm ba vai trò khác nhau như thế nào? 
+2. Tại sao nên mở cả workspace thay vì chỉ mở tệp index.html? 
+3. Thay đổi nội dung trong bảng Elements có làm thay đổi tệp nguồn không? Vì sao? 
+1.2 Khái niệm về HTML 
+1.2.1 HTML là gì 
+HTML là viết tắt của HyperText Markup Language, tức ngôn ngữ đánh dấu siêu văn bản. HTML dùng các phần tử 
+để mô tả vai trò c ủa từng phần nội dung như tiêu đ ề, đoạn văn, đi ều hướng, bài vi ết, hình ảnh hoặc biểu mẫu. 
+HTML không ph ải ngôn ng ữ lập trình theo nghĩa thông thư ờng vì nó không t ự mô tả thuật toán hay lu ồng điều 
+khiển. 
+1.2.2 Thẻ, phần tử, thuộc tính và nội dung 
+Ví dụ 2 Giải phẫu một phần tử 
+<a href="pages/about.html">Giới thiệu</a> 
+ 
+--- PAGE 6 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 6 
+Thành phần Trong ví dụ Ý nghĩa 
+Thẻ mở <a href="pages/about.html"> Bắt đầu phần tử và chứa thuộc tính 
+Tên thẻ a Xác định đây là liên kết 
+Thuộc tính href="pages/about.html" Cung cấp thông tin bổ sung 
+Nội dung Giới thiệu Nội dung người dùng nhìn thấy 
+Thẻ đóng </a> Kết thúc phần tử 
+ 
+Một số phần tử rỗng như img, meta, input và br không bao quanh n ội dung nên không có th ẻ đóng riêng. Cách 
+viết phải tuân theo cú pháp HTML5 và không tự ý thêm dấu đóng kiểu XML nếu không cần thiết. 
+1.2.3 Lồng nhau đúng cách 
+Ví dụ 3 Lồng phần tử 
+<!-- Đúng --> 
+<p>Tôi đang học <strong>HTML</strong>.</p> 
+ 
+<!-- Sai: thứ tự đóng thẻ không khớp --> 
+<p>Tôi đang học <strong>HTML</p></strong> 
+ 
+Các phần tử phải được đóng theo thứ tự ngược với lúc mở. Cách thụt dòng nhất quán giúp quan sát quan hệ 
+cha con và phát hiện lỗi sớm. 
+1.2.4 Cấu trúc tài liệu HTML5 
+Thành phần Vai trò 
+<!doctype html> Khai báo tài liệu dùng chuẩn HTML hiện đại. 
+<html lang="vi"> Phần tử gốc; lang hỗ trợ trình đọc màn hình và công cụ tìm kiếm. 
+<head> Chứa metadata, tiêu đề tab và liên kết tài nguyên. 
+<meta charset="utf-8"> Cho phép biểu diễn tiếng Việt và ký tự Unicode. 
+<meta name="viewport" ...> Giúp kích thước hiển thị phù hợp với thiết bị. 
+<title> Tên trang trên tab trình duyệt và kết quả tìm kiếm. 
+<body> Chứa nội dung chính được trình bày cho người dùng. 
+ 
+1.2.5 Thuộc tính id và class 
+id định danh duy nhất một phần tử trong trang; class nhóm nhiều phần tử có cùng vai trò hoặc cách trình bày. Ở 
+giai đoạn HTML, chúng giúp tạo điểm neo, mô tả cấu trúc và chuẩn bị cho CSS hoặc JavaScript. 
+Ví dụ 4 id và class 
+<section id="gioi-thieu" class="noi-dung"> 
+--- PAGE 7 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 7 
+  <h2>Giới thiệu</h2> 
+  <p class="mo-ta">Khóa học nhập môn Web.</p> 
+</section> 
+ 
+Thực hành 2 Đọc và sửa cấu trúc 
+Mục tiêu: Giải thích được vai trò của từng dòng trong tài liệu HTML5. 
+1. Sao chép trang Hello Web sang tệp practice-structure.html. 
+2. Thay đổi lang, title, h1 và nội dung đoạn văn. 
+3. Cố ý xóa một thẻ đóng, quan sát kết quả bằng DevTools rồi sửa lại. 
+4. Thêm ghi chú HTML mô tả ba vùng head, header và main. 
+Sản phẩm: Tệp HTML hợp lệ và phần giải thích ngắn về ít nhất tám thành phần. 
+Câu hỏi tự kiểm tra 1.2 
+1. Phân biệt thẻ và phần tử HTML. 
+2. Vì sao thuộc tính lang và meta charset quan trọng với trang tiếng Việt? 
+3. Khi nào dùng id, khi nào dùng class? 
+1.3 Trình bày nội dung bằng HTML 
+Trong HTML, “trình bày nội dung” trước hết là chọn đúng cấu trúc và ngữ nghĩa, không phải trang trí. Màu sắc, 
+phông chữ và bố cục chi tiết thuộc về CSS. 
+1.3.1 Tiêu đề và đoạn văn 
+Ví dụ 5 Cấu trúc heading 
+<h1>Học HTML từ bản chất</h1> 
+<p>HTML mô tả cấu trúc và ý nghĩa của nội dung.</p> 
+ 
+<h2>Mục tiêu</h2> 
+<p>Sau bài học, sinh viên xây dựng được website nhiều trang.</p> 
+ 
+Mỗi trang thường có một h1 mô tả chủ đề chính. Các mức h2 đến h6 thể hiện phân cấp nội dung, không nên 
+chọn mức heading chỉ vì kích thước hiển thị. 
+1.3.2 Nhấn mạnh theo ngữ nghĩa 
+Phần tử Ý nghĩa Gợi ý sử dụng 
+strong Mức độ quan trọng cao Cảnh báo hoặc ý chính 
+em Nhấn giọng khi đọc Từ cần nhấn trong câu 
+mark Đánh dấu liên quan Kết quả tìm kiếm 
+small Thông tin phụ Ghi chú hoặc điều kiện 
+ 
+--- PAGE 8 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 8 
+1.3.3 Danh sách 
+Ví dụ 6 Danh sách có và không có thứ tự 
+<h2>Quy trình</h2> 
+<ol> 
+  <li>Tạo cấu trúc HTML.</li> 
+  <li>Thêm nội dung.</li> 
+  <li>Kiểm tra bằng trình duyệt.</li> 
+</ol> 
+ 
+<h2>Công cụ</h2> 
+<ul> 
+  <li>VS Code</li> 
+  <li>Chrome DevTools</li> 
+</ul> 
+ 
+1.3.4 Liên kết và đường dẫn 
+Ví dụ 7 Các kiểu liên kết 
+<a href="https://validator.w3.org/">HTML Validator</a> 
+<a href="pages/about.html">Trang giới thiệu</a> 
+<a href="#lien-he">Đi đến phần liên hệ</a> 
+<a href="mailto:contact@example.edu">Gửi email</a> 
+ 
+Đường dẫn tuyệt đối chứa địa chỉ đầy đủ của tài nguyên. Đường dẫn tương đối được tính từ vị trí tệp hiện tại và là 
+lựa chọn phù hợp cho các trang, ảnh cùng website. Liên kết mở tab mới nên dùng có chủ đích và kèm 
+rel="noopener" khi cần. 
+1.3.5 Hình ảnh 
+Ví dụ 8 Hình ảnh có mô tả 
+<figure> 
+  <img src="images/html-structure.png" 
+       alt="Sơ đồ cấu trúc tài liệu HTML gồm head và body" 
+       width="640" height="360"> 
+  <figcaption>Hình 1. Cấu trúc cơ bản của tài liệu HTML.</figcaption> 
+</figure> 
+ 
+alt mô tả chức năng hoặc thông tin của ảnh cho người không nhìn thấy ảnh. Ảnh trang trí thuần túy nên dùng alt 
+rỗng. Không dùng tên tệp làm nội dung alt và không lặp lại nguyên văn chú thích nếu điều đó không bổ sung giá 
+trị. 
+1.3.6 Bảng dữ liệu 
+Ví dụ 9 Bảng dữ liệu có header 
+<table> 
+  <caption>Lịch học Nội dung 1</caption> 
+  <thead> 
+    <tr><th scope="col">Buổi</th><th scope="col">Chủ đề</th></tr> 
+  </thead> 
+  <tbody> 
+    <tr><td>1</td><td>Cấu trúc HTML</td></tr> 
+    <tr><td>2</td><td>DOM và website nhiều trang</td></tr> 
+  </tbody> 
+</table> 
+--- PAGE 9 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 9 
+ 
+Chỉ dùng table cho dữ liệu có quan hệ hàng và cột, không dùng để dàn bố cục trang. caption nêu mục đích 
+bảng, còn th với scope giúp xác định tiêu đề hàng hoặc cột. 
+1.3.7 Biểu mẫu cơ bản 
+Ví dụ 10 Biểu mẫu liên hệ 
+<form action="#" method="post"> 
+  <div> 
+    <label for="ho-ten">Họ và tên</label> 
+    <input id="ho-ten" name="hoTen" type="text" required> 
+  </div> 
+  <div> 
+    <label for="email">Email</label> 
+    <input id="email" name="email" type="email" required> 
+  </div> 
+  <div> 
+    <label for="phan-hoi">Phản hồi</label> 
+    <textarea id="phan-hoi" name="phanHoi" rows="5"></textarea> 
+  </div> 
+  <button type="submit">Gửi phản hồi</button> 
+</form> 
+ 
+Mỗi trường nhập cần label liên kết bằng cặp for và id. placeholder không thay thế label. Trong website HTML 
+tĩnh, biểu mẫu chưa thể lưu dữ liệu nếu chưa có dịch vụ hoặc chương trình phía máy chủ xử lý action. 
+Thực hành 3 Trang giới thiệu học phần 
+Mục tiêu: Kết hợp các phần tử nội dung trong một trang có cấu trúc. 
+1. Tạo trang courses.html có h1 và ít nhất ba phần h2. 
+2. Thêm một danh sách mục tiêu, một hình có alt và một bảng lịch học. 
+3. Thêm liên kết quay về index.html. 
+4. Kiểm tra thứ tự heading và thử điều hướng chỉ bằng bàn phím. 
+Sản phẩm: Trang courses.html rõ nghĩa, không dùng br để tạo khoảng cách và không dùng table để dàn bố cục. 
+Câu hỏi tự kiểm tra 1.3 
+1. Vì sao không nên chọn h3 chỉ vì nó hiển thị nhỏ hơn h2? 
+2. Alt tốt cần mô tả điều gì? 
+3. Vì sao label và placeholder không thể thay thế cho nhau? 
+4. Khi nào nên dùng table? 
+1.4 Các phần tử HTML 
+1.4.1 Semantic HTML 
+Semantic HTML dùng ph ần tử phản ánh đúng vai trò n ội dung. Nh ờ đó, mã ngu ồn dễ đọc, trình đ ọc màn hình 
+hiểu cấu trúc t ốt hơn, công c ụ tìm kiếm phân tích n ội dung chính xác hơn và nhóm phát tri ển bảo trì thu ận lợi 
+hơn. 
+Ví dụ 11 Bố cục ngữ nghĩa 
+<body> 
+--- PAGE 10 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 10 
+  <header> 
+    <h1>Hello Web</h1> 
+    <nav aria-label="Điều hướng chính">...</nav> 
+  </header> 
+  <main> 
+    <article> 
+      <h2>Bài học HTML</h2> 
+      <section>...</section> 
+    </article> 
+    <aside>...</aside> 
+  </main> 
+  <footer>...</footer> 
+</body> 
+ 
+Phần tử Vai trò điển hình 
+header Phần mở đầu của trang hoặc một vùng nội dung. 
+nav Nhóm liên kết điều hướng chính. 
+main Nội dung chính duy nhất của trang. 
+section Nhóm nội dung theo chủ đề, thường có heading. 
+article Nội dung tương đối độc lập và có thể phân phối riêng. 
+aside Nội dung liên quan gián tiếp hoặc bổ trợ. 
+footer Thông tin cuối trang hoặc cuối một vùng. 
+ 
+1.4.2 div và span 
+div là vùng chứa cấp khối, span là vùng chứa nội tuyến. Cả hai không mang ngữ nghĩa riêng và chỉ nên dùng khi 
+không có phần tử semantic phù hợp hoặc khi cần điểm móc cho CSS, JavaScript. 
+1.4.3 Phần tử block và inline 
+Theo cách trình bày mặc định, phần tử khối thường bắt đầu trên dòng mới, còn phần tử nội tuyến nằm trong 
+dòng văn bản. Tuy nhiên đây là hành vi trình bày có thể thay đổi bằng CSS; quyết định chọn phần tử vẫn phải 
+dựa trên ngữ nghĩa. 
+Nhóm Ví dụ Cách hiểu 
+Cấp khối p, h1, section, article, ul Tạo một vùng nội dung trong dòng chảy tài liệu. 
+Nội tuyến a, strong, em, span, code Mô tả một phần nhỏ bên trong dòng hoặc đoạn. 
+ 
+1.4.4 Accessibility cơ bản 
+• Khai báo đúng ngôn ngữ tài liệu bằng lang="vi". 
+• Dùng heading theo trật tự logic và không bỏ cấp tùy tiện. 
+• Cung cấp alt có ý nghĩa cho ảnh truyền tải thông tin. 
+• Gắn label với từng trường nhập; nhóm lựa chọn liên quan bằng fieldset và legend. 
+--- PAGE 11 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 11 
+• Dùng button cho hành động và a cho điều hướng. 
+• Bảo đảm mọi chức năng cơ bản có thể tiếp cận bằng bàn phím. 
+• Ưu tiên phần tử HTML gốc trước khi bổ sung ARIA. 
+1.4.5 Quy ước mã nguồn 
+Quy ước Ví dụ phù hợp 
+Tên tệp chữ thường, không dấu about.html, course-list.html 
+Thụt dòng nhất quán Hai khoảng trắng cho mỗi cấp lồng 
+Thuộc tính dùng dấu ngoặc kép class="course-card" 
+Nội dung và cấu trúc tách biệt Không dùng nhiều br để tạo khoảng cách 
+Ghi chú có mục đích <!-- Điều hướng chính --> 
+ 
+1.4.6 Kiểm tra tính hợp lệ 
+Validator kiểm tra cú pháp và quan hệ cấu trúc, nhưng không chứng minh trang dễ dùng hoặc có ngữ nghĩa tốt. 
+Quy trình kiểm tra nên kết hợp validator, DevTools, thử bàn phím và rà soát nội dung bằng mắt. 
+Thực hành 4 Chuyển div thành semantic HTML 
+Mục tiêu: Cải thiện cấu trúc trang mà không làm thay đổi nội dung. 
+1. Chọn một trang đang dùng nhiều div. 
+2. Xác định vùng đầu trang, điều hướng, nội dung chính, bài viết và chân trang. 
+3. Thay div bằng phần tử semantic phù hợp. 
+4. Kiểm tra lại cây DOM và cấu trúc heading. 
+5. Chạy HTML Validator, ghi lại và sửa các lỗi. 
+Sản phẩm: Trang semantic HTML hợp lệ và bảng đối chiếu trước sau tối thiểu năm phần tử. 
+Câu hỏi tự kiểm tra 1.4 
+1. Semantic HTML mang lại lợi ích cho những đối tượng nào? 
+2. Phân biệt section với div. 
+3. Vì sao không nên dùng a thay cho button để thực hiện hành động? 
+4. Validator không đánh giá được những khía cạnh nào? 
+1.5 Khái niệm về DOM 
+1.5.1 Từ mã HTML đến cây DOM 
+Khi nhận tài liệu HTML, trình duyệt phân tích chuỗi ký tự và tạo Document Object Model. DOM là biểu diễn dạng 
+cây cho phép trình duyệt và chương trình truy cập, duyệt, thay đổi nội dung, thuộc tính hoặc cấu trúc trang. 
+--- PAGE 12 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 12 
+ 
+Hình 1. Ví dụ cây DOM của một tài liệu HTML đơn giản 
+1.5.2 Các loại nút thường gặp 
+Loại nút Mô tả Ví dụ 
+Document Điểm gốc đại diện toàn bộ tài liệu document 
+Element Nút được tạo từ phần tử HTML h1, p, a 
+Attribute Thông tin gắn với element href, id, class 
+Text Chuỗi ký tự bên trong element Xin chào Web 
+ 
+1.5.3 Quan hệ trong cây 
+• Cha và con: body là cha của h1 nếu h1 được lồng trực tiếp trong body. 
+• Tổ tiên và hậu duệ: html là tổ tiên của mọi phần tử trong head và body. 
+• Anh em: h1 và p là anh em khi có cùng phần tử cha. 
+• Nút gốc: document nằm trên cùng; documentElement thường là phần tử html. 
+1.5.4 Mã nguồn HTML và DOM có thể khác nhau 
+Trình duyệt có thể tự sửa một số lỗi hoặc chèn phần tử ngầm định khi phân tích. Ví dụ, tbody có thể xuất hiện 
+trong DOM dù không được viết tường minh. Vì vậy View Source phản ánh chuỗi HTML tải về, còn Elements phản 
+ánh DOM hiện hành. 
+1.5.5 Truy vấn và thay đổi DOM ở mức minh họa 
+Ví dụ 12 Truy vấn DOM trong Console 
+const heading = document.querySelector("h1"); 
+heading.textContent = "HTML tạo cấu trúc cho Web"; 
+ 
+const links = document.querySelectorAll("nav a"); 
+console.log(`Có ${links.length} liên kết điều hướng`); 
+
+--- PAGE 13 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 13 
+ 
+Ví dụ trên chỉ nhằm chứng minh JavaScript làm việc với các đối tượng DOM. Phần lập trình sự kiện, thao tác lớp 
+CSS và tạo nút động sẽ được học ở nội dung JavaScript. 
+Thực hành 5 Khám phá cây DOM 
+Mục tiêu: Nhận diện các nút và quan hệ cây bằng DevTools. 
+1. Mở trang courses.html và bảng Elements. 
+2. Xác định document, html, body, main và một text node. 
+3. Chọn phần tử bằng biểu tượng Inspect rồi tìm vị trí của nó trong cây. 
+4. Dùng Console với document.querySelector("h1").textContent. 
+5. Sửa tạm nội dung h1, tải lại trang và giải thích kết quả. 
+Sản phẩm: Sơ đồ DOM rút gọn và câu trả lời giải thích vì sao thay đổi tạm biến mất sau khi tải lại. 
+Câu hỏi tự kiểm tra 1.5 
+1. DOM là mã HTML hay mô hình được tạo từ HTML? 
+2. Phân biệt element node và text node. 
+3. View Source và Elements khác nhau như thế nào? 
+4. querySelector("nav a") trả về gì? 
+1.6 Xây dựng website tĩnh nhiều trang bằng HTML 
+1.6.1 Bài toán sản phẩm 
+Xây dựng website “Hello Web Learning Hub” gồm bốn trang: Trang chủ, Giới thiệu, Nội dung học tập và Liên hệ. 
+Website chỉ dùng HTML để người học tập trung vào cấu trúc, ngữ nghĩa, điều hướng và tổ chức tài nguyên. 
+1.6.2 Cấu trúc thư mục 
+Cấu trúc website hoàn chỉnh 
+hello-web/ 
+├── index.html 
+├── pages/ 
+│   ├── about.html 
+│   ├── courses.html 
+│   └── contact.html 
+├── images/ 
+│   ├── logo.png 
+│   └── html-structure.png 
+└── README.md 
+ 
+1.6.3 Hiểu đường dẫn tương đối 
+Tệp hiện tại Muốn liên kết đến href hoặc src 
+index.html pages/about.html pages/about.html 
+pages/about.html index.html ../index.html 
+--- PAGE 14 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 14 
+Tệp hiện tại Muốn liên kết đến href hoặc src 
+pages/courses.html images/html-structure.png ../images/html-structure.png 
+pages/contact.html courses.html courses.html 
+ 
+Dấu ../ đi lên một cấp thư mục. Sai đường dẫn tương đối là nguyên nhân phổ biến khiến liên kết hoặc ảnh hoạt 
+động ở một trang nhưng hỏng ở trang khác. 
+1.6.4 Điều hướng nhất quán 
+Ví dụ 13 Điều hướng dùng trong các trang thuộc thư mục pages 
+<nav aria-label="Điều hướng chính"> 
+  <ul> 
+    <li><a href="../index.html">Trang chủ</a></li> 
+    <li><a href="about.html">Giới thiệu</a></li> 
+    <li><a href="courses.html">Nội dung học tập</a></li> 
+    <li><a href="contact.html">Liên hệ</a></li> 
+  </ul> 
+</nav> 
+ 
+1.6.5 Khung trang đề xuất 
+Ví dụ 14 Khung trang con 
+<!doctype html> 
+<html lang="vi"> 
+<head> 
+  <meta charset="utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>Giới thiệu | Hello Web</title> 
+</head> 
+<body> 
+  <header> 
+    <a href="../index.html">Hello Web</a> 
+    <nav aria-label="Điều hướng chính">...</nav> 
+  </header> 
+  <main> 
+    <h1>Giới thiệu</h1> 
+    <p>Nội dung chính của trang.</p> 
+  </main> 
+  <footer> 
+    <p>&copy; 2026 Hello Web Learning Hub</p> 
+  </footer> 
+</body> 
+</html> 
+ 
+1.6.6 Quy trình triển khai 
+1. Phân tích nội dung và xác định danh sách trang. 
+2. Thiết kế sơ đồ điều hướng và cấu trúc thư mục. 
+3. Tạo khung HTML chung với header, nav, main và footer. 
+4. Viết nội dung riêng cho từng trang bằng phần tử semantic. 
+5. Thiết lập đường dẫn tương đối cho liên kết và hình ảnh. 
+6. Kiểm tra từng trang ở kích thước cửa sổ khác nhau. 
+--- PAGE 15 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 15 
+7. Duyệt toàn bộ liên kết, dùng bàn phím và chạy validator. 
+8. Hoàn thiện README mô tả cách mở và cấu trúc website. 
+1.6.7 Checklist nghiệm thu 
+Tiêu chí Đạt khi 
+Cấu trúc Có ít nhất bốn trang HTML và thư mục tài nguyên rõ ràng. 
+Điều hướng Mọi trang có thể đi đến các trang chính và quay về Trang chủ. 
+Metadata Mỗi trang có lang, charset, viewport và title riêng. 
+Ngữ nghĩa Dùng header, nav, main, section hoặc article và footer hợp lý. 
+Nội dung Có heading, đoạn văn, danh sách, hình ảnh và bảng hoặc biểu mẫu. 
+Accessibility Ảnh có alt; form có label; heading logic; dùng được bằng bàn phím. 
+Chất lượng mã Thụt dòng nhất quán, tên tệp chuẩn, không có lỗi validator nghiêm trọng. 
+Liên kết Không có liên kết hoặc tài nguyên bị hỏng. 
+ 
+1.6.8 Rubric đánh giá sản phẩm 
+Hạng mục Trọng số Mô tả mức hoàn thành tốt 
+Cấu trúc và điều hướng 20% Tổ chức thư mục hợp lý; liên kết hai chiều đầy đủ. 
+HTML hợp lệ 20% Cú pháp đúng; metadata đầy đủ; không có lỗi cấu trúc. 
+Ngữ nghĩa 20% Chọn phần tử đúng vai trò; heading thể hiện rõ phân cấp. 
+Nội dung 15% Nội dung rõ, đủ các loại phần tử và phù hợp mục tiêu trang. 
+Accessibility 15% Alt, label, điều hướng bàn phím và tên liên kết rõ ràng. 
+Tài liệu dự án 10% README mô tả sản phẩm, cấu trúc và cách chạy. 
+ 
+Bài thực hành tổng hợp Hello Web Learning Hub 
+Mục tiêu: Hoàn thành website tĩnh nhiều trang có thể nghiệm thu độc lập. 
+1. Tạo website theo cấu trúc thư mục đã cho. 
+2. Mỗi thành viên chịu trách nhiệm ít nhất một trang nhưng cả nhóm thống nhất khung semantic. 
+3. Chạy website bằng Live Server và kiểm tra toàn bộ luồng điều hướng. 
+4. Dùng validator cho từng trang, ghi kết quả vào README. 
+5. Đổi máy hoặc đổi thư mục chứa dự án để kiểm tra đường dẫn tương đối. 
+6. Nộp toàn bộ source code và ảnh chụp bốn trang. 
+Sản phẩm: Website bốn trang, README, báo cáo kiểm thử ngắn và minh chứng đóng góp. 
+--- PAGE 16 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 16 
+Tổng kết Nội dung 1 
+HTML tạo nền móng cho mọi giao diện web. Một tài liệu HTML tốt không chỉ hiển thị được mà còn phải biểu đạt 
+đúng cấu trúc, dễ hiểu với con người, máy tìm kiếm, trình đọc màn hình và chương trình thao tác DOM. Website 
+nhiều trang là bài ki ểm tra tổng hợp về cú pháp, semantic HTML, đư ờng dẫn, điều hướng và kỷ luật tổ chức dự 
+án. 
+Bản đồ khái niệm 
+Khái niệm trung tâm Liên hệ 
+HTML Mô tả cấu trúc và ngữ nghĩa của tài liệu. 
+Element Đơn vị cấu trúc tạo bởi thẻ, thuộc tính và nội dung. 
+Semantic HTML Chọn phần tử theo ý nghĩa thay vì hình thức. 
+DOM Mô hình cây được trình duyệt tạo từ HTML. 
+Website tĩnh Nhiều tài liệu HTML và tài nguyên liên kết bằng URL. 
+Chất lượng Hợp lệ, dễ tiếp cận, rõ cấu trúc và không có liên kết hỏng. 
+ 
+Câu hỏi ôn tập 
+1. HTML đóng vai trò gì trong mối quan hệ HTML, CSS và JavaScript? 
+2. Một tài liệu HTML5 tối thiểu cần các thành phần nào? 
+3. Thẻ, phần tử và thuộc tính khác nhau như thế nào? 
+4. Tại sao cấu trúc heading không nên lựa chọn theo kích thước chữ? 
+5. Khi nào ảnh cần alt rỗng? 
+6. Phân biệt liên kết tuyệt đối, tương đối và liên kết nội trang. 
+7. Semantic HTML hỗ trợ accessibility và bảo trì ra sao? 
+8. DOM khác mã nguồn HTML ở điểm nào? 
+9. Từ pages/contact.html, đường dẫn nào trỏ về index.html? 
+10. Một quy trình kiểm thử website tĩnh cần những bước nào? 
+Bài tập mở rộng 
+• Bổ sung trang FAQ dùng danh sách mô tả dl, dt và dd. 
+• Tạo mục lục nội trang bằng id và liên kết bắt đầu bằng #. 
+• Cải thiện form liên hệ bằng fieldset, legend, radio và checkbox. 
+• So sánh cây DOM trước và sau khi trình duyệt tự chèn tbody vào table. 
+• Thực hiện peer review giữa hai nhóm bằng checklist nghiệm thu. 
+  
+--- PAGE 17 ---
+LẬP TRÌNH WEB VÀ ỨNG DỤNG DI ĐỘNG  |  NỘI DUNG 1 
+Trang 17 
+Phụ lục A Cheat sheet HTML 
+Mục đích Phần tử thường dùng 
+Cấu trúc tài liệu html, head, meta, title, body 
+Cấu trúc ngữ nghĩa header, nav, main, section, article, aside, footer 
+Văn bản h1-h6, p, strong, em, mark, small 
+Nhóm và danh sách div, span, ul, ol, li, dl, dt, dd 
+Liên kết và media a, img, figure, figcaption, audio, video 
+Dữ liệu dạng bảng table, caption, thead, tbody, tr, th, td 
+Biểu mẫu form, label, input, textarea, select, option, button, fieldset, legend 
+Mã và trích dẫn code, pre, blockquote, q 
+ 
+Mẫu tự kiểm tra trước khi nộp 
+• □ Mọi trang đều khai báo doctype, lang, charset, viewport và title. 
+• □ Mỗi trang có một chủ đề chính thể hiện bằng h1. 
+• □ Cấu trúc heading phản ánh đúng phân cấp nội dung. 
+• □ Liên kết có nội dung rõ nghĩa và không bị hỏng. 
+• □ Mọi ảnh thông tin có alt phù hợp. 
+• □ Mọi trường nhập có label. 
+• □ Không dùng table để dàn bố cục và không dùng br để tạo khoảng cách. 
+• □ Mã được thụt dòng nhất quán và đã qua validator. 
+• □ Toàn bộ trang có thể duyệt bằng bàn phím. 
+• □ README mô tả cấu trúc và cách chạy website. 
+Hướng học tiếp 
+CSS để kiểm soát trình bày và b ố cục; JavaScript đ ể xử lý sự kiện và thay đ ổi DOM; Git đ ể quản lý phiên b ản; 
+GitHub Pages để công bố website tĩnh. 
+Tài liệu tham khảo 
+1. WHATWG. HTML Living Standard. https://html.spec.whatwg.org/ 
+2. MDN Web Docs. HTML: HyperText Markup Language. https://developer.mozilla.org/docs/Web/HTML 
+3. W3C. Markup Validation Service. https://validator.w3.org/ 
+4. W3C Web Accessibility Initiative. Tutorials and accessibility fundamentals. https://www.w3.org/WAI/ 
+5. WebAIM. Introduction to Web Accessibility. https://webaim.org/intro/ 

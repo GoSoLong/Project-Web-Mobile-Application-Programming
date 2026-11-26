@@ -1,0 +1,302 @@
+--- PAGE 1 ---
+AI CHAT  /  DEVELOPER GUIDE
+Phiên bản 1.0  •  09/10/2026
+DEVELOPER GUIDE
+AI Chat — Node.js + Express + React + Vite + OpenAI Responses API
+Tái lập từ đầu • Phát triển • Kiểm thử • Build • Triển khai • Vận hành
+Phạm vi: tài liệu kỹ thuật được đối chiếu với mã nguồn chatgpt-node-react.zip (15 tệp) ngày 
+09/10/2026. Mọi ví dụ cấu hình dùng giá trị giả định; không chứa bí mật.
+1. Phạm vi và kết quả mong đợi
+ Ứng dụng web có sidebar hội thoại, tạo/đổi tên/xóa chat, nhập câu hỏi, nhận câu trả lời 
+streaming và dừng luồng.
+ Backend Express cung cấp REST API; lưu lịch sử trong JSON; kết nối OpenAI trên máy chủ.
+ Phục vụ phát triển local một người dùng. Không triển khai public nguyên trạng vì thiếu xác 
+thực, phân quyền, database nhiều người dùng.
+2. Kiến trúc và luồng dữ liệu
+Browser (React/Vite :5173)
+    | HTTP /api/* qua Vite dev proxy
+    v
+Express API (:3001) ---> JSON store (server/data/chats.json)
+    | Responses API / stream:true / store:false
+    v
+OpenAI --> delta events --> Express NDJSON --> fetch stream reader --> React UI
+Client: client/src/App.jsx quản lý state, hội thoại và AbortController; client/src/api.js gọi fetch, 
+parse các dòng NDJSON. Server: server/src/index.js tạo endpoint, CORS, rate limiter, streaming 
+và error handler. server/src/store.js dùng Promise queue + ghi file tạm rồi rename để tuần tự 
+hóa thao tác trong một tiến trình.
+3. Stack và yêu cầu môi trường
+Thành phần Giá trị trong dự án
+Runtime Node.js >= 22.12; npm
+Frontend React 19, Vite 6, lucide-react
+Backend Express 5, openai SDK 5, cors, dotenv, 
+express-rate-limit
+Persistence server/data/chats.json; tự tạo ở lần ghi đầu
+AI OpenAI Responses API, streaming
+Đặc tính ES modules ở client/server; root scripts điều 
+phối npm
+Chuẩn bị: Git (tùy chọn), Terminal/PowerShell, API key hợp lệ và tài khoản API có quyền dùng 
+model đang cấu hình. API phát sinh chi phí theo mức dùng.
+4. Tái lập dự án từ đầu
+4.1. Tạo cấu trúc thư mục
+mkdir chatgpt-node-react && cd chatgpt-node-react
+mkdir -p client/src server/src
+Trên PowerShell có thể dùng New-Item -ItemType Directory -Force cho các thư mục. Khởi tạo 
+package.json tại root, client và server theo mục 4.2; sau đó tạo đúng các tệp trong cây dự án.
+--- PAGE 2 ---
+AI CHAT  /  DEVELOPER GUIDE
+Phiên bản 1.0  •  09/10/2026
+chatgpt-node-react/
+  .gitignore
+  package.json
+  README.md
+  client/
+    index.html
+    package.json
+    vite.config.js
+    src/App.jsx
+    src/api.js
+    src/main.jsx
+    src/styles.css
+  server/
+    .env.example
+    package.json
+    src/index.js
+    src/store.js
+    src/store.test.js
+4.2. Khai báo script và cài thư viện
+Root package.json dùng concurrently để chạy song song server và client:
+"scripts": {
+  "dev": "concurrently -k \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+  "install:all": "npm install --prefix server && npm install --prefix client",
+  "test": "npm test --prefix server",
+  "build": "npm run build --prefix client"
+}
+Server sử dụng scripts dev: node --watch src/index.js; start: node src/index.js; test: node --test. 
+Client sử dụng dev: vite --host 127.0.0.1; build: vite build; preview: vite preview. Tạo package 
+manifest cùng dependency versions từ ZIP đi kèm dự án để có phiên bản tái lập sát nhất.
+npm install
+npm run install:all
+4.3. Quy trình viết mã theo thứ tự
+ Tạo server/src/store.js: createStore(file) trả read() và transact(fn); ghi atomically bằng .tmp 
++ rename, serialize thao tác bằng queue.
+ Tạo server/src/index.js: express.json(20kb), CORS, limiter 50 yêu cầu/phút/ip; khai báo 7 
+route; OpenAI client từ OPENAI_API_KEY.
+ Tạo client/src/api.js: wrapper api() cho JSON REST và streamChat() đọc 
+response.body.getReader(), TextDecoder và từng dòng NDJSON.
+ Tạo App.jsx: nạp danh sách hội thoại, chọn/tạo chat, cập nhật UI theo start/delta/error, 
+AbortController cho nút Dừng; styles.css và main.jsx render app.
+ Tạo vite.config.js với proxy /api đến http://localhost:3001; index.html với div#root; kiểm 
+thử store.test.js.
+ Sao chép nội dung đầy đủ từng file từ mã nguồn ZIP làm baseline chính xác; hướng dẫn 
+này mô tả chức năng và trật tự tái tạo, không in lại ~25 KB mã trong từng chương.
+5. Cấu hình môi trường và secrets
+cp server/.env.example server/.env
+# PowerShell: Copy-Item server/.env.example server/.env
+OPENAI_API_KEY=your_secret_here
+OPENAI_MODEL=gpt-5.4-mini
+PORT=3001
+CLIENT_ORIGIN=http://localhost:5173
+Không commit .env hoặc server/data/chats.json. OPENAI_MODEL là giá trị cấu hình trong dự án, 
+không bảo đảm mọi tài khoản có quyền truy cập: nếu nhận lỗi model, chọn model đang được 
+tài khoản API hỗ trợ. Chỉ Node.js backend được giữ API key. CLIENT_ORIGIN phải khớp origin 
+giao diện; khi build production cần cấu hình tương ứng.
+--- PAGE 3 ---
+AI CHAT  /  DEVELOPER GUIDE
+Phiên bản 1.0  •  09/10/2026
+6. API contract và dữ liệu
+Method / URL Request Kết quả
+GET /api/health — {ok, model, configured}
+GET /api/chats — Danh sách metadata, mới 
+nhất trước
+POST /api/chats — 201, chat mới
+GET /api/chats/:id — Chat gồm messages hoặc 
+404
+PATCH /api/chats/:id {title: string} Chat cập nhật; 400/404
+DELETE /api/chats/:id — 204; 404; 409 nếu đang 
+stream
+POST 
+/api/chats/:id/messages
+{message: string} NDJSON 
+start/delta/error/done
+Ràng buộc: title phải khác rỗng và tối đa 100 ký tự; message phải có 1–4.000 ký tự; body JSON 
+giới hạn 20 KB; một cuộc hội thoại chỉ cho phép một stream đang xử lý. Lưu ý giới hạn được 
+kiểm tra theo độ dài JavaScript string.
+6.1. Ví dụ gọi API
+curl http://localhost:3001/api/health
+curl -X POST http://localhost:3001/api/chats
+curl -N -X POST http://localhost:3001/api/chats/<CHAT_ID>/messages \
+  -H "Content-Type: application/json" \
+  -d '{"message":"Xin chào"}'
+Dạng NDJSON trả về (minh họa):
+{"type":"start","message":{"id":"...","role":"user",...}}
+{"type":"delta","text":"Xin "}
+{"type":"delta","text":"chào!"}
+{"type":"done"}
+Nếu lỗi sau khi đã mở stream, server gửi event error; client nhận onError. Vì thế không nên coi 
+HTTP 200 là bằng chứng câu trả lời AI hoàn tất. Xác thực luồng kết thúc bằng done và trạng 
+thái lỗi.
+6.2. Mô hình dữ liệu
+{"id":"uuid","title":"...","createdAt":"ISO timestamp",
+ "updatedAt":"ISO timestamp","messages":[
+  {"id":"uuid","role":"user|assistant",
+   "content":"...","createdAt":"ISO timestamp"}
+ ]}
+Server gửi tối đa 30 tin nhắn gần nhất làm context tới AI. Đây là giới hạn slice(-30), không phải 
+tóm tắt lịch sử. Với cuộc hội thoại dài, thông tin cũ có thể không còn trong context.
+7. Luồng streaming và xử lý hủy
+ UI POST message với AbortSignal; backend lưu tin nhắn người dùng trước khi bắt đầu phản 
+hồi AI.
+ Backend gọi client.responses.create({model, instructions, input: history, stream:true, 
+store:false}); khi có response.output_text.delta thì viết mỗi event NDJSON kèm newline.
+ Client ghép chunk TextDecoder theo newline, parse từng JSON event và nối text delta vào 
+câu trả lời đang hiển thị.
+ Khi người dùng Dừng/ngắt kết nối, AbortController hủy request upstream; phần assistant 
+text đã sinh có thể vẫn được lưu, không có rollback tự động.
+ Không có auth, isolation theo user hay resume stream trong baseline. Nên bổ sung test lỗi 
+stream, abort và dữ liệu partial trước khi phát hành.
+--- PAGE 4 ---
+AI CHAT  /  DEVELOPER GUIDE
+Phiên bản 1.0  •  09/10/2026
+8. Chạy phát triển và build
+# Từ thư mục gốSc
+npm run dev
+# React: http://localhost:5173
+# API:   http://localhost:3001/api/health
+ 
+# Build frontend
+npm run build
+# ĐầVu ra: client/dist/
+ 
+# Test backend
+npm test
+Vite dev server proxy /api đến backend; khi chạy hai process riêng biệt cần bảo đảm cả hai 
+hoạt động. Lệnh npm run build chỉ đóng gói frontend; không tự host dist bằng Express ở 
+baseline.
+9. Chiến lược kiểm thử
+9.1. Unit tests hiện có
+server/src/store.test.js kiểm tra 12 thao tác ghi đồng thời, số bản ghi và tính toàn vẹn danh 
+sách ID; sử dụng Node built-in test runner.
+npm test
+node --check server/src/index.js
+node --check server/src/store.js
+9.2. Ma trận kiểm thử thủ công
+ID Thao tác Kết quả kỳ vọng
+T01 Mở giao diện, tạo chat Chat mới xuất hiện sidebar
+T02 Gửi câu hỏi hợp lệ Có start/delta/done, câu trả 
+lời hiển thị
+T03 Tải lại trang Lịch sử còn trong chats.json
+T04 Đổi tên chat Tiêu đề cập nhật sau refresh
+T05 Xóa chat 204 và biến mất khỏi danh 
+sách
+T06 Nhập message trống / >4000 
+ký tự
+HTTP 400
+T07 Thiếu API key Health configured:false, 
+POST message 503
+T08 Gửi 2 stream cùng chat Lần thứ hai HTTP 409
+T09 Dừng stream đang trả lời Request bị hủy; kiểm tra 
+partial answer
+T10 Gọi ID không tồn tại HTTP 404
+T11 Nhập title trống hoặc >100 
+ký tự
+HTTP 400
+T12 Gửi quá 50 requests/phút/IP HTTP 429
+9.3. Test tích hợp nên bổ sung
+ Mock SDK OpenAI để kiểm tra thứ tự start/delta/done, lỗi response.failed, stream ngắt, dữ 
+liệu lưu một lần.
+ Test tự động tất cả CRUD endpoint bằng HTTP client/test runner, bao gồm 
+400/404/409/429 và CORS.
+ Test frontend với Vitest/React Testing Library; browser E2E với Playwright cho tạo chat, 
+refresh, dừng stream.
+--- PAGE 5 ---
+AI CHAT  /  DEVELOPER GUIDE
+Phiên bản 1.0  •  09/10/2026
+ Kiểm tra bảo mật: không lộ key trong bundle, XSS qua text người dùng, kiểm tra origin, 
+logging không ghi secrets.
+ CI: chạy npm ci nếu đã commit package-lock ở các workspace; npm test; npm run build; 
+kiểm tra dependency và smoke test.
+10. Triển khai staging/production
+Không public nguyên trạng. Để chạy staging nội bộ có kiểm soát, một phương án là: build 
+React thành static files trên Nginx, API Node.js chạy riêng dưới process manager/systemd; 
+reverse proxy /api sang localhost:3001, TLS ở Nginx, env từ secret manager. Lưu ý JSON 
+storage chỉ phù hợp một tiến trình, một instance và dữ liệu trên ổ đĩa bền vững.
+10.1. Mẫu quy trình triển khai Linux
+# Trên máy chu Y đã cài Node.js và Nginx
+npm install
+npm run install:all
+npm run build
+# Tạo server/.env bằng secret an toàn (khống copy vào web root)
+cd server && npm start
+Ví dụ cấu hình Nginx cần chỉnh đường dẫn và domain:
+server {
+  listen 443 ssl;
+  server_name chat.example.com;
+  # ssl_certificate /path/fullchain.pem;
+  # ssl_certificate_key /path/privkey.pem;
+  root /srv/ai-chat/client/dist;
+  index index.html;
+  location / { try_files $uri $uri/ /index.html; }
+  location /api/ {
+    proxy_pass http://127.0.0.1:3001;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    proxy_read_timeout 180s;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+}
+Cấu hình TLS trên chỉ là khung minh họa và sẽ không hoạt động nếu chưa cấp certificate. Với 
+CORS, đặt CLIENT_ORIGIN=https://chat.example.com. Nếu đặt API sau reverse proxy, cần đánh 
+giá trust proxy/giới hạn rate theo IP thật và độ tin cậy của proxy. Dùng dịch vụ systemd hoặc 
+container để tự khởi động lại khi lỗi.
+10.2. Checklist bắt buộc trước khi public
+ Xác thực người dùng, phân quyền truy cập chat theo owner; không dùng shared JSON file 
+cho nhiều tài khoản.
+ Chuyển lưu trữ sang PostgreSQL với migrations, backups, transaction và index; thêm 
+tenant isolation.
+ Thiết lập HTTPS, bảo vệ secrets, CORS allowlist, CSRF strategy phù hợp kiểu auth, limiter 
+theo người dùng và hạn mức chi phí/token.
+ Theo dõi lỗi/latency/chi phí AI; log có redaction, request ID, alerting và quy trình xử lý sự 
+cố.
+ Chính sách lưu giữ/xóa dữ liệu và quyền riêng tư; kiểm soát đầu vào, abuse và nội dung 
+theo mục đích sản phẩm.
+ Kiểm thử load, rollback deployment, chiến lược khôi phục dữ liệu và CI/CD.
+11. Troubleshooting
+Triệu chứng Nguyên nhân / cách xử lý
+--- PAGE 6 ---
+AI CHAT  /  DEVELOPER GUIDE
+Phiên bản 1.0  •  09/10/2026
+503 khi chat OPENAI_API_KEY thiếu; kiểm tra server/.env 
+và restart
+Model not found / access denied Đổi OPENAI_MODEL sang model tài khoản 
+được cấp quyền
+CORS blocked CLIENT_ORIGIN khác origin đang truy cập; 
+kiểm tra host/port
+Port in use Đổi PORT hoặc dừng process đang chiếm 
+3001/5173
+UI không gọi được API Backend chưa chạy, proxy Vite sai hoặc 
+đang dùng static build không có reverse 
+proxy
+Stream chậm / không hiển thị Proxy buffering; cần proxy_buffering off và 
+kiểm tra NDJSON
+Lỗi JSON dữ liệu Kiểm tra server/data/chats.json và quyền 
+ghi; backup trước khi sửa
+Một số nội dung cũ bị quên Context giới hạn 30 tin nhắn
+Lỗi build/npm Kiểm tra Node >=22.12, cài lại dependency 
+và đọc log npm
+12. Hướng mở rộng và Definition of Done
+ Tách route/controller/service/repository để dễ unit test, dependency injection cho OpenAI 
+client và store.
+ Thêm users/auth, database schema users/chats/messages, pagination và full-text search.
+ Thêm markdown renderer có sanitize, upload tài liệu/RAG, tùy chọn model, quan trắc 
+usage và retry phù hợp.
+ Một thay đổi chỉ được coi là hoàn tất khi: có test tự động, kiểm thử lỗi, build thành công, 
+không lộ key, cập nhật tài liệu API/migration và có phương án rollback.
+13. Tham chiếu nguồn
+Nguồn triển khai cụ thể: chatgpt-node-react.zip, README.md, root/server/client package.json, 
+server/src/index.js, store.js, store.test.js, client/src/api.js, App.jsx. Tài liệu API: 
+https://platform.openai.com/docs/api-reference/responses. Hướng dẫn Node.js: 
+https://nodejs.org/en/learn. React: https://react.dev. Vite: https://vite.dev.
+Lưu ý xác minh: Developer Guide được viết theo source trong gói dự án, không thay thế review 
+bảo mật, kiểm thử end-to-end hoặc xác nhận truy cập AI model trên môi trường triển khai thực 
+tế.

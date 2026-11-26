@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "JourneyLink Mobile",
+    "slug": "journeylink-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": { "package": "vn.journeylink.mobile", "permissions": ["ACCESS_COARSE_LOCATION", "ACCESS_FINE_LOCATION"] },
+    "plugins": [["expo-location", { "locationWhenInUsePermission": "JourneyLink cần vị trí để ghi hành trình khi bạn bấm Bắt đầu." }]]
+  }
+}

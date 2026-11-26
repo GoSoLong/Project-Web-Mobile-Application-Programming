@@ -1,0 +1,344 @@
+--- PAGE 1 ---
+NỘI DUNG 1
+Ngôn ngữ HTML
+Từ tài liệu đầu tiên đến website tĩnh nhiều
+trang
+Bài giảng Lập trình Web và Ứng dụng di động
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 1
+--- PAGE 2 ---
+Mục tiêu học tập 02
+• Giải thích vai trò của HTML trong hệ sinh thái web
+• Tạo tài liệu HTML5 có cấu trúc và metadata thiết yếu
+• Chọn phần tử phù hợp với ý nghĩa của nội dung
+• Phân tích tài liệu dưới dạng cây DOM
+• Xây dựng website tĩnh nhiều trang bằng đường dẫn
+tương đối
+HTML
+Cấu trúc
+Ngữ nghĩa
+DOM
+Website
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 2
+--- PAGE 3 ---
+Lộ trình Nội dung 1 03
+1.1
+Môi trường
+Hello Web
+1.2
+Khái niệm
+Cú pháp HTML5
+1.3
+Nội dung
+Văn bản và form
+1.4
+Phần tử
+Semantic HTML
+1.5
+DOM
+Cây tài liệu
+1.6
+Website
+Nhiều trang tĩnh
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 3
+--- PAGE 4 ---
+Web, website và webpage 04
+Khái niệm Cách hiểu trong bài học
+Internet Hạ tầng mạng kết nối thiết bị và mạng máy tính
+World Wide Web Hệ thống tài nguyên liên kết và truy cập bằng URL
+Website Tập hợp các webpage có liên quan
+Webpage Một tài liệu web cụ thể
+Trình duyệt Tải, phân tích và hiển thị tài nguyên web
+HTML cung cấp cấu 
+trúc để trình duyệt 
+biến nội dung 
+thành một trang có 
+thể đọc và tương 
+tác.
+Chrome DevTools giúp quan 
+sát kết quả phân tích đó dưới 
+dạng DOM.
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 4
+--- PAGE 5 ---
+Môi trường làm việc và workspace 05
+VS Code Soạn thảo và quản lý dự án
+Trình duyệt Chạy trang và mở DevTools
+Live Server Phục vụ trang qua địa chỉ cục bộ
+Validator Kiểm tra cú pháp và cấu trúc
+CẤU TRÚC WORKSPACE
+hello-web/
+├── index.html
+├── pages/
+├── images/
+└── README.md
+Mở cả thư mục bằng VS Code để 
+đường dẫn, tìm kiếm và quản lý tệp 
+nhất quán.
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 5
+--- PAGE 6 ---
+Trang Hello Web đầu tiên 06
+INDEX.HTML
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello Web</title>
+</head>
+<body>
+<h1>Xin chào Web!</h1>
+<p>Đây là trang web đầu tiên của tôi.</p>
+</body>
+</html>
+Quy trình thực hành
+1 Tạo thư mục hello-web
+2 Tạo tệp index.html
+3 Lưu và mở bằng trình duyệt
+4 Kiểm tra h1 trong DevTools
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 6
+--- PAGE 7 ---
+HTML trong bộ ba công nghệ web 07
+HTML
+Cấu trúc và ý nghĩa
+CSS
+Trình bày và bố cục
+JavaScript
+Hành vi và tương 
+tác
+Trong giai đoạn đầu, bài học dùng HTML thuần để làm rõ lớp cấu trúc 
+trước khi bổ sung CSS và JavaScript.
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 7
+--- PAGE 8 ---
+Giải phẫu một phần tử HTML 08
+PHẦN TỬ LIÊN KẾT
+<a href="pages/about.html">Giới thiệu</a>
+Thẻ mở
+<a ...>
+Tên thẻ
+a
+Thuộc tính
+href="..."
+Nội dung
+Giới thiệu
+Thẻ đóng
+</a>
+Phần tử lồng nhau phải đóng theo thứ tự ngược với lúc mở.
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 8
+--- PAGE 9 ---
+Cấu trúc tài liệu HTML5 09
+KHUNG TÀI LIỆU
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-
+scale=1">
+<title>Tên trang</title>
+</head>
+<body>
+Nội dung hiển thị
+</body>
+</html>
+doctype Chọn chế độ HTML hiện đại
+lang Khai báo ngôn ngữ tài liệu
+head Chứa metadata và liên kết tài 
+nguyên
+title Đặt tên cho tab trình duyệt
+body Chứa nội dung người dùng nhìn thấy
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 9
+--- PAGE 10 ---
+Các phần tử trình bày nội dung 10
+Tiêu đề h1 đến h6
+Phân cấp nội dung
+Văn bản p, strong, em
+Đoạn và nhấn mạnh
+Danh sách ul, ol, li
+Nhóm mục hoặc trình tự
+Liên kết a
+Điều hướng và tham chiếu
+Hình ảnh img, figure
+Nội dung trực quan
+Dữ liệu table
+Quan hệ hàng và cột
+Biểu mẫu form, input
+Thu thập dữ liệu
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 10
+--- PAGE 11 ---
+Liên kết, đường dẫn và hình ảnh 11
+LIÊN KẾT VÀ ẢNH
+<a href="pages/about.html">Giới thiệu</a>
+<a href="#lien-he">Đi đến phần liên hệ</a>
+<img src="images/dom.png"
+alt="Sơ đồ cây DOM của trang HTML"
+width="640" height="360">
+Đường dẫn tương đối
+•Tính từ vị trí của tệp hiện tại
+•Phù hợp cho tài nguyên trong 
+cùng website
+•Cần kiểm thử từ từng trang con
+Nội dung alt
+•Mô tả thông tin hoặc chức năng 
+của ảnh
+•Dùng alt rỗng cho ảnh trang trí 
+thuần túy
+•Không dùng tên tệp làm mô tả
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 11
+--- PAGE 12 ---
+Bảng dữ liệu và biểu mẫu 12
+Bảng dữ liệu
+TABLE
+<table>
+<caption>Lịch học</caption>
+<thead>
+<tr><th scope="col">Buổi</th><th scope="col">Chủ 
+đề</th></tr>
+</thead>
+<tbody>...</tbody>
+</table>
+Chỉ dùng table cho dữ liệu có quan hệ hàng và cột.
+Biểu mẫu
+FORM
+<form action="#" method="post">
+<label for="email">Email</label>
+<input id="email" name="email" type="email" required>
+<button type="submit">Gửi</button>
+</form>
+label liên kết với trường nhập bằng cặp for và id. 
+placeholder không thay thế label.
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 12
+--- PAGE 13 ---
+Semantic HTML 13
+BỐ CỤC NGỮ NGHĨA
+<body>
+<header>...</header>
+<nav>...</nav>
+<main>
+<article>
+<section>...</section>
+</article>
+<aside>...</aside>
+</main>
+<footer>...</footer>
+</body>
+Ý nghĩa trước hình thức
+•Mã nguồn dễ đọc và bảo trì
+•Trình đọc màn hình hiểu cấu trúc tốt hơn
+•Công cụ tìm kiếm nhận diện nội dung 
+chính
+•CSS và JavaScript có điểm móc rõ ràng
+div và span không mang ngữ nghĩa riêng. Chỉ 
+dùng khi không có phần tử phù hợp hoặc cần 
+điểm móc kỹ thuật.
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 13
+--- PAGE 14 ---
+Accessibility cơ bản 14
+Kiểm tra Yêu cầu
+Ngôn ngữ Khai báo lang="vi"
+Heading Phản ánh đúng phân cấp nội dung
+Hình ảnh Có alt phù hợp với mục đích
+Biểu mẫu Mỗi trường nhập có label
+Điều hướng Dùng được bằng bàn phím
+Phần tử Dùng button cho hành động và a cho liên kết
+Nguyên tắc
+Ưu tiên phần tử 
+HTML gốc trước 
+khi bổ sung 
+ARIA.
+Validator phát hiện lỗi cấu 
+trúc, nhưng không thay thế 
+kiểm thử bằng bàn phím và 
+rà soát nội dung.
+Nguồn: Tài liệu bài giảng; W3C Web Accessibility Initiative 14
+--- PAGE 15 ---
+DOM: mô hình cây của tài liệu 15
+Các loại nút
+•Document: gốc của tài liệu
+•Element: phần tử HTML
+•Attribute: thông tin gắn với 
+element
+•Text: chuỗi ký tự bên trong 
+element
+Quan hệ cây
+Cha, con, tổ tiên, hậu duệ và anh em 
+mô tả vị trí của các nút trong tài liệu.
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 15
+--- PAGE 16 ---
+Mã nguồn HTML và DOM hiện hành 16
+View Source
+Chuỗi HTML mà trình duyệt tải về
+Elements
+Cây DOM sau khi trình duyệt phân tích và 
+sửa lỗi
+MINH HỌA TRUY VẤN DOM
+const heading = document.querySelector("h1");
+heading.textContent = "HTML tạo cấu trúc cho Web";
+Thay đổi trong DevTools chỉ tác động tạm thời. Tải lại trang sẽ đọc lại tệp 
+nguồn.
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 16
+--- PAGE 17 ---
+Website tĩnh nhiều trang 17
+CẤU TRÚC DỰ ÁN
+hello-web/
+├── index.html
+├── pages/
+│   ├── about.html
+│   ├── courses.html
+│   └── contact.html
+├── images/
+│   ├── logo.png
+│   └── html-structure.png
+└── README.md
+Bốn trang, một hệ thống điều hướng
+Trang chủ index.html
+Giới thiệu pages/about.html
+Học tập pages/courses.html
+Liên hệ pages/contact.html
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 17
+--- PAGE 18 ---
+Đường dẫn tương đối giữa các trang 18
+Tệp hiện tại Tài nguyên cần mở href hoặc src
+index.html pages/about.html pages/about.html
+pages/about.html index.html ../index.html
+pages/courses.html images/html-structure.png ../images/html-structure.png
+pages/contact.html courses.html courses.html
+ĐIỀU HƯỚNG TRONG THƯ MỤC PAGES
+<nav aria-label="Điều hướng chính">
+<a href="../index.html">Trang chủ</a>
+<a href="about.html">Giới thiệu</a>
+<a href="courses.html">Nội dung học tập</a>
+<a href="contact.html">Liên hệ</a>
+</nav>
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 18
+--- PAGE 19 ---
+Quy trình xây dựng và kiểm thử 19
+1 Xác định danh sách trang
+2 Thiết kế sơ đồ điều hướng
+3 Tạo khung semantic chung
+4 Viết nội dung từng trang
+5 Thiết lập đường dẫn tương đối
+6 Kiểm tra bằng DevTools và validator
+7 Thử bàn phím và rà soát liên kết
+8 Hoàn thiện README
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 19
+--- PAGE 20 ---
+Tiêu chí nghiệm thu website 20
+Hạng mục Trọng số Biểu hiện đạt
+Cấu trúc và điều hướng 20% Bốn trang, liên kết hai chiều đầy đủ
+HTML hợp lệ 20% Metadata đầy đủ, không có lỗi cấu trúc
+Ngữ nghĩa 20% Phần tử phù hợp, heading rõ phân cấp
+Nội dung 15% Đủ văn bản, danh sách, ảnh, bảng hoặc form
+Accessibility 15% Alt, label, bàn phím và tên liên kết rõ
+Tài liệu dự án 10% README mô tả sản phẩm và cách chạy
+Sản phẩm cuối Website Hello Web Learning Hub, source code, README và minh chứng kiểm thử.
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 20
+--- PAGE 21 ---
+TỔNG KẾT
+HTML tạo nền móng cho giao diện web
+Cấu trúc
+Tổ chức nội dung thành tài liệu rõ ràng
+Ngữ nghĩa
+Chọn phần tử theo vai trò của nội dung
+DOM
+Mô hình cây để trình duyệt và JavaScript thao tác
+Website
+Liên kết nhiều tài liệu bằng URL và đường dẫn tương đối
+Nguồn: Tài liệu bài giảng Nội dung 1: Ngôn ngữ HTML 21

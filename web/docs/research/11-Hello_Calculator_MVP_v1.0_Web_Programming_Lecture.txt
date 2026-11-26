@@ -1,0 +1,301 @@
+--- PAGE 1 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+HELLO CALCULATOR
+MVP v1.0
+Lập trình Web sử dụng HTML + CSS + JavaScript
+Từ một ứng dụng nhỏ đến cách hiểu bản chất của Web App: UI - 
+Event - State - Logic - DOM - Test - Deploy
+HTML CSS JavaScript DOM
+Bài giảng + Hands-on
+Mục tiêu: học đến đâu - chạy được - quan sát được - giải thích được - kiểm thử được đến đó.
+1
+--- PAGE 2 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+1. Mục tiêu học tập
+Sau bài này, sinh viên không chỉ “làm được calculator” mà còn giải thích được cơ chế của Web App.
+01
+HTML
+Hiểu cấu trúc semantic, 
+button, display, data-* và 
+DOM tree.
+02
+CSS
+Dựng layout bằng Grid, thiết 
+kế responsive và trạng thái 
+focus/hover .
+03
+JavaScript
+Quản lý state, xử lý event, 
+pure logic và cập nhật DOM.
+04
+Test & Deploy
+Kiểm thử desktop/mobile, 
+Git, GitHub Pages và URL 
+thật.
+Chuỗi tư duy cốt lõi User Input Event State Logic Render DOM
+Giảng dạy theo chuỗi: cấu trúc -> trình bày -> tương tác -> trạng thái -> kiểm thử -> triển khai.
+2
+--- PAGE 3 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+2. Hello Calculator MVP v1.0 làm gì?
+Một Web App client-side tối giản nhưng đủ để minh họa HTML, CSS, JavaScript và DOM.
+Phạm vi MVP
+Phím số 0-9 và dấu thập phân
+4 phép toán: +, -, x, /
+Dấu =, Clear (C), Backspace
+Xử lý lỗi chia cho 0
+Responsive từ khoảng 320 px
+Developer / Learning Panel
+Ngoài phạm vi MVP
+Không backend / database
+Không framework React/Vue/Angular
+Không npm/build tool bắt buộc
+Không scientific calculator
+Không login/cloud sync
+Không animation phức tạp
+MVP = nhỏ nhất nhưng đủ chứng minh ý tưởng
+Nguyên tắc phạm vi: tập trung học bản chất Web, tránh framework che khuất cơ chế nền.
+3
+--- PAGE 4 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+3. Giao diện thực tế và cấu trúc màn hình
+Quan sát trực tiếp sản phẩm trước khi phân tích source.
+4 vùng chính
+A Header
+Tên app + định hướng học
+B Calculator
+Display + Keypad
+C Learning Panel
+Event + State runtime
+D Footer/Hint
+Gợi ý bàn phím và công nghệCâu hỏi quan sát
+Khi bấm “7”, phần nào của giao diện thay 
+đổi? JavaScript lưu giá trị ở đâu?
+Quan sát giao diện trước, rồi mới ánh xạ từng vùng sang HTML/CSS/JavaScript.
+4
+--- PAGE 5 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+4. HTML - Cấu trúc và ý nghĩa
+HTML trả lời câu hỏi: trang Web gồm những phần tử nào?
+<m ai n cl ass="app">
+  <header cl ass="app-header">. . . </header>
+  <secti on cl ass="cal cul ator">
+    <di v cl ass="di spl ay">
+      <di v i d="expressi on"></di v>
+      <di v i d="di spl ay">0</di v>
+    </di v>
+    <di v cl ass="keypad">
+      <button data-val ue="7">7</button>
+      . . .
+    </di v>
+  </secti on>
+  <secti on i d="l earni ng-panel ">. . . </secti on>
+</m ai n>
+Điểm cần hiểu
+Semantic HTML: main, header , section, button
+id dùng cho DOM reference; class dùng cho 
+style/nhóm
+data-* giúp truyền giá trị từ HTML sang JavaScript
+button có keyboard behavior tốt hơn div giả nút
+DOM tree được browser tạo từ HTML
+HTML không thực hiện phép tính; HTML mô tả cấu trúc và ý nghĩa của giao diện.
+5
+--- PAGE 6 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+5. CSS - Layout, trạng thái và responsive
+CSS biến cấu trúc HTML thành giao diện sử dụng được trên desktop và smartphone.
+. keypad {
+  di spl ay:  gri d;
+  gri d-tem pl ate-col um ns:  repeat( 4,  m i nm ax( 0,  1fr) ) ;
+  gap:  8px;
+}
+. cal cul ator {
+  wi dth:  100%;
+  m ax-wi dth:  380px;
+}
+* { box-si zi ng:  border-box;  }
+Responsive 
+checklist
+Không horizontal overflow ở 320 px
+4 cột keypad vẫn hiển thị đầy đủ
+Button đủ lớn để thao tác bằng ngón tay
+Display không đẩy card vượt viewport
+Learning Panel không làm tràn ngang
+Focus/hover/active vẫn rõ ràngL06 PASS khi scrollWidth <= clientWidth
+Responsive không chỉ là “nhìn nhỏ lại”; chức năng phải còn đầy đủ và không tràn ngang.
+6
+--- PAGE 7 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+6. JavaScript - State của Calculator
+State là “bộ nhớ tạm thời” mô tả tình trạng hiện tại của ứng dụng.
+l et currentInput = "0";
+l et f i rstOperand = nul l ;
+l et operator = nul l ;
+l et wai ti ngForOperand = fal se;
+currentInput Số đang nhập / kết quả hiện tại
+firstOperand Toán hạng thứ nhất
+operator Phép toán đang chọn
+waitingForOperand Đang chờ toán hạng tiếp theo?
+Ví dụ: 12 + 7
+12 currentInput="12"
+ +
+firstOperand=12
+operator="+"
+ 7 currentInput="7"
+ = result=19
+Ứng dụng Web tương tác luôn cần một cách quản lý state, dù không dùng framework.
+7
+--- PAGE 8 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+7. Chu trình Event -> State -> Logic -> Render -> DOM
+Đây là “xương sống” để giải thích cách một Web App phản hồi thao tác người dùng.
+USER INPUT
+Click / keypress
+EVENT
+Event Listener
+STATE
+Cập nhật dữ liệu
+LOGIC
+calculate()
+RENDER
+updateDisplay()
+DOM
+Màn hình thay đổi
+Ví dụ một click vào phím 
+“7”
+button cl i ck
+  -> handl eButtonCl i ck( )
+  -> i nputNum ber( "7")
+  -> state. currentInput = "7"
+  -> render( )
+  -> #di spl ay. textContent = "7"
+Điểm mấu chốt: DOM không tự thay đổi. JavaScript thay 
+đổi state rồi chủ động render lại UI.
+Mô hình này là bước đệm tự nhiên trước khi học React/React Native.
+8
+--- PAGE 9 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+8. Tổ chức JavaScript: tách Logic khỏi DOM
+Mục tiêu: code dễ đọc, dễ test và dễ giải thích trên lớp.
+calculator.js - Model / 
+Logic
+createInitialState()
+inputNumber(state, value)
+inputDecimal(state)
+chooseOperator(state, op)
+calculate(a, op, b)
+backspace(state)
+clearCalculator()
+app.js - Controller / DOM
+querySelector / DOM references
+addEventListener()
+handleButtonClick()
+handleKeyDown()
+render() / updateDisplay()
+renderLearningPanel()
+Lợi ích: pure logic có thể unit test mà không cần trình 
+duyệt.
+Tách “calculator core” khỏi DOM giúp bài thực hành có cấu trúc gần với tư duy kiến trúc phần mềm.
+9
+--- PAGE 10 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+9. Developer / Learning Panel - “nhìn thấy” JavaScript đang chạy
+Thành phần biến calculator thành một công cụ giảng dạy trực quan.
+Thông tin hiển thị
+Event click
+Value 7
+currentInput "127"
+firstOperand 25
+operator +
+waitingForOperan
+d false
+Kịch bản hỏi - đáp trên 
+lớp
+“Trước khi bấm +, firstOperand là gì?”
+“Sau khi bấm +, waitingForOperand đổi thế nào?”
+“Nếu bấm 3 tiếp theo, currentInput sẽ là gì?”
+“Nhấn = thì state và DOM thay đổi theo thứ tự nào?”
+Dự đoán -> Click -> Quan sát -> Giải thích
+Learning Panel khuyến khích sinh viên hình thành mô hình tinh thần về Event, State và Render.
+10
+--- PAGE 11 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+10. Kiểm thử: chức năng + responsive + thiết bị thật
+MVP chỉ được xem là hoàn thành khi chức năng đúng và giao diện sử dụng được.
+Functional test 
+cases
+T01 2 + 3 = => 5
+T02 9 - 4 = => 5
+T03 6 x 7 = => 42
+T04 20 / 5 = => 4
+T05 1.5 + 2 = => 3.5
+T06 10 / 0 = => Error
+L06 - Responsive ~320 px
+Không horizontal scroll
+Calculator không bị cắt mép
+Đủ 4 cột keypad
+Display không gây overflow
+Learning Panel không tràn
+Button vẫn thao tác được
+PASS: scrollWidth <= clientWidth
+Kiểm thử trên DevTools 320 px và trên smartphone thật qua Wi-Fi/Internet.
+11
+--- PAGE 12 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+11. Chạy local và kiểm thử từ smartphone qua Wi-Fi
+Một bước rất tốt để hiểu client/server , IP LAN và HTTP trước khi deploy Internet.
+cd hel l o-cal cul ator-m vp-v1. 0
+python3 -m  http. server 8080 --bi nd 0. 0. 0. 0
+# Tì m  IP W i -Fi  trên M ac
+i pconf i g geti faddr en1
+ Mac mini Smartphone
+10.176.233.174:8080 Chrome / Safari
+Wi-Fi LAN / HTTP
+Trên smartphone mở: http: //10. 176. 233. 174: 8080
+PASS trước khi 
+deploy
+Mac mở được localhost:8080  |  Smartphone cùng Wi-Fi mở được IP:8080  |  Calculator hoạt động và 
+không tràn ngang
+Phân biệt: localhost chỉ dùng trên chính máy; smartphone phải dùng IP LAN của máy chạy HTTP server.
+12
+--- PAGE 13 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+12. Triển khai Internet bằng GitHub Pages
+Từ source local đến URL thật có thể mở bằng 4G/5G.
+1 git init / add / commit
+2 Tạo GitHub repository
+3 git remote add origin
+4 git push -u origin main
+5 Settings -> Pages
+6 main / (root) -> Save
+7 Kiểm thử URL online
+URL sau khi deploy
+https: //et4711hust-seee. gi thub. i o/hel l o-cal cul ator-m vp-v1/
+Online acceptance test
+Mở bằng laptop qua Internet
+Mở bằng smartphone 4G/5G
+Thử các test T01-T06
+Kiểm tra responsive L06
+Không có lỗi đỏ trong DevTools Console
+Source -> Git -> GitHub -> Pages -> URL -> Online Test là một chuỗi triển khai Web hoàn chỉnh ở mức nhập môn.
+13
+--- PAGE 14 ---
+HELLO CALCULATOR MVP v1.0 ET4711 | Web Programming
+13. Hands-on & Exit Ticket
+Kết thúc buổi học bằng sản phẩm chạy được và khả năng giải thích cơ chế.
+Hands-on 45-60 phút
+Chạy source local
+Dùng DevTools quan sát DOM
+Sửa một style CSS và kiểm tra responsive
+Thêm một test case đơn giản
+Push thay đổi lên GitHub
+Xác nhận Pages cập nhật
+Exit Ticket - 3 câu hỏi
+1. HTML, CSS và JavaScript khác nhau ở vai trò nào?
+2. Mô tả chuỗi Event -> State -> Render -> DOM khi bấm 
+phím 7.
+3. Vì sao L06 phải kiểm tra cả “không tràn ngang” và 
+“vẫn thao tác được”?
+Do - Observe - Explain - Test - Deploy
+Sản phẩm cuối: một Web App nhỏ nhưng minh họa trọn vẹn vòng đời phát triển Web cơ bản.
+14

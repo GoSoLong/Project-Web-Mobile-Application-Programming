@@ -1,0 +1,802 @@
+--- PAGE 1 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+PHÂN TÍCH MÃ NGUỒN CSS
+Hello Calculator MVP v1.0
+Ánh xạ chi tiết sang lý thuyết CSS cần nắm vững để thực thi dự án
+Hình. Poster khái quát vai trò CSS trong Hello Calculator MVP v1.0.
+--- PAGE 2 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+Mục tiêu tài liệu
+Sau khi học xong, người đọc phải có thể đọc và giải thích style.css, dự đoán tác động của từng rule lên DOM, tự dựng 
+lại giao diện, debug bằng DevTools và kiểm chứng responsive mà không cần sao chép máy móc mã nguồn.
+--- PAGE 3 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+1. Bản đồ kiến thức CSS cần nắm
+CSS trong Hello Calculator không chỉ “tô màu”. Nó giải quyết bốn bài toán: thiết kế hệ thống màu/khoảng cách, bố 
+cục component, trạng thái tương tác và thích nghi theo viewport. Vì vậy, để thực thi source CSS cần hiểu cả cú 
+pháp lẫn cơ chế cascade và layout của browser.
+Nhóm lý thuyết Khái niệm cần nắm Vị trí ứng dụng trong project
+Cú pháp CSS selector, declaration block, property, 
+value Tất cả rule trong style.css
+Cascade origin, order, specificity, inheritance Rule base + modifier + media query
+Custom Properties --token, var() Màu, radius, gap, shadow trong :root
+Box Model content, padding, border, margin, box-
+sizing Card, button, panel, app-shell
+Flexbox display:flex, align-items, justify-content, 
+gap Header và title row
+CSS Grid grid-template-columns, grid-column, grid-
+row, minmax Keypad, state-grid, concept-strip
+Responsive min(), max(), clamp(), calc(), media query Width card, font, 560/360 px breakpoints
+State selectors :hover, :active, :focus-visible, [open], .is-
+selected Phản hồi tương tác và state UI
+Overflow overflow, nowrap, ellipsis, overflow-wrap Display và Learning Panel
+Accessibility focus-visible, prefers-reduced-motion Keyboard focus và giảm motion
+Mô hình tư duy
+HTML tạo DOM. CSS selector tìm node trong DOM. Cascade quyết định declaration thắng. Layout engine tính kích 
+thước/vị trí. Paint/composite biến kết quả thành pixel trên màn hình.
+2. Browser thực thi CSS như thế nào?
+ Browser parse HTML  DOM tree.→
+ Browser parse style.css  CSSOM.→
+ DOM + CSSOM  Render Tree.→
+ Layout tính box, vị trí, Grid/Flex tracks.
+ Paint vẽ màu, border, shadow, text.
+ Khi class/state/viewport đổi, browser có thể style recalculation  layout/paint lại.→
+Pipeline khái niệm
+HTML  DOM→
+CSS  CSSOM→
+DOM + CSSOM  Render Tree  Layout  Paint  Composite→ → → →
+Đây là nền tảng để hiểu vì sao JavaScript chỉ cần đổi class như `.is-selected` hoặc `.error`, còn CSS chịu trách 
+nhiệm biểu diễn trực quan state đó.
+--- PAGE 4 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+3. `:root` và Design Tokens - xây “ngôn ngữ thiết kế”
+Trích style.css - dòng 1-20
+ :root {
+  --page-bg: #eef2f7;
+  --surface: #ffffff;
+  --text: #172033;
+  --muted: #667085;
+  --line: #d8e0ea;
+  --accent: #2558c7;
+  --danger: #a83535;
+  --success: #26734d;
+  --shadow: 0 18px 45px rgba(18, 38, 63, 0.12);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --gap: 10px;
+}
+3.1 Lý thuyết cần hiểu
+ `:root` đại diện phần tử gốc (`html`) và thường dùng để khai báo biến CSS toàn cục.
+ Custom Property bắt đầu bằng `--`; đọc bằng `var(--accent)`.
+ Token giúp đồng nhất màu, spacing, radius, shadow và giảm hard-code lặp lại.
+ Custom Properties tham gia cascade: có thể override ở component hoặc media query.
+Token Vai trò Ví dụ nơi dùng
+--accent màu hành động/chủ đạo .eyebrow, operator, equal, focus
+--danger lỗi/xóa .status-badge.error, clear, display error
+--line đường viền trung tính badge, panel, state-grid
+--radius-* độ bo góc card, display, key
+--gap khoảng cách Grid .keypad
+--shadow chiều sâu card .calculator-card, .learning-panel
+Thử nghiệm DevTools
+Trong Elements  Styles, đổi `--accent: #2558c7` thành màu khác tại `:root`. Quan sát đồng thời operator, equal, focus →
+và text accent đổi theo. Đây là lợi ích của design token.
+4. Global rules: reset tối thiểu, box model và inheritance
+Các rule global quan trọng
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text);
+}
+button, input, output { font: inherit; }
+ `box-sizing: border-box` khiến width/height bao gồm padding + border  dễ kiểm soát responsive.→
+ `margin: 0` loại bỏ margin mặc định của body.
+ `min-height: 100vh` giúp trang ít nội dung vẫn phủ chiều cao viewport.
+ `font: inherit` buộc control form nhận typography của môi trường thay vì font mặc định trình duyệt.
+ Một số property như `color` và `font-family` có tính kế thừa; `margin`, `padding`, `border` không kế thừa.
+--- PAGE 5 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+Liên hệ test L06
+`border-box` là một trong những rule quan trọng giúp tránh tình trạng width 100% + padding làm component rộng 
+hơn viewport. Tuy nhiên không nên dùng `overflow-x:hidden` để che lỗi layout.
+--- PAGE 6 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+5. Width linh hoạt: `min()`, `calc()` và responsive container
+Các rule giới hạn chiều rộng
+.app-shell {
+  width: min(100% - 28px, 760px);
+  margin: 0 auto;
+  padding: 36px 0 28px;
+}
+.calculator-card {
+  width: min(100%, 430px);
+  margin: 0 auto;
+}
+5.1 Cách đọc biểu thức
+ `min(A, B)` chọn giá trị nhỏ hơn.
+ `100% - 28px` tạo lề an toàn tổng cộng 28px quanh app-shell.
+ `min(100%, 430px)` nghĩa là card không vượt container và cũng không vượt 430px.
+ `margin: 0 auto` căn giữa box block có width nhỏ hơn container.
+Viewport app-shell xấp xỉ calculator-card Kết quả
+1366px 760px 430px Card gọn ở giữa
+768px 740px 430px Giữ max width
+375px 347px 347px Co theo mobile
+320px + media query 306px 286px sau padding Không tràn ngang nếu content 
+co đúng
+6. Flexbox cho bố cục một chiều
+Header và title row
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.calculator-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+ Flexbox phù hợp bố trí một chiều (row/column).
+ `justify-content: space-between` phân bố item dọc main axis.
+ `align-items` căn item theo cross axis.
+ `gap` tạo khoảng cách giữa flex items mà không cần margin thủ công.
+Quy tắc chọn công cụ
+Flexbox: một chiều. Grid: hai chiều/hệ track. Trong project: header dùng Flexbox; keypad và state-grid dùng Grid.
+--- PAGE 7 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+7. Typography responsive với `clamp()` và đơn vị tương đối
+Typography responsive
+h1 {
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: .98;
+  letter-spacing: -.04em;
+}
+.main-display {
+  font-size: clamp(2.25rem, 11vw, 3.4rem);
+  font-variant-numeric: tabular-nums;
+}
+ `rem` phụ thuộc root font size  tốt cho khả năng scale.→
+ `vw` phụ thuộc chiều rộng viewport  font co giãn theo màn hình.→
+ `clamp(min, preferred, max)` giới hạn co giãn trong biên an toàn.
+ `tabular-nums` giúp chữ số có độ rộng đều, làm display ổn định hơn.
+ `letter-spacing` âm làm heading/display gọn hơn nhưng cần kiểm tra readability.
+7.1 Công thức tư duy
+Ý nghĩa khái niệm của clamp()
+font-size = max(MIN, min(PREFERRED, MAX))
+8. Card, border, radius, background và shadow
+Style chung được nhóm selector
+.calculator-card,
+.learning-panel {
+  border: 1px solid rgba(203, 213, 225, .9);
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,.96);
+  box-shadow: var(--shadow);
+}
+ Dấu phẩy tạo selector list: cùng declaration áp cho nhiều component.
+ `rgba()` cho phép alpha transparency.
+ `border-radius` làm mềm hình học card.
+ `box-shadow` không ảnh hưởng layout box size nhưng ảnh hưởng paint.
+ Nhóm rule chung giúp tránh lặp code và thể hiện shared visual language.
+--- PAGE 8 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+9. Display: overflow, nowrap và ellipsis
+Vùng hiển thị số
+.expression,
+.main-display {
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.main-display.is-error {
+  color: var(--danger);
+  font-size: clamp(1.7rem, 8vw, 2.3rem);
+}
+ `white-space: nowrap` ngăn xuống dòng.
+ `overflow: hidden` cắt phần vượt box.
+ `text-overflow: ellipsis` biểu diễn nội dung bị cắt bằng dấu ba chấm trong điều kiện phù hợp.
+ `min-width: 0` đặc biệt hữu ích khi phần tử là flex/grid item vì cho phép nó co nhỏ hơn intrinsic content size.
+ `.main-display.is-error` là compound selector: phần tử phải có cả hai class.
+Quan hệ CSS  JavaScript↔
+JavaScript thêm/bỏ class `is-error`; CSS quyết định Error được tô màu và giảm font size. Đây là mẫu “state class  →
+visual state”.
+10. Keypad bằng CSS Grid - phần lý thuyết quan trọng nhất
+Grid cho keypad
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.key-equal {
+  grid-column: 4;
+  grid-row: 4 / span 2;
+}
+.key-zero { grid-column: span 2; }
+10.1 Giải thích từng khái niệm
+ `display:grid` bật Grid formatting context.
+ `repeat(4, ...)` tạo 4 cột giống nhau.
+ `1fr` chia phần không gian khả dụng theo fraction.
+ `minmax(0,1fr)` cho track có minimum = 0, tránh content intrinsic ép cột rộng gây overflow.
+ `grid-column: span 2` làm phím 0 chiếm 2 cột.
+ `grid-row: 4 / span 2` làm phím = bắt đầu hàng 4 và cao 2 hàng.
+ Grid auto-placement đặt các button còn lại theo thứ tự DOM.
+Rule Ý nghĩa layout Vai trò trong UI
+repeat(4, minmax(0,1fr)) 4 cột bằng nhau bàn phím calculator
+gap: var(--gap) khoảng cách track không cần margin từng nút
+--- PAGE 9 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+.key-zero span 2 chiếm 2 cột phím 0 rộng
+.key-equal row span 2 chiếm 2 hàng phím = nổi bật
+--- PAGE 10 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+11. Button states: pseudo-class và transition
+Interaction states
+.key {
+  cursor: pointer;
+  transition: transform .07s ease, background .14s ease,
+              border-color .14s ease, box-shadow .14s ease;
+}
+.key:hover { ... }
+.key:active { transform: translateY(1px); box-shadow: none; }
+.key:focus-visible { outline: 3px solid rgba(37,88,199,.30); outline-offset: 2px; }
+ `:hover`: con trỏ hover trên thiết bị có hỗ trợ pointer.
+ `:active`: trạng thái trong lúc kích hoạt (nhấn).
+ `:focus-visible`: hiển thị focus ring khi browser xác định cần chỉ báo focus, đặc biệt keyboard navigation.
+ `transition` nội suy giữa giá trị cũ/mới cho property chỉ định.
+ Không nên dùng transition cho mọi property (`transition: all`) nếu không cần thiết.
+Accessibility
+Không xóa outline một cách vô điều kiện. Project giữ focus ring rõ ràng để người dùng Tab qua keypad vẫn biết nút 
+nào đang focus.
+12. Selector theo class, modifier và attribute
+Các kiểu selector trong project
+.key-operator { ... }
+.key-operator.is-selected { ... }
+.key-control[data-action="clear"] { color: var(--danger); }
+.status-badge.error { ... }
+Selector Loại Ý nghĩa
+.key-operator class mọi operator key
+.key-operator.is-selected compound classes operator đang được JS chọn
+[data-action="clear"] attribute selector button có data-action đúng bằng clear
+.key-control[data-action="clear"] class + attribute clear key trong nhóm control
+.status-badge.error compound class badge khi model ở error state
+12.1 Specificity cần hiểu
+Rule cụ thể hơn có thể thắng rule chung khi cùng property và cùng cascade layer/origin. Ví dụ `.key-operator.is-
+selected` có hai class selector nên specificity cao hơn `.key-operator`. Nếu specificity ngang nhau, rule xuất hiện 
+sau thường thắng.
+State modifier thắng base style
+.key-operator { background: var(--accent-soft); }
+.key-operator.is-selected { background: var(--accent); }
+--- PAGE 11 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+13. Learning Panel: child selector, attribute state và structural pseudo-
+class
+Selectors nâng cao
+.learning-panel > summary { ... }
+.learning-panel[open] > summary { border-bottom: 1px solid var(--line); }
+.state-grid > *:nth-last-child(-n+2) { border-bottom: 0; }
+.state-grid > *:nth-child(odd) { border-right: 1px solid var(--line); }
+ `>` là child combinator: chỉ chọn con trực tiếp.
+ `[open]` match thuộc tính boolean của `<details>` khi đang mở.
+ `*` universal selector khi đặt sau `.state-grid >` nghĩa là mọi con trực tiếp.
+ `:nth-child(odd)` chọn vị trí con lẻ.
+ `:nth-last-child(-n+2)` chọn hai phần tử cuối để bỏ border bottom.
+13.1 Grid của state panel
+Hai cột label/value
+.state-grid {
+  display: grid;
+  grid-template-columns: minmax(130px, .8fr) minmax(0, 1.2fr);
+}
+Cột label có minimum 130px và trọng số 0.8fr; cột value có thể co tới 0 và nhận 1.2fr. `overflow-wrap:anywhere` 
+giúp chuỗi dài như state value không ép panel tràn.
+14. Media Queries - responsive theo breakpoint
+Breakpoints 560px và 360px
+@media (max-width: 560px) {
+  .app-shell { width: min(100% - 20px, 760px); padding-top: 22px; }
+  .version-badge { display: none; }
+  .calculator-card { padding: 14px; border-radius: 18px; }
+  .keypad { gap: 8px; }
+  .key { min-height: 54px; }
+  .concept-strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 360px) {
+  .app-shell { width: calc(100% - 14px); }
+  .calculator-card { padding: 10px; }
+  .keypad { gap: 6px; }
+  .state-grid { grid-template-columns: 1fr; }
+}
+ Mobile không chỉ “scale nhỏ”; layout được điều chỉnh có chủ đích.
+ 560px: giảm padding/gap, ẩn badge ít quan trọng, concept strip từ 4  2 cột.→
+ 360px: giảm tiếp spacing và chuyển state-grid 2 cột  1 cột.→
+ Media query ở cuối file có lợi về source order: dễ override rule base có specificity tương đương.
+Liên hệ L06
+Ở viewport khoảng 320px, breakpoint 360px đang active. Các rule giảm padding/gap và chuyển state-grid một cột là 
+cơ chế trực tiếp giúp tránh overflow.
+--- PAGE 12 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+15. `prefers-reduced-motion`: CSS và accessibility
+Tôn trọng thiết lập giảm chuyển động
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+ Media feature này phản ánh preference của hệ điều hành/người dùng.
+ Khi reduce, project loại bỏ transition để giảm chuyển động không cần thiết.
+ `!important` được dùng có chủ đích ở policy accessibility toàn cục; không nên lạm dụng trong styling thường.
+16. Cascade, Specificity và Source Order - cách giải quyết xung đột
+Tình huống Rule cạnh tranh Rule thắng và lý do
+Operator bình thường `.key` vs `.key-operator`
+.key-operator` bổ sung 
+property/background và specificity tương 
+đương nhưng rule sau
+Operator được chọn `.key-operator` vs `.key-operator.is-
+selected` modifier có specificity cao hơn
+Card mobile `.calculator-card` base vs rule trong media cùng specificity; media rule sau thắng khi 
+condition true
+State-grid 360px border rule base vs `!important` mobile mobile `!important` thắng để tái cấu trúc 
+border
+16.1 Specificity giản lược
+Thứ tự specificity khái quát
+#id             mạnh hơn→
+.class / [attr] / :pseudo-class
+element / ::pseudo-element
+Trong project gần như không dùng ID selector để styling. Đây là lựa chọn tốt: class dễ tái sử dụng và tránh 
+“specificity war”.
+17. Ánh xạ CSS ↔ HTML ↔ JavaScript
+CSS selector HTML target JS/state liên quan Ý nghĩa
+.main-display #display model.currentInput hiển thị giá trị
+.main-display.is-error #display + class model.error visual error
+.key-operator button[data-action=operator] chooseOperator() style operator
+.key-operator.is-selected operator button + class model.operator state được chọn
+.status-badge.error status element model.error trạng thái Ready/Error
+.learning-panel[open] details open native details state divider khi mở
+.state-grid output output elements render() state runtime
+Mẫu kiến trúc
+JavaScript không nên set hàng loạt style inline. Thay vào đó: State  class/attribute  CSS selector  visual state. Cách→ → →  
+này giữ separation of concerns.
+--- PAGE 13 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+18. Trace responsive ở viewport 320 px
+Giả sử browser viewport width = 320 CSS px. Cách suy luận CSS để kiểm chứng L06:
+ `@media (max-width:360px)` active.
+ `.app-shell { width: calc(100% - 14px) }`  khoảng 306px.→
+ `.calculator-card` width = min(100%,430px)  theo container; padding giảm còn 10px.→
+ `.keypad` dùng 4 × minmax(0,1fr), gap 6px  track có khả năng co.→
+ `.state-grid` chuyển thành 1 cột  label/value xếp dọc, tránh minimum 130px + value ép ngang.→
+ Display nowrap + hidden + ellipsis  số dài không làm rộng card.→
+Kiểm tra bằng DevTools Console
+document.documentElement.scrollWidth <= document.documentElement.clientWidth
+// true  không có page-level horizontal overflow→
+Không nhầm lẫn
+`body { overflow-x:hidden }` có thể che scrollbar nhưng vẫn để component bị cắt. PASS đúng phải là không overflow 
+do layout, không phải do che overflow.
+19. Cách rebuild `style.css` từ đầu
+Bước Thực hiện
+1 Khai báo design tokens trong :root.
+2 Thiết lập box-sizing, body và typography global.
+3 Dựng app-shell và header bằng Flexbox.
+4 Dựng calculator card/display với box model.
+5 Dựng keypad 4 cột bằng Grid.
+6 Thêm base button + hover/active/focus-visible.
+7 Thêm modifier: operator/control/equal/selected/error.
+8 Dựng Learning Panel và state-grid.
+9 Thêm media query 560px và 360px.
+10 Thêm reduced-motion và kiểm thử DevTools.
+Checkpoint
+Sau mỗi nhóm rule, reload browser và kiểm tra đúng component đó. Không nên viết toàn bộ CSS rồi mới debug.
+--- PAGE 14 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+20. Debug CSS bằng DevTools
+ Elements  chọn phần tử cần phân tích.→
+ Styles  xem rule nào match và declaration nào bị gạch (bị override).→
+ Computed  xem giá trị cuối cùng browser sử dụng.→
+ Box Model panel  kiểm tra content/padding/border/margin.→
+ Toggle pseudo-state `:hover`, `:focus`, `:active` để test.
+ Responsive toolbar  kiểm tra 560px, 360px, 320px.→
+ Tạm sửa CSS variable hoặc declaration trong DevTools trước khi sửa source.
+Triệu chứng Nguyên nhân CSS thường gặp Cách kiểm tra
+Nút vượt container intrinsic size / track không co Computed width + Grid overlay
+Rule không có tác dụng selector không match / bị override Styles panel, specificity
+Mobile khác desktop media query active Responsive toolbar + matched rules
+Focus không thấy outline bị override force :focus-visible
+Text dài làm vỡ layout min-width/overflow/wrap inspect min-width, overflow-wrap
+21. Những anti-pattern cần tránh khi nâng cấp CSS
+ Dùng inline style từ JavaScript cho mọi state thay vì class modifier.
+ Dùng ID selector dày đặc khiến specificity khó kiểm soát.
+ Dùng `!important` để “sửa nhanh” mọi xung đột.
+ Hard-code màu/radius/gap lặp lại thay vì dùng tokens.
+ Dùng fixed width lớn cho card/button làm mất responsive.
+ Dùng `overflow-x:hidden` để che lỗi tràn thay vì sửa nguyên nhân.
+ Thêm animation nhưng bỏ qua `prefers-reduced-motion`.
+--- PAGE 15 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+22. Ma trận lý thuyết CSS ↔ mã nguồn Hello Calculator
+Lý thuyết Ví dụ trong source Phải giải thích được
+Custom Properties :root + var() scope, cascade, fallback
+Box Model card/key padding-border border-box thay đổi tính width thế nào
+Flexbox .app-header main/cross axis, gap
+Grid .keypad, .state-grid tracks, fr, span, minmax
+Responsive functions min(), calc(), clamp() cách chọn giá trị theo viewport
+Pseudo-class :hover/:active/:focus-visible state do browser
+Attribute selector [data-action="clear"], [open] match thuộc tính HTML
+Compound selector .is-selected, .error state class + specificity
+Structural selector :nth-child, :nth-last-child styling theo vị trí DOM
+Media Query 560px, 360px conditional CSS
+Reduced Motion prefers-reduced-motion accessibility preference
+Overflow ellipsis, overflow-wrap contain intrinsic content
+23. Bài thực hành kiểm chứng
+Bài Nhiệm vụ
+Lab CSS-01 Đổi `--accent` và quan sát toàn bộ UI liên quan.
+Lab CSS-02 Bỏ `box-sizing:border-box`; đo lại card ở 320px và giải thích khác 
+biệt.
+Lab CSS-03 Thay `minmax(0,1fr)` bằng `1fr`; thử content dài và quan sát 
+Grid.
+Lab CSS-04 Force `:focus-visible` trên button và kiểm tra accessibility.
+Lab CSS-05 Đổi `grid-column: span 2` của phím 0 và quan sát auto-
+placement.
+Lab CSS-06 Tắt media query 360px và kiểm tra state-grid ở viewport 320px.
+Lab CSS-07 Bật hệ điều hành Reduce Motion và kiểm tra transition.
+Lab CSS-08 Dùng Computed panel truy vết background cuối cùng của 
+operator selected.
+24. Checklist kiến thức tối thiểu trước khi tự viết lại CSS
+ Tôi phân biệt được selector, property, value, declaration và rule.
+ Tôi hiểu cascade, specificity, inheritance và source order.
+ Tôi giải thích được box-sizing:border-box.
+ Tôi dùng được Flexbox và Grid, gồm `fr`, `minmax`, `span`.
+ Tôi dùng được CSS variables và responsive functions `min/calc/clamp`.
+ Tôi hiểu pseudo-class, attribute selector và class modifier state.
+ Tôi viết được media query và kiểm chứng ở 320px.
+ Tôi biết debug matched/computed styles trong DevTools.
+ Tôi hiểu cách CSS phối hợp với JS bằng class/attribute thay vì inline style.
+Tiêu chí hoàn thành
+Nếu có thể dựng lại style.css theo trình tự ở mục 19, giải thích vì sao L06 PASS và truy vết được một state như `.key-
+operator.is-selected` từ model đến pixel, người học đã nắm đủ CSS để thực thi dự án.
+--- PAGE 16 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+Phụ lục A. Mã nguồn `style.css` đầy đủ để đối chiếu
+Phần dưới giữ nguyên source baseline của MVP v1.0. Khi học, nên đọc theo nhóm chức năng thay vì cố ghi nhớ 
+từng declaration.
+Dòng 1-55
+:root {
+  --page-bg: #eef2f7;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --text: #172033;
+  --muted: #667085;
+  --line: #d8e0ea;
+  --accent: #2558c7;
+  --accent-soft: #e9f0ff;
+  --accent-strong: #173e99;
+  --danger: #a83535;
+  --danger-soft: #fff0f0;
+  --success: #26734d;
+  --shadow: 0 18px 45px rgba(18, 38, 63, 0.12);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --gap: 10px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(37,88,199,.10), transparent 28rem),
+    linear-gradient(180deg, #f7f9fc 0%, var(--page-bg) 100%);
+  color: var(--text);
+}
+button, input, output { font: inherit; }
+.app-shell {
+  width: min(100% - 28px, 760px);
+  margin: 0 auto;
+  padding: 36px 0 28px;
+}
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.eyebrow {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font-size: .75rem;
+Dòng 56-110
+  font-weight: 800;
+  letter-spacing: .12em;
+--- PAGE 17 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+}
+h1, h2, p { margin-top: 0; }
+h1 {
+  margin-bottom: 3px;
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  line-height: .98;
+  letter-spacing: -.04em;
+}
+.subtitle {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-weight: 650;
+}
+.version-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255,255,255,.85);
+  padding: 7px 10px;
+  color: var(--accent-strong);
+  font-size: .78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.learning-goal {
+  margin-bottom: 16px;
+  padding: 13px 15px;
+  border: 1px solid #cbd9f5;
+  border-radius: var(--radius-md);
+  background: rgba(233,240,255,.76);
+}
+.learning-goal h2 {
+  margin-bottom: 4px;
+  font-size: .95rem;
+}
+.learning-goal p {
+  margin-bottom: 0;
+  color: #33436a;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.calculator-card,
+Dòng 111-165
+.learning-panel {
+  border: 1px solid rgba(203, 213, 225, .9);
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,.96);
+  box-shadow: var(--shadow);
+}
+.calculator-card {
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding: 18px;
+}
+--- PAGE 18 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+.calculator-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.calculator-title-row h2 {
+  margin-bottom: 0;
+  font-size: 1.06rem;
+}
+.status-badge {
+  border-color: #cfe7da;
+  background: #edf9f2;
+  color: var(--success);
+  padding: 5px 9px;
+  font-size: .72rem;
+}
+.status-badge.error {
+  border-color: #f0caca;
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.display-panel {
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #f8fafc 0%, #fff 100%);
+}
+.expression,
+.main-display {
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+Dòng 166-220
+}
+.expression {
+  min-height: 40px;
+  padding: 12px 14px 5px;
+  color: var(--muted);
+  font-size: .92rem;
+  font-weight: 650;
+}
+.main-display {
+  min-height: 72px;
+  padding: 2px 14px 12px;
+  color: #111827;
+  font-size: clamp(2.25rem, 11vw, 3.4rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+.main-display.is-error { color: var(--danger); font-size: clamp(1.7rem, 8vw, 2.3rem); }
+--- PAGE 19 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.key {
+  min-height: 58px;
+  border: 1px solid #d2dbe7;
+  border-radius: var(--radius-sm);
+  background: #f8fafc;
+  color: var(--text);
+  box-shadow: 0 2px 0 rgba(15,23,42,.05);
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 750;
+  transition: transform .07s ease, background .14s ease, border-color .14s ease, box-shadow .14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.key:hover { background: #f0f4f9; border-color: #b8c5d6; }
+.key:active { transform: translateY(1px); box-shadow: none; }
+.key:focus-visible { outline: 3px solid rgba(37,88,199,.30); outline-offset: 2px; }
+.key-operator {
+  border-color: #c9d5f2;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+.key-operator:hover { background: #dce7ff; }
+.key-operator.is-selected { border-color: var(--accent); background: var(--accent); color: #fff; }
+Dòng 221-275
+.key-control { background: #f3f4f6; color: #374151; }
+.key-control[data-action="clear"] { color: var(--danger); }
+.key-equal {
+  grid-column: 4;
+  grid-row: 4 / span 2;
+  border-color: var(--accent);
+  background: linear-gradient(180deg, #3166d8 0%, var(--accent) 100%);
+  color: #fff;
+  font-size: 1.4rem;
+}
+.key-equal:hover { background: var(--accent-strong); }
+.key-zero { grid-column: span 2; }
+.keyboard-hint {
+  margin: 13px 2px 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.45;
+}
+.learning-panel {
+  width: min(100%, 600px);
+  margin: 18px auto 0;
+  overflow: hidden;
+}
+.learning-panel > summary {
+  cursor: pointer;
+  padding: 14px 16px;
+  background: #f8fafc;
+  font-weight: 800;
+--- PAGE 20 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+}
+.learning-panel[open] > summary { border-bottom: 1px solid var(--line); }
+.state-grid {
+  display: grid;
+  grid-template-columns: minmax(130px, .8fr) minmax(0, 1.2fr);
+  margin: 14px 16px 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.state-grid > * {
+  min-width: 0;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--line);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+}
+Dòng 276-330
+.state-grid > *:nth-last-child(-n+2) { border-bottom: 0; }
+.state-grid > *:nth-child(odd) { border-right: 1px solid var(--line); }
+.state-label { background: #f8fafc; color: #475569; font-weight: 700; }
+.state-grid output { background: #fff; color: #0f172a; }
+.panel-note {
+  margin: 0;
+  padding: 0 16px 15px;
+  color: var(--muted);
+  font-size: .8rem;
+  line-height: 1.45;
+}
+.concept-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  width: min(100%, 600px);
+  margin: 18px auto 0;
+}
+.concept-strip span {
+  padding: 9px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255,255,255,.72);
+  color: #475569;
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 700;
+}
+.app-footer {
+  padding: 20px 0 0;
+  color: #7b8798;
+  text-align: center;
+  font-size: .78rem;
+}
+.app-footer p { margin-bottom: 0; }
+@media (max-width: 560px) {
+  .app-shell { width: min(100% - 20px, 760px); padding-top: 22px; }
+  .app-header { align-items: center; }
+--- PAGE 21 ---
+HELLO CALCULATOR MVP v1.0 | CSS SOURCE ANALYSIS
+ET4711 | Web Programming | CSS Theory  Source Code↔
+  .version-badge { display: none; }
+  .calculator-card { padding: 14px; border-radius: 18px; }
+  .keypad { gap: 8px; }
+  .key { min-height: 54px; }
+  .concept-strip { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 360px) {
+  .app-shell { width: calc(100% - 14px); }
+  .calculator-card { padding: 10px; }
+  .keypad { gap: 6px; }
+Dòng 331-340
+  .key { min-height: 50px; border-radius: 8px; }
+  .state-grid { grid-template-columns: 1fr; }
+  .state-grid > *:nth-child(odd) { border-right: 0; background: #f8fafc; }
+  .state-grid > * { border-bottom: 1px solid var(--line) !important; }
+  .state-grid > *:last-child { border-bottom: 0 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+Phụ lục B. Quy trình đọc một CSS rule bất kỳ
+ 1) Xác định selector match phần tử HTML nào.
+ 2) Liệt kê property được set và giá trị token/hàm được dùng.
+ 3) Kiểm tra property đó có inherited hay không.
+ 4) Tìm rule cạnh tranh và so specificity/source order.
+ 5) Xác định media query hoặc pseudo-state có điều kiện không.
+ 6) Xem Computed value trong DevTools.
+ 7) Suy luận tác động lên box/layout/paint và responsive.
+END OF CSS SOURCE ANALYSIS

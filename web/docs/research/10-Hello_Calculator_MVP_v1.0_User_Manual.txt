@@ -1,0 +1,242 @@
+--- PAGE 1 ---
+HELLO CALCULATOR MVP v1.0 | USER MANUAL
+Tài liệu hướng dẫn sử dụng cho người dùng cuối
+HELLO CALCULATOR MVP v1.0
+TÀI LIỆU HƯỚNG DẪN SỬ DỤNG
+User Manual
+Hình: Giao diện Hello Calculator MVP v1.0 trên trình duyệt Web.
+Thông tin Nội dung
+Phiên bản MVP v1.0
+Đối tượng Người dùng, sinh viên và người mới học lập trình Web
+Nền tảng Trình duyệt Web trên desktop, laptop, tablet và smartphone
+Chức năng 4 phép tính cơ bản, số thập phân, Clear, Backspace, bàn 
+phím và Learning Panel
+Mục tiêu của tài liệu
+Giúp người dùng mở ứng dụng, hiểu các vùng giao diện, thực hiện phép tính bằng chuột/cảm ứng/bàn phím, nhận 
+biết trạng thái Error và sử dụng Developer/Learning Panel ở mức cơ bản.
+--- PAGE 2 ---
+HELLO CALCULATOR MVP v1.0 | USER MANUAL
+Tài liệu hướng dẫn sử dụng cho người dùng cuối
+1. Giới thiệu Hello Calculator MVP v1.0
+Hello Calculator MVP v1.0 là một ứng dụng Web calculator cơ bản, được thiết kế vừa để sử dụng như một máy 
+tính bốn phép toán vừa để minh họa cách một Web App phản hồi thao tác người dùng. Ứng dụng chạy trực tiếp 
+trong trình duyệt, không yêu cầu đăng nhập và không cần cài đặt phần mềm bổ sung khi đã được triển khai 
+online.
+1.1 Chức năng dành cho người dùng
+ Nhập các chữ số 0-9.
+ Nhập số thập phân bằng dấu chấm (.).
+ Thực hiện cộng (+), trừ (-), nhân (×) và chia (÷).
+ Tính kết quả bằng phím = hoặc Enter.
+ Xóa toàn bộ bằng C.
+ Xóa ký tự cuối bằng Backspace hoặc nút .⌫
+ Hiển thị Error khi thực hiện phép chia cho 0.
+ Có thể thao tác bằng chuột, cảm ứng hoặc bàn phím vật lý.
+1.2 Yêu cầu sử dụng
+Hạng mục Yêu cầu khuyến nghị
+Trình duyệt Chrome, Edge, Firefox hoặc Safari phiên bản hiện đại.
+Thiết bị Desktop/laptop; tablet; smartphone có trình duyệt Web.
+Internet Cần Internet khi truy cập bản GitHub Pages; không cần 
+Internet nếu đang dùng bản local trong mạng nội bộ.
+Độ rộng màn hình Ứng dụng được thiết kế responsive, phù hợp từ khoảng 320 
+px trở lên.
+2. Truy cập ứng dụng
+2.1 Bản online qua Internet
+Mở trình duyệt và nhập địa chỉ GitHub Pages của dự án. Ví dụ theo repository hiện tại:
+https://et4711hust-seee.github.io/hello-calculator-mvp-v1/
+Khi tải thành công, trang phải hiển thị tiêu đề “Hello Calculator”, nhãn “MVP v1.0”, Calculator Card và Developer 
+/ Learning Panel.
+PASS - mở ứng dụng thành công
+Không xuất hiện trang 404; giao diện calculator hiển thị đầy đủ; màn hình ban đầu hiển thị 0 và trạng thái Ready.
+2.2 Bản local trong phòng lab
+Nếu giảng viên hoặc người dùng đang chạy HTTP server trên máy tính, có thể truy cập bằng localhost trên chính 
+máy đó hoặc bằng địa chỉ IP LAN khi smartphone ở cùng Wi-Fi.
+Trên máy chạy server: http://localhost:8080
+Trên smartphone cùng Wi-Fi: http://<IP-cua-may>:8080
+--- PAGE 3 ---
+HELLO CALCULATOR MVP v1.0 | USER MANUAL
+Tài liệu hướng dẫn sử dụng cho người dùng cuối
+3. Làm quen với giao diện
+Hình: Các thành phần chính trên giao diện Hello Calculator.
+Thành phần Chức năng
+Header Hiển thị tên Hello Calculator, công nghệ sử dụng và phiên 
+bản MVP v1.0.
+Learning Goal Nhắc người học quan sát chuỗi Event -> State -> Render -> 
+DOM.
+Expression Display Hiển thị biểu thức đang thực hiện hoặc phép tính vừa hoàn 
+tất.
+Main Display Hiển thị số đang nhập, kết quả hoặc Error.
+Keypad Các phím số, toán tử, C,  và =.⌫
+Status badge Ready khi hoạt động bình thường; Error khi gặp phép tính 
+không hợp lệ.
+Developer / Learning Panel Hiển thị Event và một số biến trạng thái JavaScript để phục 
+vụ học tập.
+4. Thao tác cơ bản bằng chuột hoặc màn hình cảm ứng
+4.1 Nhập số
+Chạm/click các phím số theo thứ tự mong muốn. Ví dụ muốn nhập 123:
+--- PAGE 4 ---
+HELLO CALCULATOR MVP v1.0 | USER MANUAL
+Tài liệu hướng dẫn sử dụng cho người dùng cuối
+1 -> 2 -> 3    Kết quả trên Display: 123
+4.2 Nhập số thập phân
+Dùng phím “.” một lần trong mỗi số. Nếu đã có dấu thập phân, lần nhấn “.” tiếp theo sẽ bị bỏ qua.
+1 -> . -> 5    Display: 1.5
+1 -> . -> 5 -> . -> 7    Display: 1.57
+4.3 Chọn phép toán
+Phím trên giao diện Ý nghĩa Ví dụ
++ Cộng 12 + 7 = 19
+− Trừ 9  4 = 5−
+× Nhân 6 × 7 = 42
+÷ Chia 20 ÷ 5 = 4
+4.4 Tính kết quả
+Sau khi nhập toán hạng thứ hai, nhấn “=” để tính. Biểu thức vừa tính được giữ ở dòng nhỏ phía trên và kết quả 
+xuất hiện ở Main Display.
+4.5 Xóa toàn bộ - C
+Nhấn C để đưa calculator về trạng thái ban đầu. Main Display trở về 0, toán hạng và toán tử trước đó được xóa.
+4.6 Xóa ký tự cuối - ⌫
+Nhấn  để xóa một ký tự cuối của số đang nhập. Ví dụ 123 ->  sẽ còn 12. Nếu chỉ còn một chữ số, ứng dụng trở ⌫ ⌫
+về 0.
+5. Thao tác bằng bàn phím
+Khi sử dụng laptop/desktop, người dùng có thể thao tác nhanh mà không cần click từng nút.
+Phím vật lý Hành động trên calculator
+0-9 Nhập chữ số.
+. Nhập dấu thập phân.
++ Cộng.
+- Trừ.
+* Nhân; tương đương nút ×.
+/ Chia; tương đương nút ÷.
+Enter hoặc = Tính kết quả.
+Backspace Xóa ký tự cuối.
+Escape Clear / reset toàn bộ.
+Mẹo
+Khi trình chiếu trên lớp, dùng bàn phím thường nhanh hơn chuột và giúp quan sát Developer/Learning Panel rõ 
+hơn.
+6. Ví dụ sử dụng từng bước
+6.1 Ví dụ 1 - 12 + 7
+Bước Thao tác Hiển thị dự kiến
+1 Nhấn 1 1
+--- PAGE 5 ---
+HELLO CALCULATOR MVP v1.0 | USER MANUAL
+Tài liệu hướng dẫn sử dụng cho người dùng cuối
+2 Nhấn 2 12
+3 Nhấn + Expression: 12 +
+4 Nhấn 7 Expression: 12 + 7
+5 Nhấn = Kết quả: 19
+6.2 Ví dụ 2 - 1.5 + 2
+1 -> . -> 5 -> + -> 2 -> =    Kết quả: 3.5
+6.3 Ví dụ 3 - Tính liên tiếp
+Calculator hoạt động theo kiểu tuần tự của máy tính cầm tay. Nếu nhập:
+2 -> + -> 3 -> × -> 4 -> =
+Ứng dụng tính 2 + 3 trước, được 5, sau đó tính 5 × 4. Kết quả là 20. Đây không phải bộ phân tích biểu thức có ưu 
+tiên nhân/chia trước cộng/trừ.
+7. Xử lý lỗi và trường hợp đặc biệt
+7.1 Chia cho 0
+Ví dụ:
+10 -> ÷ -> 0 -> =
+Main Display sẽ hiển thị Error và status badge chuyển sang Error. Sau đó, người dùng có thể nhập một số mới để 
+bắt đầu lại hoặc nhấn C.
+7.2 Nhấn hai toán tử liên tiếp
+Nếu nhập 12 rồi nhấn + và sau đó đổi sang  trước khi nhập số tiếp theo, toán tử sau sẽ thay toán tử trước. Điều −
+này tránh tạo một phép tính không hợp lệ.
+7.3 Nhập số mới sau khi đã bấm =
+Sau khi một phép tính hoàn tất, nếu người dùng nhấn một chữ số mới, calculator bắt đầu một phép tính mới 
+thay vì nối chữ số vào kết quả cũ.
+7.4 Backspace sau Error hoặc sau kết quả
+Trong các trạng thái đặc biệt này, Backspace sẽ đưa calculator về trạng thái ban đầu thay vì chỉnh từng ký tự của 
+kết quả/lỗi.
+8. Sử dụng Developer / Learning Panel
+Panel này không cần thiết để tính toán, nhưng rất hữu ích trong giảng dạy. Có thể nhấn vào tiêu đề panel để 
+mở/đóng.
+Trường Ý nghĩa
+Event Loại sự kiện gần nhất, ví dụ click hoặc keydown.
+Value Giá trị nút/phím vừa thao tác.
+currentInput Giá trị hiện đang hiển thị và được dùng như đầu vào hiện 
+tại.
+firstOperand Toán hạng thứ nhất đã lưu; null nếu chưa có.
+operator Toán tử đang chờ thực hiện; null nếu chưa chọn.
+--- PAGE 6 ---
+HELLO CALCULATOR MVP v1.0 | USER MANUAL
+Tài liệu hướng dẫn sử dụng cho người dùng cuối
+waitingForOperand true khi calculator đang chờ người dùng nhập toán hạng 
+tiếp theo.
+Cách học hiệu quả
+Trước khi nhấn một nút, hãy dự đoán state sẽ thay đổi thế nào; sau đó nhấn và quan sát panel để kiểm chứng. Đây 
+là cách trực quan để hiểu Event -> State -> Render -> DOM.
+9. Sử dụng trên smartphone
+ Mở URL trong Chrome/Safari.
+ Giữ điện thoại ở chế độ portrait để sử dụng thuận tiện.
+ Không cần zoom; giao diện được thiết kế tự thích nghi theo chiều rộng màn hình.
+ Các nút phải hiển thị đủ, không bị cắt mép và không cần cuộn ngang.
+ Có thể cuộn dọc xuống Developer/Learning Panel khi cần quan sát state.
+9.1 Kiểm tra nhanh responsive
+Nếu dùng smartphone màn hình hẹp, hãy thử vuốt ngang. Nếu nội dung không bị kéo sang trái/phải và đủ bốn 
+cột phím calculator vẫn hiển thị đầy đủ thì giao diện responsive đang hoạt động đúng.
+PASS
+Không horizontal scroll; không mất phím; Display và Learning Panel nằm gọn trong màn hình; các nút vẫn chạm 
+được.
+10. Xử lý sự cố thường gặp
+Hiện tượng Nguyên nhân có thể Cách xử lý
+Trang 404 GitHub Pages chưa bật hoặc deploy 
+chưa xong.
+Kiểm tra Settings -> Pages; branch 
+main; folder /(root); đợi deploy rồi tải 
+lại.
+Trang trắng hoặc thiếu style Tài nguyên CSS/JS chưa tải đúng. Reload; kiểm tra kết nối mạng; thử 
+trình duyệt khác.
+Nhấn nút không phản hồi JavaScript chưa tải hoặc có lỗi trình 
+duyệt.
+Reload trang; mở Console nếu biết 
+DevTools; thử 
+Chrome/Edge/Firefox/Safari mới.
+Smartphone không mở được bản local Không cùng Wi-Fi, sai IP LAN hoặc 
+firewall chặn.
+Đảm bảo cùng Wi-Fi; dùng 
+http://<IP>:8080; kiểm tra server đang 
+chạy.
+Hiển thị Error Thường do chia cho 0. Nhập một số mới hoặc nhấn C để reset.
+Không có thanh cuộn ngang nhưng bị 
+cắt nội dung
+Có thể CSS/zoom trình duyệt bất 
+thường.
+Đưa zoom về 100%, xoay lại portrait, 
+reload trang.
+11. Câu hỏi thường gặp (FAQ)
+Q: Có cần cài đặt ứng dụng không?
+A: Không, nếu sử dụng bản online. Chỉ cần trình duyệt Web.
+Q: Calculator có lưu lịch sử không?
+A: Không. MVP v1.0 không có chức năng lưu history lâu dài.
+Q: Có hỗ trợ ngoặc hoặc sin/cos/log không?
+A: Không. Phiên bản này là calculator cơ bản bốn phép toán.
+--- PAGE 7 ---
+HELLO CALCULATOR MVP v1.0 | USER MANUAL
+Tài liệu hướng dẫn sử dụng cho người dùng cuối
+Q: Có áp dụng ưu tiên nhân/chia trước cộng/trừ không?
+A: Không. Calculator thực hiện tuần tự như calculator cầm tay.
+Q: Learning Panel có ảnh hưởng kết quả tính không?
+A: Không. Panel chỉ hiển thị trạng thái để quan sát và học tập.
+Q: Có dùng được trên điện thoại không?
+A: Có. Giao diện responsive được thiết kế để hoạt động từ khoảng 320 px trở lên.
+12. Quick Reference - Bảng tra nhanh
+Tác vụ Chuột / cảm ứng Bàn phím
+Nhập số Nhấn 0-9 0-9
+Dấu thập phân Nhấn . .
+Cộng Nhấn + +
+Trừ Nhấn − -
+Nhân Nhấn × *
+Chia Nhấn ÷ /
+Tính kết quả Nhấn = Enter hoặc =
+Xóa ký tự Nhấn ⌫ Backspace
+Reset Nhấn C Escape
+Quy trình sử dụng ngắn nhất
+Mở Web -> nhập số thứ nhất -> chọn toán tử -> nhập số thứ hai -> nhấn = -> đọc kết quả. Dùng C để bắt đầu lại và  ⌫
+để sửa số đang nhập.
+13. Checklist nghiệm thu dành cho người dùng
+ 1. ☐ Trang mở được và không báo 404.
+ 2. ☐ Màn hình ban đầu hiển thị 0 và trạng thái Ready.
+ 3. ☐ Các phím 0-9 nhập đúng.
+ 4. ☐ Bốn phép toán cho kết quả đúng ở các ví dụ đơn giản.
+ 5. ☐ C và  hoạt động đúng.⌫
+ 6. ☐ 10 ÷ 0 hiển thị Error.
+ 7. ☐ Bàn phím vật lý hoạt động trên desktop/laptop.
+ 8. ☐ Trên smartphone không tràn ngang và các nút vẫn thao tác được.
+ 9. ☐ Developer/Learning Panel hiển thị state khi mở.
+END OF USER MANUAL

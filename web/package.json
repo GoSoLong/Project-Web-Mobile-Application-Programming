@@ -1,0 +1,44 @@
+{
+  "name": "journeylink-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node node_modules/vite/bin/vite.js --host 127.0.0.1",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "preview": "node node_modules/vite/bin/vite.js preview --host 127.0.0.1",
+    "test": "node --test tests/domain.test.js tests/server.test.js",
+    "test:e2e": "node node_modules/@playwright/test/cli.js test",
+    "test:browser": "node node_modules/@playwright/test/cli.js install chromium",
+    "server": "node server/index.mjs",
+    "test:server": "node --test tests/server.test.js",
+    "test:production": "node tests/production-accounts-smoke.mjs",
+    "firebase:demo": "node scripts/firebase-demo.mjs",
+    "firebase:emulators": "node node_modules/firebase-tools/lib/bin/firebase.js emulators:start --config ../firebase.json --only auth,firestore --project demo-journeylink",
+    "mobile": "npm --prefix ../mobile start --",
+    "test:mobile": "node --test ../mobile/tests/*.test.js",
+    "test:firebase": "node scripts/test-firebase.mjs",
+    "firebase:server": "node --env-file-if-exists=.env.firebase server/firebase-index.mjs"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.468.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@playwright/test": "^1.56.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "firebase-tools": "^15.37.0",
+    "vite": "^6.3.0"
+  },
+  "engines": {
+    "node": ">=24.13"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.7"
+  }
+}

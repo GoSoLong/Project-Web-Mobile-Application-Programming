@@ -1,0 +1,490 @@
+--- PAGE 1 ---
+HTML LANGUAGE  /  PART 1
+Part 1: HTML Language
+
+--- PAGE 2 ---
+HTML LANGUAGE  /  PART 1
+Overview
+
+--- PAGE 3 ---
+Introduction
+HTML = HyperText Markup Language
+Hypertext: text document displayed with references (hyperlinks) to other documents
+Markup Language: a computer language using tags to define elements within a document
+Language of the web
+History
+1989: First version proposed by Tim Berners-Lee along with WWW
+1995: HTML 2
+1997: HTML 3.2 and HTML 4.0
+2014: HTML 5
+HUST  •  HTML Language 3
+--- PAGE 4 ---
+General Notes
+Plain text files, with extension .htm or .html
+HTML tag names are case-insensitive in HTML documents; lowercase is recommended. 
+XHTML requires lowercase.
+HUST  •  HTML Language 4
+--- PAGE 5 ---
+HTML LANGUAGE  /  PART 1
+Working Environment Setup
+
+--- PAGE 6 ---
+Working Environment
+Working with browsers:
+Chrome
+Working with editors:
+Notepad
+Notepad++
+VS Code
+HUST  •  HTML Language 6
+--- PAGE 7 ---
+HTML LANGUAGE  /  PART 1
+HTML Basics
+
+--- PAGE 8 ---
+First-Page.html
+<!doctype html>
+<html>
+<head>
+<title>My First HTML Page</title>
+</head>
+<body>
+<p>This is 1st paragraph...</p>
+<p>This is 2nd paragraph...</p>
+</body>
+</html>
+opening tag
+closing tag
+HUST  •  HTML Language 8
+--- PAGE 9 ---
+Hierarchy of Elements
+<!doctype html>
+<html>
+<head>
+<title>My First HTML Page</title>
+</head>
+<body>
+<p>This is 1st paragraph...</p>
+<p>This is 2nd paragraph...</p>
+</body>
+</html>
+descendants
+children
+ancestors
+parent
+siblings
+HUST  •  HTML Language 9
+--- PAGE 10 ---
+Formatting Tags
+<p>This text is <em>emphasized</em></p>
+<p>This text is <strong>strong</strong></p>
+<p>This text is both
+<strong><em>strong and emphasized</em></strong>
+</p>
+<p>This paragraph has a<br />
+new line</p>
+Try some other tags: <b>, <i>, <u>, <small>, <big>, 
+<sub>, <sup>, <del>, <ins>, <mark>, <pre>
+self-closing tag
+HUST  •  HTML Language 10
+--- PAGE 11 ---
+Element Nesting
+To properly construct a hierarchy of elements, the browser expects each element to be 
+properly nested: a child element must close before its parent closes
+HUST  •  HTML Language 11
+--- PAGE 12 ---
+Images
+<img src="picture.png"
+width="200"
+alt="Alternate text" />
+HUST  •  HTML Language 12
+--- PAGE 13 ---
+Elements and Attributes
+HUST  •  HTML Language 13
+--- PAGE 14 ---
+Hyperlinks
+Links are created using the <a> element (a stands 
+for anchor)
+A link has two main parts: the destination and the 
+label
+Examples:
+<a href="#section2">
+Section 2
+</a>
+<a href="target-page.html">
+Visit another page
+</a>
+<a href="https://www.google.com/fit/">
+Google Fit
+</a>
+HUST  •  HTML Language 14
+--- PAGE 15 ---
+Types of Links
+You can use the anchor element to create a wide range of links:
+Links to external sites (or to individual resources such as images or movies on an external site)
+Links to other pages or resources within the current site
+Links to downloadable resources
+Links to other places within the current page
+Links to particular locations on another page
+Links that are instructions to the browser to start the user’s email program
+Links that are instructions to the browser to execute a JavaScript function
+HUST  •  HTML Language 15
+--- PAGE 16 ---
+More Examples of Links
+HUST  •  HTML Language 16
+--- PAGE 17 ---
+URL Absolute Referencing
+When referencing a page or resource on an external site, a full absolute reference is required:
+the protocol (typically, http:// or https://)
+the domain name
+any paths
+the file name of the desired resource
+HUST  •  HTML Language 17
+--- PAGE 18 ---
+URL Relative Referencing
+We also need to be able to successfully reference files within our site
+When referencing a resource that is on the same server as your HTML document, then you can use briefer 
+relative referencing. If the URL does not include the “http://” or “https://” then the browser will request the 
+current server for the file
+The pathname tells the browser where to locate the file on the server
+Forward slashes (“/”) are used to separate directory names from each other and from file names
+Double-periods (“..”) are used to reference a directory “above” the current one in the directory tree
+HUST  •  HTML Language 18
+--- PAGE 19 ---
+URL Relative Referencing
+1
+3
+2
+4
+Relative Link Type  |  Example
+Same Directory To link to a file within the same folder, 
+simply use the file name.  |  To link to example.html from 
+about.html (in Figure 2.18), use: <a href="example.html">
+Child Directory To link to a file within a subdirectory, use 
+the name of the subdirectory and a slash before the file name.  
+|  To link to logo.gif from about.html, use:  <a 
+href="images/logo.gif">
+Grandchild/Descendant Directory To link to a file that is 
+multiple subdirectories below the current one, construct the 
+full path by including each subdirectory name (separated by 
+slashes) before the file name.  |  To link to background.gif 
+from about.html, use: <a href="css/images/background.gif">
+Parent/Ancestor Directory Use “../” to reference a folder 
+above the current one. If trying to reference a file several 
+levels above the current one, simply string together multiple 
+“../”.  |  To link to about.html from index.html in members, 
+use: <a href="../about.html"> To link to about.html from 
+bio.html, use: <a href="../../about.html">
+HUST  •  HTML Language 19
+--- PAGE 20 ---
+URL Relative Referencing
+6
+7
+5
+Sibling Directory Use “../”to move up to the appropriate 
+level, and then use the same technique as for child or 
+grandchild directories.  |  To link to logo.gif from 
+index.html in members, use: <a href="../images/about.html"> To 
+link to background.gif from bio.html, use: <a 
+href="../../css/images/background.gif">
+Root Reference An alternative approach for ancestor and 
+sibling references is to use the so-called root reference 
+approach. In this approach, begin the reference with the root 
+reference (the “/”) and then use the same technique as for 
+child or grandchild directories. Note that these will only 
+work on the server! That is, they will not work when you test 
+it out on your local machine.  |  To link to about.html from 
+bio.html, use: <a href="/about.html"> To link to 
+background.gif from bio.html, use: <a 
+href="/images/background.gif">
+Default Document Web servers allow references to directory 
+names without file names. In such a case, the web server will 
+serve the default document, which is usually a file called 
+index.html (apache) or default.html (IIS). Again, this will 
+only generally work on the web server.  |  To link to 
+index.html in members from about.html, use either: <a 
+href="members"> Or <a href="/members">
+HUST  •  HTML Language 20
+--- PAGE 21 ---
+A More Complete Document
+HUST  •  HTML Language 21
+--- PAGE 22 ---
+!doctype
+Tells the browser (or any other client software) what type of document it is about to process
+Because the browser is capable to process other types: svg, xml,…
+Notice that it does not indicate what version of HTML is contained within the document: it only 
+specifies that it contains HTML
+HUST  •  HTML Language 22
+--- PAGE 23 ---
+<html>, <head>, <body>
+HTML5 does not require the use of the <html>, <head>, and <body>
+However, in XHTML they were required, and most web authors continue to use them
+It is also a good practice to use them
+The <html> element is sometimes called the root element as it contains all the other HTML 
+elements in the document
+The <head> contains descriptive elements about the document
+The <body> contains content that will be displayed by the browser
+HUST  •  HTML Language 23
+--- PAGE 24 ---
+Inside <head>
+Notice that the <head> element contains a variety of additional elements
+The <meta> element in the example declares that the character encoding for the document is UTF -
+8
+The <link> specifies an external CSS stylesheet file that is used with this document
+ to be studied in Part 2
+The <script> references an external JavaScript file
+ to be studied in Part 3
+HUST  •  HTML Language 24
+--- PAGE 25 ---
+Another Example…
+HUST  •  HTML Language 25
+--- PAGE 26 ---
+Paragraphs: <p>
+Paragraphs are the most basic unit of text in an HTML document
+Notice that the <p> tag is a container and can contain HTML and other inline HTML elements 
+Inline HTML elements refers to HTML elements that do not cause a paragraph break but are 
+part of the regular “flow” of the text
+HUST  •  HTML Language 26
+--- PAGE 27 ---
+Divisions: <div>
+This <div> tag is also a container element and is used to create a logical grouping of content 
+The <div> element has no intrinsic presentation
+It is frequently used in contemporary CSS-based layouts to mark out sections
+HUST  •  HTML Language 27
+--- PAGE 28 ---
+HTML LANGUAGE  /  PART 1
+More HTML Elements
+
+--- PAGE 29 ---
+Audios: <audio>
+<audio controls>
+<source src="Kalimba.mp3" type="audio/mpeg" />
+</audio>
+More attributes: autoplay, loop, muted, preload, 
+src
+HUST  •  HTML Language 29
+--- PAGE 30 ---
+Videos: <video>
+<video width="500" height="300" controls>
+<source src="compile.mp4" type="video/mp4" />
+</video>
+More attributes: autoplay, loop, muted, preload, src, poster
+HUST  •  HTML Language 30
+--- PAGE 31 ---
+Inline Frames: <iframe>
+Used to display external objects including other webpages within a webpage
+The content inside an iframe exists entirely independent from the 
+surrounding elements
+Ex:
+<iframe src="hello.html" width="400"
+height="200"></iframe>
+HUST  •  HTML Language 31
+--- PAGE 32 ---
+Block and Inline Elements
+Block elements add a line break before and after them
+Ex: <div>, <table>, <hr>, headings, lists, <p>…
+Inline elements don’t break the text before and after them
+Useful for modifying a specific portion of text 
+Ex: <span>, <a>, <em>, <strong>, <b>, <img>, <audio>, <video>, <iframe>…
+HUST  •  HTML Language 32
+--- PAGE 33 ---
+Character Entities
+Special characters for symbols for which there is either no way easy way to type in via a keyboard 
+(such as the copyright symbol or accented characters) or which have a reserved meaning in HTML 
+(for instance the “<” or “>” symbols)
+They can be used in an HTML document by using the entity name or the entity number
+Ex:
+&nbsp;
+&copy;
+&gt;
+&lt;
+HUST  •  HTML Language 33
+--- PAGE 34 ---
+Comments
+Pieces of code which is ignored by any web browser
+It is a good practice to add comments, to indicate sections of a document, and any other notes to 
+anyone looking at the code
+HTML comments are placed in between <!-- ... --> tags
+Ex:
+<!-- Comment text
+can span through as many as
+lines you like -->
+HUST  •  HTML Language 34
+--- PAGE 35 ---
+XHTML vs. HTML
+XHTML is stricter than HTML
+Tags and attribute names must be in lowercase
+All tags must be closed (<br/>, <img/>) while HTML allows <br>, 
+<img> and implies missing closing tags (<p>par1 <p>par2)
+XHTML requires one root <html> element; well-formed HTML 
+documents also have a single html root.
+Many element attributes are deprecated in XHTML, most are 
+moved to CSS
+Attribute minimization is forbidden, e.g.
+<input type="checkbox" checked>
+<input type="checkbox" checked="checked" />
+Note: Standards-compliant HTML improves maintainability; 
+XHTML is not inherently faster than HTML.
+HUST  •  HTML Language 35
+--- PAGE 36 ---
+HTML LANGUAGE  /  PART 1
+Headings
+
+--- PAGE 37 ---
+Headings
+HTML provides 6 levels of heading (<h1>, <h2>, <h3>,…, <h6>), with the higher heading number indicating a 
+heading of less importance
+Headings are an essential way for document authors use to show their readers the structure of the document
+Good practice:
+Don’t use headings to make your text look BIG or bold; use them only for highlighting the heading of your 
+document and to show the document structure
+Search engines use headings to index the structure and content of the web pages so use them very wisely in 
+your webpage
+HUST  •  HTML Language 37
+--- PAGE 38 ---
+Example
+<h1>Heading level 1</h1>
+<h2>Heading level 2</h2>
+<h3>Heading level 3</h3>
+<h4>Heading level 4</h4>
+<h5>Heading level 5</h5>
+<h6>Heading level 6</h6>
+HUST  •  HTML Language 38
+--- PAGE 39 ---
+HTML LANGUAGE  /  PART 1
+Lists
+
+--- PAGE 40 ---
+Lists
+Unordered lists: Collections of items in no particular order; these are by default rendered by the 
+browser as a bulleted list
+Ordered lists: Collections of items that have a set order; these are by default rendered by the 
+browser as a numbered list
+Definition lists: Collection of name and definition pairs (Ex: FAQ list)
+HUST  •  HTML Language 40
+--- PAGE 41 ---
+Unordered Lists
+<ul>
+<li>Chocolate Cake</li>
+<li>Black Forest Cake</li>
+<li>Pineapple Cake</li>
+</ul>
+<ul style="list-style-type:square">
+<li>Chocolate Cake</li>
+<li>Black Forest Cake</li>
+<li>Pineapple Cake</li>
+</ul>
+circle, disc, square, none
+HUST  •  HTML Language 41
+--- PAGE 42 ---
+Ordered Lists
+<ol>
+<li>Fasten your seatbelt</li>
+<li>Starts the car's engine</li>
+<li>Look around and go</li>
+</ol>
+<ol start="10" style="list-style-type:upper-
+roman">
+<li>Fasten your seatbelt</li>
+<li>Starts the car's engine</li>
+<li>Look around and go</li>
+</ol>
+lower-alpha, lower-greek, lower-latin, 
+lower-roman, upper-alpha, upper-greek, 
+upper-latin, upper-roman, decimal
+HUST  •  HTML Language 42
+--- PAGE 43 ---
+Definition Lists
+<dl>
+<dt>Bread</dt>
+<dd>A baked food made of flour.</dd>
+<dt>Coffee</dt>
+<dd>A drink made from roasted coffee beans.</dd>
+</dl>
+HUST  •  HTML Language 43
+--- PAGE 44 ---
+Exercise
+Create HTML pages presenting the following 
+contents:
+HUST  •  HTML Language 44
+--- PAGE 45 ---
+HTML LANGUAGE  /  PART 1
+Tables
+
+--- PAGE 46 ---
+Definitions
+A table is a matrix formed by the intersection of horizontal rows and vertical columns
+The intersection of a column and row is called a cell
+Row 1     │ Cell  │ Cell  │ Cell
+Row 2     │ Cell  │ Cell  │ Cell
+Row 3     │ Cell  │ Cell  │ Cell
+HUST  •  HTML Language 46
+--- PAGE 47 ---
+<table>, <tr>, <th>, <td>
+HTML expects everything between <table> and </table> to be part of the table
+<tr>: a row container
+Within each row container, each cell is defined by either table header <th>, or 
+table data <td>
+<th> is for table header, having exactly the same output as the combination: 
+<td><center><b>
+<td> is for ordinary table data
+HUST  •  HTML Language 47
+--- PAGE 48 ---
+colspan, rowspan Attributes
+colspan="x": forces the cell to cover x columns (default = 1)
+Ex:
+<td colspan="3"> . . . </td>
+rowspan="y": forces the cell to cover y rows (default = 1)
+Ex:
+<td rowspan="2"> . . . </td>
+HUST  •  HTML Language 48
+--- PAGE 49 ---
+Other Table Options
+<thead> defines a header section, contains <tr> elements
+If used, it MUST precede a <tbody>
+<tbody> contains the usual table rows, and this should be followed by a footer
+<tfoot> defines a footer section
+These sections are optional; when present, use semantic grouping with <thead>, <tbody>, and 
+<tfoot>.
+HUST  •  HTML Language 49
+--- PAGE 50 ---
+Example
+<table>
+<thead>
+<tr> <th colspan="3" align="center">Header</th> </tr>
+</thead>
+<tbody>
+<tr> <th>Row Header</th> <td>Data</td> <td>Data</td> </tr>
+<tr> <td>Data</td>       <td>Data</td> <td>Data</td> </tr>
+</tbody>
+<tfoot>
+<tr> <th colspan="3" align="center">Footer</th> </tr>
+</tfoot>
+</table>
+HUST  •  HTML Language 50
+--- PAGE 51 ---
+Exercise
+Create a HTML presenting the following table:
+HUST  •  HTML Language 51
+--- PAGE 52 ---
+All HTML Elements
+Reference page:
+https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+HUST  •  HTML Language 52
+--- PAGE 53 ---
+HTML LANGUAGE  /  PART 1
+Styles
+
+--- PAGE 54 ---
+Inline Styles
+It is possible to change the appearance and some behaviors of elements using 
+style attribute:
+<p style="background-color:red">…</p>
+Multiple style properties can be combined
+<p style="color:blue; font-size:2em">…</p>
+Common style properties:
+color, background-color, font-family, font-size, font-style, font-weight
+text-align, vertical-align, display, float
+height, width, border, margin, padding
+ To be studied in Part 2
+HUST  •  HTML Language 54

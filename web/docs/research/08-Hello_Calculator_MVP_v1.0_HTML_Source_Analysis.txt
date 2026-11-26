@@ -1,0 +1,563 @@
+--- PAGE 1 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+PHÂN TÍCH MÃ NGUỒN HTML
+DỰ ÁN HELLO CALCULATOR MVP v1.0
+Ánh xạ chi tiết sang lý thuyết HTML cần nắm vững để đọc, thực thi và tự xây dựng lại mã nguồn
+Hình: Poster chủ đề Lập trình HTML cho ứng dụng Web - case study Hello Calculator MVP v1.0.
+--- PAGE 2 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+Mục tiêu sử dụng tài liệu
+Sau khi học xong, người đọc có thể: (1) đọc và giải thích từng khối trong index.html; (2) hiểu browser biến HTML 
+thành DOM như thế nào; (3) hiểu vai trò của semantic HTML, form-less UI, data-* và accessibility; (4) tự viết lại 
+phần HTML của Hello Calculator từ trang trắng; (5) biết điểm nối giữa HTML với CSS và JavaScript.
+1. Vai trò của HTML trong Hello Calculator MVP v1.0
+Trong dự án này, HTML không thực hiện phép tính và cũng không quyết định màu sắc, kích thước hay hiệu 
+ứng. HTML định nghĩa cấu trúc, ý nghĩa và các “điểm móc” để CSS trình bày và JavaScript tương tác. Có thể 
+xem index.html là bộ khung tĩnh mà browser dùng để tạo DOM tree.
+Lớp File Trách nhiệm Ví dụ trong dự án
+Structure / Markup index.html Cấu trúc và ngữ nghĩa header, section, button, 
+details, output
+Presentation css/style.css Bố cục và hình thức Grid keypad, responsive, 
+màu sắc
+Behavior js/app.js + calculator.js Event, state, logic, render click, keyboard, calculate(), 
+render()
+Runtime representation DOM Cây đối tượng sống trong 
+browser
+document.querySelector(), 
+textContent
+Công thức ghi nhớ
+HTML = cấu trúc + ngữ nghĩa + dữ liệu mô tả. CSS = cách nhìn. JavaScript = hành vi. DOM = biểu diễn đối tượng 
+của HTML đang “sống” trong browser.
+2. Toàn bộ mã nguồn index.html của dự án
+Mã nguồn thực tế của index.html (đánh số dòng để học và đối chiếu):
+  1  <!doctype html>
+  2  <html lang="vi">
+  3  <head>
+  4    <meta charset="utf-8" />
+  5    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  6    <meta name="description" content="Hello Calculator MVP v1.0 - ứng dụng Web nhỏ để học HTML, CSS, JavaScript, DOM, Event và State." />
+  7    <title>Hello Calculator MVP v1.0</title>
+  8    <link rel="stylesheet" href="css/style.css" />
+  9    <script type="module" src="js/app.js"></script>
+ 10  </head>
+ 11  <body>
+ 12    <main class="app-shell">
+ 13      <header class="app-header" aria-labelledby="app-title">
+ 14        <div>
+ 15          <p class="eyebrow">WEB PROGRAMMING DEMO</p>
+ 16          <h1 id="app-title">Hello Calculator</h1>
+ 17          <p class="subtitle">HTML <span aria-hidden="true">•</span> CSS <span aria-hidden="true">•</span> JavaScript</p>
+ 18        </div>
+ 19        <span class="version-badge" aria-label="Phiên bản 1.0">MVP v1.0</span>
+ 20      </header>
+ 21 
+ 22      <section class="learning-goal" aria-labelledby="learning-goal-title">
+ 23        <h2 id="learning-goal-title">Học bằng cách quan sát</h2>
+ 24        <p>Nhấn phím và theo dõi chuỗi <strong>Event  State  Render  DOM</strong> ở bảng Developer / Learning bên dưới.</p>→ → →
+ 25      </section>
+ 26 
+ 27      <section class="calculator-card" aria-label="Máy tính cơ bản">
+ 28        <div class="calculator-title-row">
+ 29          <h2>Calculator</h2>
+ 30          <span id="status-badge" class="status-badge" aria-hidden="true">Ready</span>
+ 31        </div>
+ 32 
+ 33        <div class="display-panel" aria-label="Màn hình calculator">
+ 34          <div id="expression" class="expression" aria-label="Biểu thức hiện tại">&nbsp;</div>
+ 35          <div id="display" class="main-display" role="status" aria-live="polite" aria-atomic="true">0</div>
+ 36        </div>
+--- PAGE 3 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+ 37 
+ 38        <div id="keypad" class="keypad" aria-label="Bàn phím calculator">
+ 39          <button class="key key-control" type="button" data-action="clear" aria-label="Xóa toàn bộ">C</button>
+ 40          <button class="key key-control" type="button" data-action="backspace" aria-label="Xóa ký tự cuối"> </button>⌫
+ 41          <button class="key key-operator" type="button" data-action="operator" data-value="/" aria-label="Chia">÷</button>
+ 42          <button class="key key-operator" type="button" data-action="operator" data-value="*" aria-label="Nhân">×</button>
+ 43 
+ 44          <button class="key key-number" type="button" data-action="number" data-value="7">7</button>
+ 45          <button class="key key-number" type="button" data-action="number" data-value="8">8</button>
+ 46          <button class="key key-number" type="button" data-action="number" data-value="9">9</button>
+ 47          <button class="key key-operator" type="button" data-action="operator" data-value="-" aria-label="Trừ"> </button>−
+ 48 
+ 49          <button class="key key-number" type="button" data-action="number" data-value="4">4</button>
+ 50          <button class="key key-number" type="button" data-action="number" data-value="5">5</button>
+ 51          <button class="key key-number" type="button" data-action="number" data-value="6">6</button>
+ 52          <button class="key key-operator" type="button" data-action="operator" data-value="+" aria-label="Cộng">+</button>
+ 53 
+ 54          <button class="key key-number" type="button" data-action="number" data-value="1">1</button>
+ 55          <button class="key key-number" type="button" data-action="number" data-value="2">2</button>
+ 56          <button class="key key-number" type="button" data-action="number" data-value="3">3</button>
+ 57          <button class="key key-equal" type="button" data-action="equals" aria-label="Tính kết quả">=</button>
+ 58 
+ 59          <button class="key key-number key-zero" type="button" data-action="number" data-value="0">0</button>
+ 60          <button class="key key-number" type="button" data-action="decimal" data-value=".">.</button>
+ 61        </div>
+ 62 
+ 63        <p class="keyboard-hint"><strong>Mẹo:</strong> Có thể dùng bàn phím: 0–9, +, -, *, /, Enter, Backspace, Escape.</p>
+ 64      </section>
+ 65 
+ 66      <details id="learning-panel" class="learning-panel" open>
+ 67        <summary>Developer / Learning Panel</summary>
+ 68        <div class="state-grid" aria-live="polite">
+ 69          <div class="state-label">Event</div><output id="state-event">init</output>
+ 70          <div class="state-label">Value</div><output id="state-value">—</output>
+ 71          <div class="state-label">currentInput</div><output id="state-current-input">"0"</output>
+ 72          <div class="state-label">firstOperand</div><output id="state-first-operand">null</output>
+ 73          <div class="state-label">operator</div><output id="state-operator">null</output>
+ 74          <div class="state-label">waitingForOperand</div><output id="state-waiting">false</output>
+ 75        </div>
+ 76        <p class="panel-note">Bảng này chỉ để phục vụ giảng dạy. Nó cho thấy trạng thái JavaScript thay đổi sau mỗi thao tác.</p>
+ 77      </details>
+ 78 
+ 79      <section class="concept-strip" aria-label="Các khái niệm Web được minh họa">
+ 80        <span>HTML = cấu trúc</span>
+ 81        <span>CSS = trình bày</span>
+ 82        <span>JS = hành vi</span>
+ 83        <span>DOM = giao diện đang sống</span>
+ 84      </section>
+ 85 
+ 86      <footer class="app-footer">
+ 87        <p>Hello Calculator MVP v1.0 · A teaching project for Web fundamentals.</p>
+ 88      </footer>
+ 89    </main>
+ 90  </body>
+ 91  </html>
+Phần còn lại của tài liệu sẽ phân tích source theo từng khối thay vì đọc tuyến tính toàn bộ file. Mỗi khối được 
+ánh xạ sang khái niệm HTML cần nắm.
+--- PAGE 4 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+3. Anatomy của một tài liệu HTML5
+<!doctype html>
+<html lang="vi">
+  <head> ... metadata ... </head>
+  <body> ... visible document ... </body>
+</html>
+Thành phần Ý nghĩa lý thuyết Vai trò trong dự án
+<!doctype html> Khai báo tài liệu HTML5, giúp 
+browser vào standards mode.
+Tránh browser dùng quirks mode và 
+render không nhất quán.
+<html lang="vi"> Root element; lang mô tả ngôn ngữ 
+chính.
+Hỗ trợ screen reader, spellcheck, 
+search engine.
+<head> Metadata, resource links, title, script. Nạp CSS, ES Module và thông tin 
+trang.
+<body> Nội dung UI nhìn thấy được. Chứa toàn bộ Hello Calculator.
+3.1 Element, tag, attribute và content
+Một element HTML thường gồm thẻ mở, thuộc tính, nội dung và thẻ đóng. Ví dụ:
+<button class="key" data-action="number" data-value="7">7</button>
+Thành phần Ví dụ Khái niệm
+Tag name button Loại element
+Attribute class="key" Metadata của element
+Custom data data-value="7" Dữ liệu để JS đọc qua dataset
+Text content 7 Nội dung mà người dùng nhìn thấy
+4. Phân tích phần <head>: metadata và nạp tài nguyên
+  1  <head>
+  2    <meta charset="utf-8" />
+  3    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  4    <meta name="description" content="Hello Calculator MVP v1.0 - ứng dụng Web nhỏ để học HTML, CSS, JavaScript, DOM, Event và 
+State." />
+  5    <title>Hello Calculator MVP v1.0</title>
+  6    <link rel="stylesheet" href="css/style.css" />
+  7    <script type="module" src="js/app.js"></script>
+  8  </head>
+Dòng/thuộc tính Lý thuyết cần nắm Tác dụng thực tế
+charset="utf-8" Character encoding. UTF-8 hỗ trợ 
+Unicode/Vietnamese.
+Hiển thị đúng chữ Việt và ký hiệu ÷ × 
+ .− ⌫
+viewport CSS viewport trên mobile. Cho responsive CSS hoạt động đúng 
+trên smartphone.
+description Metadata mô tả trang. Hữu ích cho search/social tooling, 
+không hiện trực tiếp trên UI.
+<title> Tên document/tab/browser history. Tab hiển thị Hello Calculator MVP 
+v1.0.
+<link rel="stylesheet"> Liên kết external CSS. Browser tải css/style.css và xây 
+CSSOM.
+<script type="module"> ES Module script; hỗ trợ 
+import/export, strict mode mặc định.
+Nạp js/app.js và từ đó import 
+calculator.js.
+Điểm cần nắm chắc
+Không nên đặt toàn bộ CSS và JavaScript inline trong HTML của bản giảng dạy. Việc tách file giúp phân 
+separation of concerns: HTML cấu trúc, CSS trình bày, JavaScript hành vi.
+--- PAGE 5 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+5. Semantic HTML trong phần <body>
+Source dùng các element semantic thay vì chỉ dùng div. Semantic HTML không thay đổi logic calculator, 
+nhưng làm document dễ hiểu, dễ truy cập và dễ bảo trì hơn.
+Element Vai trò semantic Trong Hello Calculator
+<main> Nội dung chính duy nhất của trang. Bao toàn bộ app-shell.
+<header> Vùng đầu trang/khối. Tên ứng dụng và version.
+<section> Nhóm nội dung có chủ đề. Learning goal, calculator, concept 
+strip.
+<h1>/<h2> Heading hierarchy. Tên app và tên các vùng.
+<p> Đoạn văn. Subtitle, hướng dẫn, keyboard hint.
+<footer> Thông tin cuối trang. Ghi chú dự án.
+<details>/<summary> Khối mở/đóng native của HTML. Developer/Learning Panel.
+5.1 Heading hierarchy
+<h1 id="app-title">Hello Calculator</h1>
+<h2 id="learning-goal-title">Học bằng cách quan sát</h2>
+<h2>Calculator</h2>
+Nguyên tắc: h1 mô tả chủ đề chính của trang; h2 chia các vùng nội dung chính. Heading không nên chọn theo 
+kích thước chữ; kích thước do CSS quyết định.
+6. Phân tích <main> và Header của ứng dụng
+  1  <main class="app-shell">
+  2    <header class="app-header" aria-labelledby="app-title">
+  3      <div>
+  4        <p class="eyebrow">WEB PROGRAMMING DEMO</p>
+  5        <h1 id="app-title">Hello Calculator</h1>
+  6        <p class="subtitle">HTML <span aria-hidden="true">•</span> CSS <span aria-hidden="true">•</span> JavaScript</p>
+  7      </div>
+  8      <span class="version-badge" aria-label="Phiên bản 1.0">MVP v1.0</span>
+  9    </header>
+ 10    ...
+ 11  </main>
+Chi tiết Lý thuyết HTML Giải thích
+class="app-shell" class dùng để nhóm/style nhiều 
+element.
+CSS dùng class để căn giữa và giới hạn 
+chiều rộng app.
+id="app-title" id phải duy nhất trong document. Được tham chiếu bởi aria-labelledby 
+và có thể query từ JS.
+aria-labelledby Accessible name lấy từ element khác. Header được liên kết ngữ nghĩa tới h1.
+<span> Inline generic container. Bao dấu • hoặc badge ngắn.
+aria-hidden="true" Ẩn nội dung trang trí khỏi 
+accessibility tree.
+Screen reader không đọc dấu • không 
+cần thiết.
+Class vs ID
+class dùng cho kiểu/nhóm có thể lặp; id dùng cho định danh duy nhất, liên kết ARIA, anchor hoặc DOM hook. 
+Không dùng id chỉ để “cho có”.
+7. Section “Học bằng cách quan sát” và liên kết accessibility
+  1  <section class="learning-goal" aria-labelledby="learning-goal-title">
+  2    <h2 id="learning-goal-title">Học bằng cách quan sát</h2>
+  3    <p>Nhấn phím và theo dõi chuỗi <strong>Event  State  Render  DOM</strong> ở bảng Developer / Learning bên dưới.</p>→ → →
+  4  </section>
+--- PAGE 6 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+Ở đây section có tên truy cập được nhờ aria-labelledby trỏ đến heading. <strong> mang ý nghĩa nhấn mạnh 
+quan trọng về ngữ nghĩa, khác với chỉ làm chữ đậm bằng CSS.
+Element/attribute Điểm lý thuyết Khi nào dùng
+<section> Nhóm nội dung có chủ đề, thường nên 
+có heading.
+Khi có một vùng nội dung độc lập về 
+chủ đề.
+aria-labelledby Gắn accessible name từ element có id. Khi label hiển thị đã tồn tại trên 
+trang.
+<strong> Strong importance semantics. Khi nội dung thực sự quan trọng, 
+không chỉ muốn chữ đậm.
+8. Calculator Card và vùng Display
+  1  <section class="calculator-card" aria-label="Máy tính cơ bản">
+  2    <div class="calculator-title-row">
+  3      <h2>Calculator</h2>
+  4      <span id="status-badge" class="status-badge" aria-hidden="true">Ready</span>
+  5    </div>
+  6 
+  7    <div class="display-panel" aria-label="Màn hình calculator">
+  8      <div id="expression" class="expression" aria-label="Biểu thức hiện tại">&nbsp;</div>
+  9      <div id="display" class="main-display" role="status" aria-live="polite" aria-atomic="true">0</div>
+ 10    </div>
+ 11    ...
+ 12  </section>
+Chi tiết Khái niệm Vai trò runtime
+aria-label="Máy tính cơ bản" Accessible name trực tiếp. Mô tả section khi không dùng heading 
+làm label.
+id="expression" DOM hook duy nhất. app.js cập nhật text biểu thức.
+id="display" DOM hook + live region. app.js cập nhật currentInput/result.
+role="status" ARIA live region role. Thông báo kết quả thay đổi cho 
+assistive technology.
+aria-live="polite" Thông báo khi thích hợp, không ngắt 
+nội dung đang đọc. Phù hợp với kết quả calculator.
+aria-atomic="true" Đọc toàn bộ region khi thay đổi. Giúp kết quả được đọc hoàn chỉnh.
+&nbsp; Non-breaking space entity. Giữ chiều cao dòng expression khi 
+chưa có nội dung.
+8.1 HTML Entity
+HTML entity là cách biểu diễn ký tự đặc biệt hoặc khoảng trắng có ý nghĩa. Source dùng &nbsp; để tạo một ký 
+tự khoảng trắng không ngắt dòng. Trong các tình huống khác có thể gặp &lt;, &gt;, &amp;, &quot; khi cần hiển 
+thị các ký tự vốn có ý nghĩa cú pháp trong HTML.
+9. Keypad: button, data-* và markup “DOM-ready”
+  1  <div id="keypad" class="keypad" aria-label="Bàn phím calculator">
+  2    <button class="key key-control" type="button" data-action="clear" aria-label="Xóa toàn bộ">C</button>
+  3    <button class="key key-control" type="button" data-action="backspace" aria-label="Xóa ký tự cuối"> </button>⌫
+  4    <button class="key key-operator" type="button" data-action="operator" data-value="/" aria-label="Chia">÷</button>
+  5    <button class="key key-number" type="button" data-action="number" data-value="7">7</button>
+  6    ...
+  7    <button class="key key-equal" type="button" data-action="equals" aria-label="Tính kết quả">=</button>
+  8  </div>
+Markup Lý thuyết cần nắm Ý nghĩa trong dự án
+<button> Interactive semantic element; hỗ trợ 
+keyboard/focus native.
+Không cần giả lập click behavior như 
+div.
+type="button" Ngăn button mặc định hoạt động như Rõ intent và an toàn nếu source được 
+--- PAGE 7 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+submit nếu đặt trong form. tái sử dụng.
+data-action Custom data attribute, truy cập bằng 
+element.dataset.action.
+Cho JS biết loại hành động: 
+number/operator/clear/...
+data-value Custom data attribute chứa payload. Cho JS biết giá trị 7, +, /...
+aria-label Accessible name khi glyph hiển thị 
+không đủ rõ.
+÷ được đọc là “Chia”,  là “Xóa ký tự ⌫
+cuối”.
+class="key key-number" Một element có thể có nhiều class. key = style chung; key-number = biến 
+thể.
+Tại sao data-* quan trọng?
+HTML vẫn mô tả UI, nhưng data-* tạo một “hợp đồng” rõ với JavaScript. JS không cần suy đoán từ textContent; nó 
+đọc action/value có cấu trúc. Đây là markup “DOM-ready”.
+10. Lý thuyết về Interactive Content và Button
+Button là element tương tác native. Browser tự cung cấp focusability, kích hoạt bằng Enter/Space trong ngữ 
+cảnh phù hợp và semantics cho screen reader. Đây là lý do button tốt hơn div/span khi phần tử thực chất là 
+nút bấm.
+Nên làm Không nên làm Lý do
+<button type="button">7</button> <div onclick="...">7</div> Button có semantics/focus/keyboard 
+built-in.
+Dùng aria-label cho ký hiệu khó hiểu Chỉ dùng ký hiệu  mà không có label⌫ Người dùng screen reader cần tên rõ.
+Tách data-action và data-value Parse textContent để đoán hành động Giảm coupling giữa nội dung hiển thị 
+và logic.
+11. Developer / Learning Panel: <details>, <summary>, <output>
+  1  <details id="learning-panel" class="learning-panel" open>
+  2    <summary>Developer / Learning Panel</summary>
+  3    <div class="state-grid" aria-live="polite">
+  4      <div class="state-label">Event</div><output id="state-event">init</output>
+  5      <div class="state-label">Value</div><output id="state-value">—</output>
+  6      <div class="state-label">currentInput</div><output id="state-current-input">"0"</output>
+  7      ...
+  8    </div>
+  9  </details>
+Element/attribute Lý thuyết Lợi ích
+<details> Disclosure widget native, có trạng thái 
+mở/đóng.
+Không cần JS để implement collapse 
+cơ bản.
+<summary> Label/click target của details. Có keyboard/accessibility native.
+open Boolean attribute. Có mặt = true. Panel mở mặc định.
+<output> Element biểu diễn kết quả tính 
+toán/operation.
+Phù hợp để hiển thị state runtime hơn 
+div thuần.
+aria-live="polite" Thông báo thay đổi vùng state. Hỗ trợ quan sát accessible runtime 
+changes.
+11.1 Boolean attribute
+Một số attribute HTML là boolean: giá trị của chúng được quyết định bởi việc attribute có mặt hay không. Ví 
+dụ <details open> nghĩa là mở; bỏ open nghĩa là đóng mặc định. Không cần viết open="true".
+12. Concept strip và Footer
+  1  <section class="concept-strip" aria-label="Các khái niệm Web được minh họa">
+  2    <span>HTML = cấu trúc</span>
+  3    <span>CSS = trình bày</span>
+  4    <span>JS = hành vi</span>
+--- PAGE 8 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+  5    <span>DOM = giao diện đang sống</span>
+  6  </section>
+  7 
+  8  <footer class="app-footer">
+  9    <p>Hello Calculator MVP v1.0 · A teaching project for Web fundamentals.</p>
+ 10  </footer>
+Đây là phần nội dung tĩnh. JavaScript không cần can thiệp. Nó minh họa rằng không phải element nào trong 
+HTML cũng cần có id hay event listener; chỉ thêm hook khi có nhu cầu thực sự.
+13. Ánh xạ HTML source sang DOM
+Browser parse HTML và tạo DOM node objects. JavaScript không “sửa file index.html”; JavaScript thao tác các 
+node trong DOM đang tồn tại trong bộ nhớ của tab browser.
+HTML source
+    parse↓
+DOM tree
+    querySelector / event listener↓
+JavaScript cập nhật node
+    render/layout/paint↓
+Giao diện trên màn hình
+HTML source DOM hook điển hình JavaScript làm gì
+<div id="display">0</div> #display display.textContent = 
+model.currentInput
+<div id="expression">...</div> #expression Cập nhật biểu thức
+<div id="keypad">...</div> #keypad Gắn một click listener và dùng event 
+delegation
+<output id="state-event"> #state-event Cập nhật tên event
+<span id="status-badge"> #status-badge Đổi trạng thái Ready/Error tùy state
+Hiểu đúng về DOM
+DOM không phải file HTML. DOM là cây đối tượng được browser tạo ra từ HTML và có thể thay đổi trong runtime. 
+View Source có thể vẫn là “0”, trong khi DOM hiển thị đã được JavaScript đổi thành “19”.
+14. Browser thực thi index.html như thế nào?
+1. Browser nhận index.html qua HTTP hoặc GitHub Pages.
+2. HTML parser đọc từ trên xuống và tạo DOM incrementally.
+3. Gặp <link rel="stylesheet">: browser tải CSS và xây CSSOM.
+4. Gặp <script type="module" src="js/app.js">: browser tải ES Module graph (app.js và module import).
+5. Sau khi DOM đủ sẵn sàng theo module execution semantics, app.js lấy DOM references và gắn event 
+listeners.
+6. CSSOM + DOM được dùng để tính style, layout và paint giao diện.
+7. Khi người dùng click button, browser dispatch event; JS xử lý state và render trở lại DOM.
+Điểm lý thuyết quan trọng
+HTML parsing, CSS loading và JavaScript module loading là ba cơ chế khác nhau nhưng phối hợp để tạo UI cuối 
+cùng. Hiểu được điểm nối này giúp debug lỗi “HTML có nhưng không style”, “button có nhưng click không chạy”, 
+hoặc “script import lỗi”.
+15. Ma trận ánh xạ source ↔ lý thuyết HTML cần nắm vững
+Chủ đề Source minh họa Lý thuyết cốt lõi Năng lực cần đạt
+Document structure doctype, html, head, body Standards mode; document 
+root; metadata vs visible 
+Viết được skeleton HTML5 
+chuẩn.
+--- PAGE 9 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+content
+Metadata meta charset, viewport, 
+description, title
+Encoding, mobile viewport, 
+document metadata
+Hiểu vì sao tiếng Việt/mobile 
+hiển thị đúng.
+External resources link, script type=module Resource loading; stylesheet; ES 
+Modules
+Nối HTML với CSS/JS đúng 
+cách.
+Semantic layout main, header, section, footer Document outline và meaning Tạo cấu trúc dễ đọc và 
+accessible.
+Headings h1, h2 Hierarchy, không chọn heading 
+theo size
+Tổ chức nội dung đúng ngữ 
+nghĩa.
+Generic containers div, span Block/inline generic grouping Chỉ dùng khi không có 
+semantic element phù hợp.
+Interactive content button Native interaction and 
+keyboard semantics Tạo keypad đúng chuẩn.
+Custom data data-action, data-value dataset API / declarative 
+metadata Kết nối markup và event logic.
+Identity/grouping id, class Unique identifier vs reusable 
+class DOM hooks và CSS selectors.
+Accessibility aria-label, aria-labelledby, aria-
+live, role Accessible name, live region UI dùng được tốt hơn với 
+assistive tech.
+Disclosure details, summary, open Native UI state, boolean 
+attribute Panel mở/đóng không cần JS.
+Output semantics output Result/output element Hiển thị state runtime hợp 
+nghĩa.
+Entities &nbsp; Special character/entity syntax Giữ placeholder và hiển thị ký 
+tự đặc biệt.
+DOM relationship id/data-* + JS HTML  DOM objects  → →
+runtime mutation Giải thích render/update UI.
+16. Tự xây dựng lại index.html từ đầu - quy trình kiểm chứng
+Bước Việc làm HTML cần dùng PASS
+B1 Tạo HTML5 skeleton doctype, html lang, head, 
+body Trang mở được, title đúng.
+B2 Thêm metadata charset, viewport, description Tiếng Việt đúng; mobile 
+viewport đúng.
+B3 Nối CSS/JS link stylesheet + script 
+module
+Không 404 resource; module 
+load thành công.
+B4 Dựng app-shell + header main/header/h1 Hierarchy đúng.
+B5 Dựng calculator card section/display/keypad UI structure đủ để CSS style.
+B6 Dựng button markup button + data-action/value JS có thể phân loại 
+action/value.
+B7 Dựng learning panel details/summary/output Panel mở, state fields tồn tại.
+B8 Bổ sung ARIA aria-label/live/status Accessible names/live region 
+hợp lý.
+B9 Validate DOM hooks id duy nhất querySelector tìm đúng 
+element.
+B10 Browser verification Elements panel DOM đúng như thiết kế.
+17. Bài thực hành kiểm chứng lý thuyết HTML
+Lab Thao tác Quan sát Lý thuyết kiểm chứng
+Lab H01 Xóa meta viewport rồi mở bằng 
+smartphone.
+Quan sát giao diện mobile thay 
+đổi. Hiểu viewport metadata.
+Lab H02 Đổi button số 7 thành div giữ 
+nguyên text.
+Kiểm tra Tab/keyboard và 
+semantics.
+Hiểu interactive native 
+element.
+Lab H03 Xóa data-value khỏi một phím. Quan sát JS nhận value 
+sai/undefined. Hiểu hợp đồng HTML  JS.↔
+Lab H04 Đổi id="display" thành display2 
+mà không sửa JS. Quan sát lỗi/runtime behavior. Hiểu id như DOM hook.
+Lab H05 Bỏ aria-label khỏi nút .⌫ Dùng accessibility inspector 
+nếu có. Hiểu accessible name.
+Lab H06 Bỏ open khỏi details. Panel đóng mặc định. Hiểu boolean attribute.
+Lab H07 Thay <strong> bằng <b>. So sánh semantics dù hiển thị 
+gần giống.
+Phân biệt visual vs semantic 
+meaning.
+Lab H08 Kiểm tra Elements sau khi tính DOM #display thành 19. Hiểu DOM runtime khác source 
+--- PAGE 10 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+12+7. file.
+18. Quy tắc HTML nên nắm trước khi nâng cấp dự án
+ Dùng semantic element trước khi dùng div/span generic.
+ Dùng button cho hành động; dùng a cho navigation/link. Không hoán đổi vai trò chỉ vì styling.
+ Giữ id duy nhất; đặt class theo vai trò UI, không theo màu sắc cụ thể nếu có thể.
+ Không nhúng onclick inline trong bản kiến trúc chuẩn; gắn listener trong JavaScript.
+ Dùng data-* cho dữ liệu/metadata nhỏ gắn với element, không biến HTML thành nơi chứa application 
+state phức tạp.
+ Không thêm ARIA nếu native HTML đã biểu đạt đúng; ưu tiên “native HTML first”.
+ Luôn có meta viewport cho responsive Web.
+ Tổ chức heading hierarchy có chủ đích.
+ Không phụ thuộc vào placeholder/non-breaking-space cho dữ liệu quan trọng.
+ Kiểm tra HTML bằng DevTools Elements và validator khi cần.
+19. Troubleshooting lỗi HTML thường gặp trong dự án
+Triệu chứng Nguyên nhân HTML khả dĩ Cách kiểm tra
+Trang không có style href của link CSS sai Network/Console 404; kiểm tra relative 
+path.
+JS không chạy src module sai, module import lỗi Console + Network; kiểm tra script 
+type=module.
+Một nút không hoạt động Thiếu data-action/data-value Inspect button trong Elements.
+Display không cập nhật id display bị đổi/duplicate querySelector / Elements.
+Mobile bị zoom/layout sai Thiếu meta viewport Inspect head.
+Screen reader đọc ký hiệu khó hiểu Thiếu aria-label Accessibility tree/inspector.
+Learning panel đóng mặc định Thiếu open trên details Inspect attribute.
+DOM query chọn sai id không unique / selector sai Console document.querySelector(...)
+20. Checklist kiến thức HTML tối thiểu trước khi tự thực thi dự án
+Chủ đề Tiêu chí tự đánh giá
+HTML5 skeleton Viết được doctype/html/head/body và giải thích từng phần.
+Elements & attributes Phân biệt tag, element, attribute, content.
+Metadata Hiểu charset, viewport, title, description.
+Semantic HTML Biết khi nào dùng main/header/section/footer/heading.
+Interactive HTML Biết dùng button và type=button.
+class/id Phân biệt grouping/style hook với unique DOM hook.
+data-* Biết truy cập dataset và dùng làm action/value contract.
+Accessibility basics Hiểu aria-label, aria-labelledby, role=status, aria-live.
+details/summary/output Biết native disclosure và output semantics.
+Resource links Biết relative URL trong link/script.
+DOM concept Hiểu source HTML khác DOM runtime.
+DevTools Dùng Elements/Console để kiểm chứng markup.
+21. Tổng kết: cách đọc index.html theo tư duy kỹ sư Web
+Document metadata
+  ↓
+Semantic page structure
+  ↓
+Interactive markup (button + data-*)
+  ↓
+Accessibility semantics
+--- PAGE 11 ---
+HELLO CALCULATOR MVP v1.0 | HTML SOURCE ANALYSIS
+Phân tích mã nguồn HTML và ánh xạ lý thuyết lập trình Web
+  ↓
+DOM hooks (id/class/data-*)
+  ↓
+CSS + JavaScript attach to HTML
+  ↓
+Browser creates live DOM
+  ↓
+Event  State  Render  DOM→ → →
+Nếu chỉ nhìn index.html như “một file chứa tag”, người học sẽ bỏ lỡ phần quan trọng nhất: markup là hợp 
+đồng giữa browser, CSS, JavaScript, accessibility tree và người dùng. Hello Calculator là một case study tốt vì 
+từng khái niệm HTML đều có vai trò có thể quan sát trực tiếp trong ứng dụng.
+Năng lực cuối cùng cần đạt
+Người học có thể mở một file index.html tương tự, đọc từ head đến body, chỉ ra semantic structure, DOM hooks, 
+interactive controls, data attributes và accessibility semantics; sau đó tự viết lại markup tương đương mà không 
+cần sao chép source gốc.
+END OF DOCUMENT

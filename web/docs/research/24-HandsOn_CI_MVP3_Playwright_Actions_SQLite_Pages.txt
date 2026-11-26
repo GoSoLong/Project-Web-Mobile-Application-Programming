@@ -1,0 +1,328 @@
+--- PAGE 1 ---
+HỌC LIỆU HANDS-ON 
+TỰ TRIỂN KHAI BỘ KIỂM THỬ TỰ ĐỘNG MINI 
+MESSAGE BOARD MVP 3  
+Playwright + GitHub Actions + SQLite Database Test Scripts + GitHub 
+Pages 
+Mục tiêu và quy tắc phòng lab 
+• Đọc và kiểm thử được ứng dụng Node.js/Express với 4 bảng SQLite; dữ liệu kiểm thử 
+tách biệt dữ liệu học tập. 
+• Viết 2 bài Playwright chạy Chromium, kiểm thử API và database, tự chạy GitHub 
+Actions sau mỗi push. 
+• Xuất bản dashboard trạng thái CI qua GitHub Pages; giữ HTML report chi tiết, trace và 
+screenshot trong Actions Artifacts. 
+• Không đưa database thật, .env, token hoặc thông tin sinh viên vào repository công 
+khai; không bật Pages khi chưa được giảng viên cho phép. 
+• PASS chỉ khi lệnh thực chạy trả thành công, không có FAIL hoặc SKIP ở bài kiểm thử 
+bắt buộc. 
+Sơ đồ hệ thống và đầu ra 
+GitHub push → Actions Ubuntu runner (Node.js 24 + SQLite + Chromium) → Database 
+Tests + API Tests + Playwright E2E → HTML report artifact → Dashboard đã lọc thông tin 
+nhạy cảm trên GitHub Pages. 
+Hạng mục Tập tin sinh viên tạo 
+Kiểm thử UI tests/e2e/message-board.spec.js 
+Cấu hình Playwright playwright.config.cjs 
+CI  .github/workflows/ci.yml 
+Dashboard scripts/generate-summary.cjs 
+Dữ liệu tạm data/ci-e2e.db (KHÔNG commit) 
+BƯỚC 01 — Giải nén và nhận diện mã nguồn 
+Giải nén ZIP, mở thư mục Mini_Message_Board_MVP3 bằng VS Code; không mở trực tiếp 
+file bên trong ZIP. 
+cd Mini_Message_Board_MVP3 
+node -v 
+npm -v 
+ 
+Kiểm tra có server.js, app.js, db.js, public/index.html, tests/database.test.js, 
+tests/api.test.js, package.json. 
+--- PAGE 2 ---
+CHECK PASS — Node.js 24.x hoặc mới hơn; thấy đủ 7 tệp trên. 
+Nếu chưa PASS: Cài Node.js LTS phù hợp, mở Terminal mới; xác nhận đang đứng trong 
+thư mục có package.json. 
+BƯỚC 02 — Cài và chạy MVP 3 tại localhost 
+npm install 
+npm run check:db 
+npm start 
+ 
+Mở http://localhost:3000 trên trình duyệt; nhấn F12 → Network để xem GET 
+/api/messages. Dừng server bằng Ctrl+C trước bước kiểm thử. 
+CHECK PASS — Trang Web tải được; API trả JSON; scripts/check-db.js không lỗi. 
+Nếu chưa PASS: Kiểm tra port 3000, npm install, hoặc dùng Terminal khác để quan sát log 
+lỗi. 
+BƯỚC 03 — Chạy các Database/API Test Scripts sẵn có 
+Các file tests/database.test.js và tests/api.test.js đã có trong ZIP. Không tự nhận là PASS 
+khi test bị skip. 
+node --test tests/database.test.js 
+node --test tests/api.test.js 
+ 
+CHECK PASS — Cả hai lệnh exit code 0, số FAIL = 0, số SKIP = 0. 
+Nếu chưa PASS: Nếu API test SKIP vì chưa có Express, chạy npm install; nếu DB lỗi, kiểm 
+tra Node 24 và quyền ghi thư mục temp. 
+BƯỚC 04 — Tách dữ liệu kiểm thử và bảo vệ repository 
+Tạo hoặc kiểm tra .gitignore. CSDL chạy thật nằm trong data/; bài test có thể tạo data/ci-
+e2e.db độc lập. Không commit bất kỳ *.db nào. 
+node_modules/ 
+data/ 
+*.db 
+*.db-* 
+*.bak 
+.env 
+playwright-report/ 
+test-results/ 
+public-report/ 
+ 
+CHECK PASS — git status không hiển thị node_modules, *.db, .env. 
+Nếu chưa PASS: Kiểm tra nội dung .gitignore; nếu file đã được git track, dùng git rm --
+cached <file> (không xóa file máy). 
+--- PAGE 3 ---
+BƯỚC 05 — Cài Playwright và thêm npm scripts 
+npm install --save-dev @playwright/test 
+npx playwright install chromium 
+ 
+Trong package.json > scripts, GIỮ các script cũ và bổ sung các khóa sau (dấu phẩy đúng 
+JSON): 
+"test:db": "node --test tests/database.test.js", 
+"test:api": "node --test tests/api.test.js", 
+"test:e2e": "playwright test", 
+"test:ci": "npm run test:db && npm run test:api && npm run test:e2e" 
+ 
+CHECK PASS — npx playwright --version hiển thị phiên bản; npm run test:db hoạt động. 
+Nếu chưa PASS: Nếu lệnh không chạy, kiểm tra node_modules, cấu trúc JSON của 
+package.json và cài lại Chromium. 
+BƯỚC 06 — Viết cấu hình Playwright 
+Tạo playwright.config.cjs ở thư mục gốc. Cổng test cố định 3000; nếu cổng bị chiếm thì 
+dừng app chạy thủ công. SQLite riêng cho E2E. 
+const { defineConfig } = require('@playwright/test'); 
+const path = require('node:path'); 
+module.exports = defineConfig({ 
+  testDir: './tests/e2e', workers: 1, 
+  retries: process.env.CI ? 1 : 0, 
+  use: { baseURL: 'http://127.0.0.1:3000', 
+    browserName: 'chromium', trace: 'retain-on-failure', 
+    screenshot: 'only-on-failure' }, 
+  reporter: [['list'], ['html', 
+    {outputFolder:'playwright-report',open:'never'}]], 
+  webServer: { 
+    command: 'node server.js', 
+    url: 'http://127.0.0.1:3000/api/categories', 
+    reuseExistingServer: !process.env.CI, 
+    timeout: 30000, 
+    env: {PORT:'3000', DB_FILE:path.join(__dirname,'data','ci-e2e.db')} 
+  } 
+}); 
+ 
+CHECK PASS — npx playwright test --list thực thi được (sau khi có test ở bước 07). 
+Nếu chưa PASS: Kiểm tra tên file .cjs, import, các dấu ngoặc và đường dẫn DB_FILE. 
+BƯỚC 07 — Tạo bài kiểm thử Frontend E2E 
+Tạo thư mục tests/e2e và file tests/e2e/message-board.spec.js; dùng các selector khớp 
+public/index.html của ZIP. 
+const { test, expect } = require('@playwright/test'); 
+test('Giao diện chính hiển thị', async ({page}) => { 
+  await page.goto('/'); 
+  await expect(page.locator('#content')).toBeVisible(); 
+--- PAGE 4 ---
+  await expect(page.locator('#list')).toBeVisible(); 
+}); 
+test('Tạo và tìm thông điệp', async ({page}) => { 
+  const msg = 'E2E-' + Date.now(); 
+  await page.goto('/'); 
+  await page.locator('#content').fill(msg); 
+  await page.getByRole('button', {name:'Gửi (POST)'}).click(); 
+  await expect(page.locator('#list li') 
+    .filter({hasText:msg})).toBeVisible(); 
+  await page.locator('#q').fill(msg); 
+  await page.locator('#search').click(); 
+  await expect(page.locator('#list li') 
+    .filter({hasText:msg})).toHaveCount(1); 
+}); 
+ 
+npm run test:e2e 
+npx playwright show-report 
+ 
+CHECK PASS — 2 bài E2E PASS, không FAIL/SKIP; trình duyệt mở được HTML report. 
+Nếu chưa PASS: Nếu locator sai, đối chiếu public/index.html; nếu timeout, kiểm tra log 
+server và DB_FILE. 
+BƯỚC 08 — Tự động hóa bộ test trên máy local 
+npm run test:ci 
+ 
+Nếu có lỗi hãy sửa trước khi thiết lập CI; không cho phép SKIP ở các bài kiểm thử bắt 
+buộc. 
+CHECK PASS — Database + API + E2E chạy tuần tự và đều PASS. 
+Nếu chưa PASS: Kiểm tra riêng từng lệnh npm run test:db, test:api, test:e2e. 
+BƯỚC 09 — Tạo script Dashboard an toàn 
+Tạo scripts/generate-summary.cjs. Dashboard chỉ thể hiện trạng thái job thật, commit và 
+run ID; không đoán tỷ lệ PASS nếu không đọc số liệu test. 
+const fs = require('node:fs'); 
+const esc = s => String(s).replace(/[&<>"']/g, c => 
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); 
+const status = process.env.TEST_JOB_RESULT || 'unknown'; 
+const sha = (process.env.GH_SHA || 'local').slice(0, 12); 
+const run = process.env.GH_RUN_ID || 'local'; 
+fs.mkdirSync('public-report', {recursive:true}); 
+fs.writeFileSync('public-report/index.html', 
+`<!doctype html><html lang="vi"><meta charset="utf-8"> 
+<title>MVP 3 CI</title><body><h1>Mini Message Board MVP 3</h1> 
+<p>Trạng thái: ${esc(status)}</p><p>Commit: ${esc(sha)}</p> 
+<p>Run ID: ${esc(run)}</p><p>Chi tiết xem Actions Artifacts.</p> 
+</body></html>`); 
+ 
+node scripts/generate-summary.cjs 
+ 
+--- PAGE 5 ---
+CHECK PASS — Tạo được public-report/index.html, mở bằng trình duyệt thấy trạng thái 
+unknown/local (chưa chạy CI). 
+Nếu chưa PASS: Nếu script lỗi, kiểm tra dấu backtick và thư mục scripts. 
+BƯỚC 10 — Tạo GitHub Actions workflow 
+Tạo .github/workflows/ci.yml với nội dung bên dưới. Mỗi lần push main hoặc PR đều chạy 
+test. Trang Pages chỉ triển khai khi push main; job test FAIL không được hiển thị là PASS. 
+name: MVP3 SQLite CI 
+on: 
+  push: 
+    branches: [main] 
+  pull_request: 
+    branches: [main] 
+  workflow_dispatch: 
+permissions: 
+  contents: read 
+jobs: 
+  tests: 
+    runs-on: ubuntu-latest 
+    timeout-minutes: 20 
+    steps: 
+      - uses: actions/checkout@v4 
+      - uses: actions/setup-node@v4 
+        with: 
+          node-version: '24' 
+          cache: npm 
+      - run: npm ci 
+      - run: npx playwright install --with-deps chromium 
+      - run: npm run test:db 
+      - run: npm run test:api 
+      - run: npm run test:e2e 
+        env: 
+          CI: 'true' 
+      - name: Upload detailed report 
+        if: always() 
+        uses: actions/upload-artifact@v4 
+        with: 
+          name: playwright-report 
+          path: playwright-report/ 
+          if-no-files-found: ignore 
+      - name: Generate safe dashboard 
+        if: always() 
+        run: node scripts/generate-summary.cjs 
+        env: 
+          TEST_JOB_RESULT: ${{ job.status }} 
+          GH_SHA: ${{ github.sha }} 
+          GH_RUN_ID: ${{ github.run_id }} 
+      - name: Upload Pages artifact 
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main' 
+        uses: actions/upload-pages-artifact@v3 
+        with: 
+          path: public-report/ 
+  pages: 
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main' 
+    needs: tests 
+    runs-on: ubuntu-latest 
+    permissions: 
+--- PAGE 6 ---
+      pages: write 
+      id-token: write 
+    environment: 
+      name: github-pages 
+      url: ${{ steps.deploy.outputs.page_url }} 
+    steps: 
+      - id: deploy 
+        uses: actions/deploy-pages@v4 
+ 
+Trước khi push, tạo và commit package-lock.json để npm ci hoạt động. Chỉ dùng repo 
+public chứa dữ liệu giả, nếu giảng viên cho phép. Với repo private phải kiểm tra điều kiện 
+Pages/Actions của tài khoản. 
+CHECK PASS — File YAML đúng đường dẫn; có các job tests và pages; package-lock.json 
+đã được commit. 
+Nếu chưa PASS: Sai YAML indentation là lỗi thường gặp; xem log Actions/Workflow syntax. 
+BƯỚC 11 — Đưa mã nguồn lên GitHub (chỉ khi được cho phép) 
+Tạo repository qua giao diện GitHub; không commit DB, token hoặc dữ liệu thật. Ví dụ khi 
+repository đã tạo: 
+git init 
+git add . 
+git commit -m "Add MVP3 automated tests" 
+git branch -M main 
+git remote add origin https://github.com/USERNAME/REPO.git 
+git push -u origin main 
+ 
+Thay USERNAME/REPO bằng tên thực tế; xác thực bằng GitHub theo cách an toàn, tuyệt 
+đối không dán token vào tài liệu hoặc mã nguồn. 
+CHECK PASS — Actions → workflow MVP3 SQLite CI xuất hiện và job tests được kích hoạt. 
+Nếu chưa PASS: Kiểm tra nhánh main, Actions permissions, .github/workflows/ci.yml. 
+BƯỚC 12 — Kích hoạt Pages và kiểm thử xem trên Internet 
+Trong repo: Settings → Pages → Build and deployment → Source: GitHub Actions. Chạy 
+workflow bằng push main hoặc Run workflow; xem đường dẫn được cung cấp trong job 
+pages. 
+CHECK PASS — GitHub Pages URL https://USERNAME.github.io/REPO/ hiển thị trạng thái 
+CI đúng với run; HTTPS hoạt động. 
+Nếu chưa PASS: Nếu 404, kiểm tra Pages source, Pages job, quyền pages:write/id-
+token:write và đợi deploy hoàn tất. 
+--- PAGE 7 ---
+BƯỚC 13 — Thử lỗi có chủ đích và chứng minh FAIL → PASS 
+Chỉ trên nhánh thực hành: cố ý đổi một assertion E2E thành giá trị sai; push để quan sát 
+job tests FAIL. Sau đó khôi phục assertion, push và xác nhận PASS trở lại. Không sửa mã 
+nguồn production. 
+CHECK PASS — Có 2 minh chứng: CI FAIL khi test sai và CI PASS khi sửa; dashboard 
+không giả báo PASS. 
+Nếu chưa PASS: Nếu job pages bị chặn bởi policy, xem trạng thái FAIL trong GitHub 
+Actions trước; không đổi logic kiểm thử để che lỗi. 
+BƯỚC 14 — Kiểm tra bảo mật và bài nộp 
+• Dữ liệu: tests chỉ dùng DB tạm, không chứa PII; .gitignore loại bỏ *.db, .env, 
+node_modules. 
+• Dashboard Pages chỉ công bố trạng thái, SHA và Run ID; traces/screenshots lưu 
+artifact, tránh secrets trong log. 
+• Quan sát một HTTP lỗi 400 khi POST rỗng; kiểm tra nội dung nhập vào không bị xử lý 
+như mã HTML tùy API. 
+• Lưu ảnh minh chứng: local database, local API, Playwright HTML, GitHub Actions PASS, 
+GitHub Pages URL và vòng FAIL→PASS. 
+CHECK PASS — Có đầy đủ ảnh chụp và link Pages, không lộ credentials; tất cả test bắt 
+buộc PASS. 
+Mẫu bảng nghiệm thu cuối buổi 
+Bước Kết quả Minh chứng 
+01 □ PASS  □ FAIL .................................. 
+02 □ PASS  □ FAIL .................................. 
+03 □ PASS  □ FAIL .................................. 
+04 □ PASS  □ FAIL .................................. 
+05 □ PASS  □ FAIL .................................. 
+06 □ PASS  □ FAIL .................................. 
+07 □ PASS  □ FAIL .................................. 
+08 □ PASS  □ FAIL .................................. 
+09 □ PASS  □ FAIL .................................. 
+10 □ PASS  □ FAIL .................................. 
+11 □ PASS  □ FAIL .................................. 
+12 □ PASS  □ FAIL .................................. 
+13 □ PASS  □ FAIL .................................. 
+14 □ PASS  □ FAIL .................................. 
+Xử lý sự cố thường gặp 
+Hiện tượng Nguyên nhân cần kiểm tra 
+npm ci lỗi Thiếu package-lock.json; chạy npm install 
+và commit lockfile. 
+API test bị SKIP Thiếu express; kiểm tra npm install và 
+--- PAGE 8 ---
+script. 
+Playwright timeout Server cổng 3000 bị chiếm, thiếu 
+Chromium hoặc selector sai. 
+Database locked Có tiến trình khác đang mở file; dùng DB 
+riêng cho test. 
+Pages 404 Chưa cấu hình Pages, sai nhánh hoặc 
+pages job không thành công. 
+Trang báo SUCCESS khi test fail Sai dùng job.status / workflow không giữ 
+trạng thái lỗi; đọc log và cập nhật script. 
+Tiêu chí đánh giá 
+Nội dung Kết quả 
+Chạy được ứng dụng gốc và DB/API test 2 
+Tạo và chạy được Playwright E2E 2 
+Workflow Actions chạy tự động chính xác 2 
+Dashboard trên GitHub Pages 2 
+Minh chứng FAIL→PASS và bảo mật dữ liệu 2 
+ 
+Tài liệu tham khảo:  
+playwright.dev/docs/ci · docs.github.com/actions · docs.github.com/pages · 
+nodejs.org/docs/latest/api/sqlite.html 
+Ghi chú: Phần mã nguồn ở đây là học liệu thao tác, chưa phải kết quả CI đã chạy. Giảng 
+viên chỉ công nhận PASS dựa vào kết quả máy sinh viên và GitHub Actions thực tế. 

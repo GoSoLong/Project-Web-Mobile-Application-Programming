@@ -1,0 +1,219 @@
+--- PAGE 1 ---
+HELLO WEB HTML • CSS • JavaScript
+HELLO WEB
+Bắt đầu từ trang web đầu tiên
+Một lộ trình “Hello World” giúp hiểu bản chất Web 
+trước khi xây dựng website hoàn chỉnh.
+HTML CSS JavaScript
+Structure Presentation Behavior
+Mục tiêu: mã nguồn → DOM → giao diện → tương tác
+Footnote: Poster như “bản đồ”; mỗi slide sau bóc tách một thành phần để sinh viên tự học theo từng bước.
+1
+--- PAGE 2 ---
+HELLO WEB HTML • CSS • JavaScript
+1. Hello World: trang web tối giản nhất
+Từ một file HTML đến nội dung xuất hiện trong trình duyệt
+index.html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Hello Web</title>
+</head>
+<body>
+<h1>Hello World!</h1>
+<p>Trang web đầu tiên của tôi.</p>
+</body>
+</html>
+file:///.../index.html
+Hello World!
+Trang web đầu tiên của tôi.
+Ý chính cần hiểu HTML mô tả nội dung. Trình duyệt đọc tài liệu và 
+tạo giao diện từ cấu trúc đó.
+Footnote: Ở giai đoạn đầu, chưa cần framework hoặc thư viện. Mục tiêu là thấy trực tiếp mối quan hệ giữa mã HTML và kết quả trên trình duyệt.
+2
+--- PAGE 3 ---
+HELLO WEB HTML • CSS • JavaScript
+2. Cấu trúc tối thiểu của dự án
+Ba file tách riêng ba trách nhiệm: nội dung – trình bày – hành vi
+hello-web/
+HTML index.html
+CSS style.css
+JS script.js
+HTML
+Structure
+Cấu trúc nội dung
+Heading • paragraph
+link • image • form
+Trang có gì?
+CSS
+Presentation
+Màu sắc • khoảng 
+cách
+font • bố cục
+responsive
+Trông thế nào?
+JavaScript
+Behavior
+Sự kiện • logic
+DOM • dữ liệu
+tương tác người 
+dùng
+Hoạt động ra sao?
+Footnote: Tách file giúp sinh viên hình thành mô hình tư duy đúng ngay từ đầu: mỗi công nghệ có một vai trò, nhưng cùng hợp tác để tạo nên một trang Web.
+3
+--- PAGE 4 ---
+HELLO WEB HTML • CSS • JavaScript
+3. Ba thành phần cốt lõi: HTML – CSS – JavaScript
+Một cùng nội dung, nhưng mỗi lớp giải quyết một câu hỏi khác nhau
+HTML
+HTML
+“Trang có những gì?”
+Cấu trúc tài liệu
+Semantic tags
+Form, link, image
+Nền tảng DOM
+CSS
+CSS
+“Trang trông như thế nào?”
+Box model
+Typography & color
+Flexbox / Grid
+Responsive layout
+JS
+JavaScript
+“Trang phản ứng ra sao?”
+DOM selector
+Event handling
+Logic & state
+Cập nhật giao diện
+HTML định nghĩa nội dung  →  CSS trình bày  →  JavaScript làm trang web sống động
+Footnote: Đây là mô hình nền tảng để đối chiếu về sau khi học framework: React/Vue chỉ tổ chức và tự động hóa cách ta tạo UI,chứ không thay thế ba nền tảng cốt lõi này.
+4
+--- PAGE 5 ---
+HELLO WEB HTML • CSS • JavaScript
+4. Web hoạt động như thế nào?
+Từ mã nguồn đến trải nghiệm người dùng
+1
+Mã nguồn
+HTML, CSS, JS
+</>
+2
+Browser đọc 
+HTML
+Parser phân tích
+3
+Tạo DOM
+Cây cấu trúc trang
+4
+Render giao 
+diện
+Layout + paint
+5
+Người dùng 
+tương tác
+Click • nhập liệu
+6
+JS cập nhật 
+DOM
+Giao diện thay đổi
+↻
+Điểm quan trọng: JavaScript không “vẽ lại cả Web”; nó đọc và thay đổi DOM theo sự kiện, rồi trình duyệt cập nhật phần giao diện tương ứng.
+Footnote: Hãy dùng DevTools để sinh viên quan sát DOM thực tế: thay đổi text/attribute/style trong Elements và thấy giao diệnđổi ngay lập tức.
+5
+--- PAGE 6 ---
+HELLO WEB HTML • CSS • JavaScript
+5. Hello HTML → Hello Semantic HTML
+Từ “viết được trang” đến “viết trang có cấu trúc và ý nghĩa”
+Bước 1 — HTML cơ bản
+<h1>Hello Web</h1>
+<p>Đây là trang web đầu tiên.</p>
+<a href="...">Tìm hiểu thêm</a>
+<img src="..." alt="...">
+Mục tiêu: hiểu element, tag, attribute, heading, paragraph, 
+link, image.
+Bước 2 — HTML ngữ nghĩa
+<header> Đầu trang
+<nav> Điều hướng
+<main> Nội dung chính
+<section> Nhóm nội dung
+<article> Nội dung độc lập
+<footer> Chân trang
+Semantic HTML → dễ đọc, dễ bảo trì, tốt hơn cho accessibility và 
+công cụ tìm kiếm.
+Footnote: Đây là thời điểm phù hợp để giới thiệu DOM tree: các phần tử semantic tạo ra cấu trúc có nghĩa, không chỉ là các khối <div> vô danh.
+6
+--- PAGE 7 ---
+HELLO WEB HTML • CSS • JavaScript
+6. Hello CSS + Hello JavaScript
+Một trang “đẹp hơn” và “sống động hơn” chỉ bằng vài dòng mã
+CSS style.css
+body {
+font-family: Arial;
+max-width: 800px;
+margin: auto;
+}
+h1 {
+text-align: center;
+}
+Hello 
+World!
+CSS thay đổi cách trình 
+bày,
+không thay đổi ý nghĩa 
+nội dung.
+JavaScript script.js
+const btn = 
+document.querySelector("#helloBtn");
+btn.addEventListener("click", () => {
+message.textContent = "Hello JavaScript!";
+});
+Bấm vào đây Hello JavaScript!
+Event → JavaScript → DOM → giao diện cập nhật
+Footnote: Sinh viên nên tự sửa từng thuộc tính CSS và từng dòng JavaScript, quan sát tác động tức thì; đây là cách hình thànhtrực giác thay vì chỉ học thuộc cú pháp.
+7
+--- PAGE 8 ---
+HELLO WEB HTML • CSS • JavaScript
+7. Lộ trình phát triển từ Hello Web đến website hoàn chỉnh
+Mỗi bước chỉ thêm một lớp kiến thức mới
+1
+Hello HTML
+Cấu trúc trang
+2
+Semantic HTML
+Cấu trúc có nghĩa
+3
+Hello CSS
+Trình bày & responsive
+4
+Hello JavaScript
+Event & DOM
+5
+Hello Website
+Kết hợp thành sản 
+phẩm
+Nguyên tắc: GIỮ NGUYÊN cùng một bài toán, chỉ mở rộng dần → luôn biết “phiên bản mới khác phiên bản trước ở đâu 
+và vì sao” .
+Footnote: Sau bước 5 mới nên chuyển sang REST API, React hoặc React Native; khi đó framework được hiểu như một cách tổ chức tốt hơn những nguyên lý đã học.
+8
+--- PAGE 9 ---
+HELLO WEB HTML • CSS • JavaScript
+8. Bài thực hành Hello Web đầu tiên
+=> Hiểu “bản chất Web”
+Nhiệm vụ
+1 Tạo thư mục hello-web và file index.html.
+2 Hiển thị “Hello World!” bằng <h1> và một đoạn <p>.
+3 Tạo style.css để thay font, căn giữa, giới hạn chiều rộng.
+4 Tạo script.js với một nút bấm cập nhật nội dung DOM.
+5 Mở DevTools và chỉ ra cây DOM của trang.
+6 Giải thích vai trò của HTML, CSS, JavaScript bằng lời .
+Tiêu chí tự đánh giá
+HTML Trang hiển thị đúng cấu trúc
+CSS Thấy rõ thay đổi trình bày
+JS Nút bấm làm DOM thay đổi
+DOM Chỉ ra được node tương ứng
+Giải thích Nêu đúng vai trò 3 công nghệ
+Kết quả: Tự tạo, tự chạy và tự giải thích được trang Web 
+đầu tiên.
+Footnote: Exit ticket gợi ý: “Hãy vẽ lại bằng sơ đồ đường đi từ index.html đến giao diện và mô tả JavaScript thay đổi DOM ở bước nào.”
+9

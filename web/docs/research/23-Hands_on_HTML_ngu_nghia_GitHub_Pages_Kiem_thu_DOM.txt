@@ -1,0 +1,598 @@
+HANDS ON HTML NGỮ NGHĨA VÀ GITHUB PAGES
+Xây dựng trang Web hoàn chỉnh  Đưa mã nguồn lên GitHub  Kiểm thử bằng URL Internet  Phân tích DOM và cải tiến
+Giai đoạn 1
+Giai đoạn 2
+Giai đoạn 3
+Giai đoạn 4
+Tạo semantic HTML
+Commit và push
+Xuất bản GitHub Pages
+Kiểm thử và cải tiến
+SẢN PHẨM CUỐI BUỔI
+• Một website giới thiệu sự kiện học thuật có HTML ngữ nghĩa, CSS responsive và form đăng ký.
+• Một repository GitHub có lịch sử commit rõ ràng.
+• Một URL GitHub Pages công khai truy cập được qua HTTPS.
+• Một phiếu kiểm thử và báo cáo phân tích DOM kèm danh sách cải tiến.
+Thời lượng gợi ý  150 đến 180 phút
+1 Mục tiêu và phạm vi thực hành
+Bài thực hành sử dụng một website tĩnh để tập trung vào nền tảng: cấu trúc HTML có ý nghĩa, form có nhãn và ràng buộc, cây DOM dễ hiểu, quy trình Git có thể truy vết, xuất bản qua GitHub Pages và kiểm thử trên Internet. GitHub Pages phù hợp vì có thể xuất bản trực tiếp các tệp tĩnh; dịch vụ này không thực thi mã phía máy chủ như PHP hoặc Python.
+1.1 Năng lực đầu ra
+Phân rã nội dung thành header, nav, main, section, article, aside và footer phù hợp.
+Tạo form có label, kiểu dữ liệu, ràng buộc HTML và thông báo trạng thái.
+Khởi tạo repository, tạo commit có ý nghĩa, liên kết remote và push lên GitHub.
+Bật GitHub Pages từ nhánh main và thư mục gốc, xác định đúng URL dự án.
+Kiểm thử chức năng, responsive, accessibility, HTML, HTTP và cập nhật sau deploy.
+Đọc cây DOM, nhận biết lỗi kiến trúc và đề xuất cải tiến có căn cứ.
+1.2 Điều kiện chuẩn bị
+Thành phần
+Yêu cầu tối thiểu
+Cách kiểm tra
+Tài khoản
+Tài khoản GitHub và email đã xác minh
+Đăng nhập github.com
+Máy phát triển
+Windows 11 hoặc Ubuntu; có trình duyệt
+Mở Chrome, Edge hoặc Firefox
+Công cụ
+VS Code và Git 2.28 trở lên
+git --version
+Kết nối
+Có Internet và không chặn github.com
+Mở https://github.com
+Repository
+Nên dùng public khi học với GitHub Free
+Kiểm tra biểu tượng Public
+1.3 Tiêu chí hoàn thành
+☐  URL dạng https://<username>.github.io/semantic-event/ trả về trang thật.
+☐  Không có đường dẫn tài nguyên bị hỏng và không có lỗi JavaScript trong Console.
+☐  HTML validator không còn lỗi nghiêm trọng về cấu trúc.
+☐  Form dùng được bằng bàn phím, có label và thông báo trạng thái.
+☐  Repository có README, ít nhất ba commit và không chứa bí mật.
+☐  Bản phân tích nêu được kiến trúc DOM, điểm tốt, vấn đề và cải tiến ưu tiên.
+2 Chuẩn bị workspace và cấu trúc dự án
+2.1 Tạo thư mục
+semantic-event/
+├── index.html
+├── css/
+│   └── styles.css
+├── js/
+│   └── main.js
+├── assets/
+│   └── images/
+├── README.md
+└── .nojekyll
+Tên repository dùng trong tài liệu là semantic-event. Nếu chọn tên khác, phải thay tên đó trong URL kiểm thử. Tệp index.html phải nằm ở cấp cao nhất của nguồn xuất bản. Tệp .nojekyll rỗng yêu cầu GitHub Pages phục vụ website tĩnh mà không qua xử lý Jekyll.
+2.2 Quy ước trước khi viết mã
+Quy ước
+Ví dụ đúng
+Tránh
+Tên tệp
+index.html, styles.css, main.js
+Index.HTML, style final.css
+Đường dẫn
+./css/styles.css
+C:\Users\... hoặc /css/styles.css
+ID
+registration-form
+form1, abc
+Class CSS
+event-card, site-nav
+red-text, left-box
+Commit
+feat: add registration form
+update, fix stuff
+3 Xây dựng trang HTML ngữ nghĩa hoàn chỉnh
+3.1 Mã nguồn index.html
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ngày hội Công nghệ Web dành cho sinh viên">
+  <title>Ngày hội Công nghệ Web 2026</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">
+Trường 
+Điện
+ - 
+Điện tử
+ 
+</p>
+      <h1>Ngày hội Công nghệ Web 2026</h1>
+      <p>Học nền tảng, xây sản phẩm và xuất bản lên Internet.</p>
+    </div>
+  </header>
+  <nav class="site-nav" aria-label="Điều hướng chính">
+    <ul class="container nav-list">
+      <li><a href="#about">Giới thiệu</a></li>
+      <li><a href="#schedule">Lịch trình</a></li>
+      <li><a href="#register">Đăng ký</a></li>
+    </ul>
+  </nav>
+  <main id="main-content" class="container">
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Giới thiệu sự kiện</h2>
+      <p>Sự kiện giúp người học thực hành HTML ngữ nghĩa, Git và GitHub Pages.</p>
+      <div class="card-grid">
+        <article class="event-card">
+          <h3>Semantic HTML</h3>
+          <p>Thiết kế cấu trúc có ý nghĩa cho người dùng và công cụ hỗ trợ.</p>
+          <a href="#register">Đăng ký chủ đề này</a>
+        </article>
+        <article class="event-card">
+          <h3>Git và triển khai</h3>
+          <p>Quản lý phiên bản và xuất bản website bằng GitHub Pages.</p>
+          <a href="#schedule">Xem lịch trình</a>
+        </article>
+      </div>
+    </section>
+    <section id="schedule" aria-labelledby="schedule-title">
+      <h2 id="schedule-title">Lịch trình</h2>
+      <ol class="schedule-list">
+        <li><time datetime="2026-09-25T08:00">08:00</time> — HTML ngữ nghĩa</li>
+        <li><time datetime="2026-09-25T09:30">09:30</time> — Git workflow</li>
+        <li><time datetime="2026-09-25T10:30">10:30</time> — GitHub Pages</li>
+      </ol>
+    </section>
+    <section id="register" aria-labelledby="register-title">
+      <h2 id="register-title">Đăng ký tham dự</h2>
+      <form id="registration-form">
+        <div class="field">
+          <label for="full-name">Họ và tên</label>
+          <input id="full-name" name="fullName" autocomplete="name"
+                 minlength="2" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email"
+                 autocomplete="email" required>
+        </div>
+        <fieldset>
+          <legend>Chủ đề quan tâm</legend>
+          <label><input name="topic" type="radio" value="html" required>
+            Semantic HTML</label>
+          <label><input name="topic" type="radio" value="git">
+            Git và GitHub Pages</label>
+        </fieldset>
+        <label class="consent">
+          <input name="consent" type="checkbox" required>
+          Tôi đồng ý sử dụng thông tin cho việc tổ chức sự kiện.
+        </label>
+        <button type="submit">Gửi đăng ký</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <aside aria-labelledby="note-title">
+      <h2 id="note-title">Lưu ý</h2>
+      <p>Website minh họa không gửi dữ liệu lên máy chủ.</p>
+    </aside>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Nhóm học phần Web và Mobile.</p>
+      <address>Liên hệ: <a href="mailto:web@example.edu">web@example.edu</a></address>
+    </div>
+  </footer>
+</body>
+</html>
+3.2 Mã nguồn css styles.css
+:root {
+  --ink: #172033; --brand: #174a7e; --accent: #f08a24;
+  --surface: #f4f7fb; --line: #d7dee8; --max: 70rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); font: 1rem/1.6 system-ui, sans-serif; }
+.container { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+.site-header { padding: 3rem 0; color: white; background: var(--brand); }
+.eyebrow { font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.site-nav { position: sticky; top: 0; background: white; border-bottom: 1px solid var(--line); }
+.nav-list { display: flex; gap: 1rem; padding-block: .75rem; list-style: none; }
+.nav-list a, .event-card a { color: var(--brand); font-weight: 700; }
+main { padding-block: 2rem 4rem; }
+section { padding-block: 1.2rem; }
+.card-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.event-card, form, aside { padding: 1.2rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
+.field { display: grid; gap: .3rem; margin-block: .8rem; }
+input { min-height: 2.7rem; padding: .5rem; border: 1px solid #687386; border-radius: .3rem; }
+fieldset { display: grid; gap: .5rem; margin-block: 1rem; }
+button { padding: .7rem 1rem; border: 0; border-radius: .35rem; color: white; background: var(--brand); font-weight: 700; cursor: pointer; }
+button:hover { background: #0f365e; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 10; padding: .7rem; background: white; }
+.site-footer { padding: 2rem 0; color: white; background: #111827; }
+@media (max-width: 36rem) { .nav-list { flex-wrap: wrap; } }
+3.3 Mã nguồn js main.js
+const form = document.querySelector("#registration-form");
+const status = document.querySelector("#form-status");
+document.querySelector("#year").textContent = new Date().getFullYear();
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!form.checkValidity()) {
+    form.reportValidity();
+    status.textContent = "Vui lòng kiểm tra các trường bắt buộc.";
+    return;
+  }
+  const data = new FormData(form);
+  status.textContent = `Đã ghi nhận đăng ký của ${data.get("fullName")}.`;
+  form.reset();
+});
+3.4 Mã nguồn README.md
+# Semantic Event
+Website thực hành HTML ngữ nghĩa và GitHub Pages.
+## Chạy cục bộ
+Mở thư mục bằng VS Code, dùng Live Server hoặc chạy:
+`python -m http.server 5500`
+## URL triển khai
+https://USERNAME.github.io/semantic-event/
+## Phạm vi
+Website tĩnh; form chỉ minh họa kiểm tra phía trình duyệt.
+4 Kiểm thử cục bộ trước khi đưa lên GitHub
+4.1 Không mở bằng file kép nếu cần mô phỏng HTTP
+cd semantic-event
+python -m http.server 5500
+Mở http://localhost:5500. Nếu dùng VS Code Live Server, URL thường là http://127.0.0.1:5500. Kiểm thử qua HTTP cục bộ giúp phát hiện đường dẫn và tải tài nguyên sát với môi trường triển khai hơn.
+4.2 Checklist cục bộ
+☐  Tiêu đề trang và tiếng Việt hiển thị đúng.
+☐  Ba liên kết điều hướng cuộn đến đúng section.
+☐  Tab đi qua skip link, menu, liên kết, trường form và nút theo thứ tự hợp lý.
+☐  Gửi form rỗng xuất hiện kiểm tra required; email sai bị từ chối.
+☐  Gửi hợp lệ hiển thị thông báo có tên người đăng ký.
+☐  Thu hẹp trình duyệt xuống khoảng 360 px không tạo thanh cuộn ngang.
+☐  DevTools Console không có lỗi; Network không có tài nguyên 404.
+4.3 Kiểm tra cấu trúc bằng DevTools
+1.  
+Mở DevTools bằng F12.
+2.  
+Chọn tab Elements và mở rộng body.
+3.  
+Xác nhận thứ tự header → nav → main → footer.
+4.  
+Trong main, xác nhận các section có h2 và article có h3.
+5.  
+Chọn form, kiểm tra quan hệ label for với input id.
+6.  
+Chọn Accessibility tree nếu trình duyệt hỗ trợ; kiểm tra tên của nav, form controls và button.
+5 Quy trình đưa dự án lên GitHub
+5.1 Khởi tạo repository cục bộ
+cd semantic-event
+git init -b main
+git status
+git add index.html css/styles.css
+git commit -m "feat: add semantic page structure and styles"
+git add js/main.js
+git commit -m "feat: add registration form behavior"
+git add README.md .nojekyll
+git commit -m "docs: add project guide and Pages configuration"
+git log --oneline --decorate --graph
+Mỗi commit là một snapshot có mục đích rõ ràng. Không commit mật khẩu, token, API key, tệp .env hoặc dữ liệu cá nhân. Nếu Git yêu cầu danh tính, cấu hình user.name và user.email theo tài khoản của người học.
+5.2 Tạo repository trên github.com
+1.  
+Đăng nhập GitHub, chọn dấu cộng và New repository.
+2.  
+Đặt Repository name là semantic-event.
+3.  
+Chọn Public để dùng GitHub Pages thuận tiện với GitHub Free.
+4.  
+Không bật Add README, .gitignore hoặc license vì repository cục bộ đã có commit.
+5.  
+Chọn Create repository và sao chép URL HTTPS.
+5.3 Liên kết remote và push
+git remote add origin https://github.com/USERNAME/semantic-event.git
+git remote -v
+git push -u origin main
+Thay USERNAME bằng tên tài khoản thật. Nếu GitHub yêu cầu xác thực, dùng trình quản lý thông tin xác thực, đăng nhập trình duyệt hoặc phương thức được GitHub hỗ trợ; không dùng mật khẩu tài khoản như mật khẩu Git và không ghi token vào tài liệu.
+5.4 Kiểm tra repository từ trình duyệt
+☐  Có index.html ở thư mục gốc.
+☐  Có thư mục css và js với đúng chữ hoa chữ thường.
+☐  README hiển thị rõ mục tiêu, cách chạy và URL dự kiến.
+☐  Tab Commits thể hiện ít nhất ba commit có thông điệp dễ hiểu.
+☐  Không có file chứa bí mật hoặc đường dẫn tuyệt đối của máy cá nhân.
+6 Xuất bản bằng GitHub Pages
+6.1 Bật nguồn xuất bản
+1.  
+Trong repository, mở Settings.
+2.  
+Trong nhóm Code, planning, and automation, chọn Pages.
+3.  
+Tại Build and deployment, chọn Source là Deploy from a branch.
+4.  
+Chọn Branch là main và thư mục /(root), sau đó Save.
+5.  
+Theo dõi Actions hoặc trang Pages cho đến khi deployment thành công.
+6.  
+Chọn Visit site để mở URL công khai.
+GitHub có thể cần vài phút để xuất bản thay đổi; tài liệu chính thức lưu ý quá trình có thể mất đến khoảng 10 phút. GitHub Pages tìm index.html, index.md hoặc README.md làm tệp vào, và tệp đó phải ở cấp cao nhất của nguồn xuất bản.
+6.2 Xác định URL thật
+Loại website
+Tên repository
+URL
+Project site
+semantic-event
+https://USERNAME.github.io/semantic-event/
+User site
+USERNAME.github.io
+https://USERNAME.github.io/
+Tài liệu này dùng project site. Đường dẫn tương đối ./css/styles.css và ./js/main.js hoạt động cả ở localhost lẫn dưới /semantic-event/. Đường dẫn bắt đầu bằng /css/... sẽ trỏ tới gốc tên miền và thường gây 404 cho project site.
+6.3 HTTPS và phạm vi công khai
+Bật Enforce HTTPS nếu tùy chọn khả dụng. HTTPS giúp bảo vệ lưu lượng khỏi bị đọc hoặc sửa trên đường truyền. Cần nhớ website GitHub Pages có thể truy cập công khai trên Internet, kể cả trong một số cấu hình repository riêng tư được gói dịch vụ hỗ trợ; không đưa dữ liệu nhạy cảm vào nội dung xuất bản.
+7 Kiểm thử website qua URL Internet
+7.1 Kiểm thử khói smoke test
+ID
+Bước kiểm thử
+Kết quả mong đợi
+WEB-01
+Mở URL bằng cửa sổ ẩn danh
+HTTP 200, trang tải hoàn chỉnh
+WEB-02
+Tải lại bằng Ctrl F5
+CSS và JavaScript vẫn hoạt động
+WEB-03
+Mở ba anchor trên menu
+URL có fragment và cuộn đúng section
+WEB-04
+Gửi form rỗng
+Trình duyệt chặn và chỉ ra trường bắt buộc
+WEB-05
+Nhập email sai
+Trường email báo dữ liệu không hợp lệ
+WEB-06
+Gửi dữ liệu hợp lệ
+Thông báo trạng thái xuất hiện, không tải lại trang
+WEB-07
+Mở trên điện thoại hoặc Device Toolbar
+Không tràn ngang; menu và form dùng được
+7.2 Kiểm tra HTTP bằng dòng lệnh
+curl -I https://USERNAME.github.io/semantic-event/
+curl -I https://USERNAME.github.io/semantic-event/css/styles.css
+curl -I https://USERNAME.github.io/semantic-event/js/main.js
+Kỳ vọng trạng thái thành công, Content-Type phù hợp và không chuyển hướng bất thường. Trên Windows PowerShell, curl có thể là bí danh; có thể dùng curl.exe -I URL.
+7.3 Kiểm tra DevTools trên URL thật
+☐  Network: tải lại trang, lọc Status khác 200 và tìm 404.
+☐  Console: không có lỗi JavaScript hoặc cảnh báo tài nguyên.
+☐  Elements: kiểm tra DOM sau khi script chạy; span year phải có năm.
+☐  Application hoặc Storage: xác nhận website mẫu không lưu dữ liệu ngoài ý muốn.
+☐  Security: kết nối HTTPS hợp lệ và không có mixed content.
+7.4 Kiểm tra tiêu chuẩn và accessibility
+Công cụ hoặc cách làm
+Mục đích
+Tiêu chí
+W3C Nu HTML Checker
+Phát hiện lỗi cấu trúc HTML
+Không có error; xem xét warning
+Keyboard only
+Kiểm tra thao tác không cần chuột
+Focus nhìn thấy, thứ tự hợp lý
+Accessibility tree
+Kiểm tra tên và vai trò
+Landmark và control có tên
+Lighthouse hoặc công cụ tương đương
+Đánh giá nhanh nhiều chiều
+Dùng để tìm vấn đề, không chạy theo điểm
+Hai trình duyệt và điện thoại
+Phát hiện khác biệt thực tế
+Luồng chính hoạt động nhất quán
+7.5 Kiểm tra cập nhật sau deploy
+# Sửa một nội dung nhỏ rồi chạy:
+git add index.html
+git commit -m "fix: clarify event description"
+git push
+# Sau khi deployment hoàn tất:
+curl -I https://USERNAME.github.io/semantic-event/
+Mở URL ở cửa sổ ẩn danh hoặc hard refresh. Nếu nội dung chưa đổi, kiểm tra commit có nằm trên main, workflow Pages đã thành công, URL đúng repository và tài nguyên không bị cache.
+8 Phân tích HTML ngữ nghĩa và cây DOM
+8.1 Kiến trúc nội dung
+Vùng
+Phần tử
+Lý do sử dụng
+Nhận diện trang
+header
+Chứa tiêu đề và thông tin mở đầu toàn site
+Điều hướng
+nav aria-label
+Tạo landmark có tên, chứa liên kết chính
+Nội dung chính
+main
+Chỉ có một vùng nội dung chính của tài liệu
+Chủ đề lớn
+section + h2
+Nhóm nội dung theo chủ đề có tiêu đề
+Nội dung độc lập
+article + h3
+Mỗi thẻ sự kiện có thể hiểu độc lập
+Thông tin bổ trợ
+aside
+Nội dung liên quan nhưng không thuộc luồng chính
+Thông tin cuối trang
+footer, address
+Bản quyền và thông tin liên hệ
+8.2 Cây DOM rút gọn
+document
+└── html[lang="vi"]
+    ├── head
+    └── body
+        ├── a.skip-link
+        ├── header.site-header
+        ├── nav.site-nav[aria-label]
+        ├── main#main-content
+        │   ├── section#about
+        │   │   └── div.card-grid
+        │   │       ├── article.event-card
+        │   │       └── article.event-card
+        │   ├── section#schedule
+        │   ├── section#register
+        │   │   └── form#registration-form
+        │   └── aside
+        └── footer.site-footer
+Trình duyệt phân tích HTML thành các node DOM. JavaScript dùng querySelector để lấy form, vùng thông báo và năm; sau đó đăng ký event listener. Khi submit hợp lệ, script chỉ thay textContent của vùng role=status và reset form, không tái tạo toàn bộ trang.
+8.3 Phân tích form
+Thành phần
+Điểm đúng
+Điểm cần chú ý
+label và input
+for khớp id; tên control rõ
+Không dùng placeholder thay label
+type và autocomplete
+email, name giúp nhập và kiểm tra
+Dữ liệu thật vẫn phải kiểm tra ở server
+fieldset và legend
+Nhóm radio có tên chung
+Chỉ dùng cho nhóm lựa chọn liên quan
+required và minlength
+Phản hồi sớm phía client
+Không phải cơ chế bảo mật
+role status aria live
+Thông báo động được công bố
+Nội dung phải ngắn và cụ thể
+submit handler
+Ngăn tải lại, minh họa FormData
+Không thực sự lưu hoặc gửi dữ liệu
+8.4 Điểm mạnh của phiên bản hiện tại
+Một h1 duy nhất và trật tự heading h1 → h2 → h3.
+Landmark rõ ràng; nav có accessible name; main có đích cho skip link.
+time có thuộc tính datetime máy đọc được.
+Đường dẫn tương đối phù hợp GitHub project site.
+JavaScript tải với defer nên DOM sẵn sàng trước khi truy vấn.
+CSS có focus-visible, responsive grid và không phụ thuộc framework.
+9 Đề xuất cải tiến theo mức ưu tiên
+Ưu tiên
+Vấn đề hoặc nhu cầu
+Cải tiến
+Cách nghiệm thu
+P0
+Form chưa gửi dữ liệu thật
+Nêu rõ đây là demo hoặc tích hợp backend dịch vụ phù hợp
+Network cho thấy request thành công; có chính sách dữ liệu
+P0
+Chỉ kiểm tra client
+Nếu có backend, kiểm tra lại mọi trường phía server
+Gửi request sai bị server từ chối
+P1
+Thông tin sự kiện còn đơn giản
+Thêm địa điểm, diễn giả, sức chứa bằng cấu trúc phù hợp
+Nội dung đủ để người dùng quyết định
+P1
+Chưa có trạng thái đang gửi và lỗi mạng
+Disable nút khi gửi, thông báo lỗi và cho thử lại
+Mô phỏng mạng chậm và offline
+P1
+Chưa có metadata chia sẻ
+Bổ sung Open Graph và icon
+Preview liên kết hiển thị đúng
+P2
+Chưa tự động kiểm tra
+Thêm workflow lint HTML và kiểm tra liên kết
+Pull request thất bại khi có lỗi
+P2
+Chưa đo hiệu năng thực tế
+Tối ưu ảnh, cache và theo dõi Core Web Vitals
+Không có ảnh quá lớn; chỉ số ổn định
+9.1 Cải tiến mã nguồn minh họa
+Nếu muốn thông báo lỗi theo trường tùy biến, cần liên kết thông báo với control bằng aria-describedby và chỉ cập nhật khi có lỗi. Không nên thêm ARIA nếu HTML native đã biểu đạt đủ ý nghĩa.
+<label for="email">Email</label>
+<input id="email" name="email" type="email"
+       aria-describedby="email-help email-error" required>
+<p id="email-help">Dùng email bạn thường xuyên kiểm tra.</p>
+<p id="email-error" class="error" aria-live="polite"></p>
+9.2 Không dùng phần tử ngữ nghĩa theo hình thức
+Không bọc mọi div bằng section; section cần chủ đề và thường cần heading.
+Không dùng article chỉ để tạo viền; article phải có ý nghĩa độc lập.
+Không đặt nav quanh mọi nhóm liên kết; dùng cho các khối điều hướng quan trọng.
+Không dùng address cho mọi địa chỉ vật lý; phần tử này biểu diễn thông tin liên hệ.
+Không thêm role trùng với ngữ nghĩa native nếu không có lý do.
+10 Xử lý lỗi thường gặp
+Hiện tượng
+Nguyên nhân thường gặp
+Cách xử lý
+404 ở URL site
+Pages chưa deploy, sai URL hoặc thiếu index.html
+Kiểm tra Settings Pages, Actions và vị trí index
+Trang có HTML nhưng mất CSS
+Dùng /css/styles.css trên project site; sai chữ hoa
+Đổi sang ./css/styles.css; kiểm tra Network
+Push bị rejected
+Remote đã có commit khác
+Clone repository hoặc pull có kiểm soát; tránh ghi đè
+Không thấy Settings Pages
+Thiếu quyền quản trị repository
+Nhờ owner cấp quyền hoặc tự tạo repo
+Thay đổi chưa xuất hiện
+Workflow đang chạy hoặc cache
+Chờ deployment; hard refresh; xem commit main
+Form không chạy
+Sai đường dẫn script hoặc lỗi selector
+Kiểm tra Network, Console và id trong DOM
+Website lộ dữ liệu
+Đưa bí mật vào repo hoặc nội dung công khai
+Thu hồi bí mật, xóa khỏi lịch sử và thiết kế lại
+11 Phiếu nghiệm thu thực hành
+Nhóm tiêu chí
+Minh chứng cần nộp
+Đạt
+Mã nguồn
+URL repository; cấu trúc tệp; ít nhất ba commit
+☐
+Semantic HTML
+Ảnh Elements hoặc cây DOM; giải thích landmark
+☐
+Form
+Video hoặc ảnh kiểm thử invalid và valid
+☐
+Triển khai
+URL HTTPS thật và ảnh Pages deployment thành công
+☐
+Kiểm thử
+Bảng WEB-01 đến WEB-07 và kết quả validator
+☐
+Phân tích
+Ít nhất ba điểm mạnh, ba vấn đề, ba cải tiến ưu tiên
+☐
+Cá nhân
+Mỗi thành viên chỉ ra commit và đóng góp của mình
+☐
+11.1 Thang tự đánh giá 10 điểm
+Nội dung
+Điểm tối đa
+HTML ngữ nghĩa, heading và DOM hợp lý
+2.0
+Form và accessibility cơ bản
+1.5
+CSS responsive và trạng thái focus
+1.0
+Git workflow và lịch sử commit
+1.5
+GitHub Pages và URL Internet hoạt động
+1.5
+Kiểm thử có minh chứng
+1.5
+Phân tích và cải tiến có ưu tiên
+1.0
+12 Câu hỏi phản tư
+1.  
+Vì sao div không phải là lựa chọn đầu tiên khi đã có phần tử semantic phù hợp?
+2.  
+Cây DOM khác mã HTML nguồn ở điểm nào sau khi JavaScript chạy?
+3.  
+Vì sao kiểm tra required trên trình duyệt không thay thế kiểm tra phía server?
+4.  
+Tại sao ./css/styles.css an toàn hơn /css/styles.css cho GitHub project site?
+5.  
+Một commit tốt cần giúp người đọc lịch sử hiểu điều gì?
+6.  
+Làm thế nào chứng minh URL đang phục vụ phiên bản commit mới nhất?
+7.  
+Cải tiến nào là P0 đối với form có dữ liệu cá nhân và vì sao?
+Tài liệu tham khảo
+1. GitHub Docs. Creating a GitHub Pages site. https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+2. GitHub Docs. Adding locally hosted code to GitHub. https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github
+3. GitHub Docs. Securing your GitHub Pages site with HTTPS. https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https
+4. WHATWG. HTML Living Standard. https://html.spec.whatwg.org/
+5. MDN Web Docs. HTML elements reference and accessibility learning materials. https://developer.mozilla.org/
+6. W3C. Nu HTML Checker. https://validator.w3.org/nu/

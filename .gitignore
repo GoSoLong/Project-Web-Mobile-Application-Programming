@@ -4,3 +4,15 @@ test-results/
 playwright-report/
 .env
 *.log
+server/data/
+web/server/data/
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+.firebase/
+firebase/data/
+*-debug.log
+.env.*.local
+.env.firebase
+firebase-export-*/
+~$*

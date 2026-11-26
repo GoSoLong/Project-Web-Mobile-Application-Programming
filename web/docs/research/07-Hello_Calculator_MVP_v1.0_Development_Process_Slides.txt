@@ -1,0 +1,281 @@
+--- PAGE 1 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+QUY TRÌNH PHÁT TRIỂN
+HELLO CALCULATOR MVP v1.0
+Mô tả MVP  Đặc tả UI  Thiết kế source  Code  Unit → → → →
+test  Local run  Git  GitHub  GitHub Pages  → → → → →
+Online test  DevTools analysis→
+HTML CSS JavaScript DevTools
+Một bài học hoàn chỉnh về quy trình phát triển Web từ ý tưởng đến 
+website chạy online.
+Tổng quan buổi học: sinh viên vừa quan sát được quy trình, vừa có thể tái hiện quy trình với một Web App thật.
+1
+--- PAGE 2 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+1. Bản đồ quy trình phát triển
+Toàn bộ chuỗi công việc được tổ chức thành 11 bước có quan hệ kế tiếp nhau.
+1 Mô tả MVP
+ 2 Đặc tả UI
+ 3 Thiết kế source
+ 4 Code
+ 5 Unit test
+6 Local run
+ 7 Git
+ 8 GitHub
+ 9 GitHub Pages
+ 10 Online test
+Nguyên tắc 
+chung
+Mỗi bước đều tạo ra đầu ra trung gian rõ ràng: mô tả -> tài liệu UI -> thiết kế source -> source code -> kết quả test -> 
+commit -> repository -> website online -> phân tích kỹ thuật.
+Quan điểm giảng dạy: không nhảy cóc vào code; mỗi bước phải có đầu ra và tiêu chí PASS trước khi chuyển bước tiếp theo.
+2
+--- PAGE 3 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+2. Mô tả MVP
+Bước đầu tiên là chốt mục tiêu, phạm vi và chức năng cốt lõi của Hello Calculator .
+Bước 1 Mô tả MVP Mô tả MVP  Đặc tả UI  Thiết kế source  ...→ → →
+Nội dung cần 
+chốt
+App là một calculator Web đơn giản dùng cho học 
+tập.
+Các chức năng cốt lõi: số 0-9, dấu ., +, -, ×, ÷, =, C, .⌫
+Có xử lý lỗi cơ bản như chia cho 0 và nhập nhiều dấu 
+thập phân.
+Có Developer / Learning Panel để quan sát Event và 
+State.
+Ưu tiên client-side, không backend, không 
+framework.
+Đầu ra của bước 
+này
+Tên sản phẩm và mục tiêu học tập.
+Phạm vi MVP và danh sách chức năng bắt buộc.
+Những gì nằm ngoài phạm vi (out of scope).
+Tiêu chí nghiệm thu ở mức chức năng.
+PASS: mô tả đủ rõ để chuyển sang đặc tả UI
+Mô tả MVP trả lời câu hỏi “làm cái gì” trước khi đi vào “hiển thị như thế nào” và “cài đặt ra sao”.
+3
+--- PAGE 4 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+3. Đặc tả UI
+Từ mô tả MVP , ta chuyển sang xác định wireframe, thành phần giao diện và hành vi hiển thị.
+Bước 2 Đặc tả UI Mô tả MVP  Đặc tả UI  Thiết kế source  ...→ → →
+Các quyết định UI 
+chính
+Bố cục một cột, trung tâm là Calculator Card.
+Display gồm expression và main display.
+Keypad dùng CSS Grid 4 cột.
+Learning Panel hiển thị Event, Value, currentInput, 
+firstOperand, operator , waitingForOperand.
+Responsive đến khoảng 320 px, tránh tràn ngang.
+Accessibility cơ bản: button semantic, focus rõ, keyboard-
+friendly.
+Đặc tả UI là cầu nối quan trọng giữa ý tưởng sản phẩm và cấu trúc source; nó giảm việc code tùy hứng.
+4
+--- PAGE 5 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+4. Thiết kế source
+Thiết kế source giúp chia tách trách nhiệm, từ đó code dễ đọc, dễ test và dễ bảo trì.
+Bước 3 Thiết kế source Mô tả MVP  Đặc tả UI  Thiết kế source  Code  ...→ → → →
+hel l o-cal cul ator-m vp-v1. 0/
+├── i ndex. htm l
+├── css/
+│   └── styl e. css
+├── j s/
+│   ├── cal cul ator . j s
+│   └── app. j s
+├── docs/
+│   ├── DEPLOY_GITHUB_PAGES. m d
+│   └── TEST_CASES. m d
+└── tests/
+    └── m odel _test. m j s
+Ý nghĩa của từng 
+phần
+index.html: cấu trúc giao diện và hook DOM.
+style.css: layout, responsive, visual states.
+calculator .js: state + logic tính toán (pure logic).
+app.js: event listeners + render + DOM update.
+tests/: kiểm thử logic độc lập với trình duyệt.
+docs/: hướng dẫn deploy và test acceptance.
+PASS: source structure đủ rõ để bắt đầu code
+Thiết kế source biến “giao diện cần làm” thành “cấu trúc project cụ thể”, tạo nền cho việc hiện thực hóa.
+5
+--- PAGE 6 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+5. Code
+Ở bước này, thiết kế được chuyển thành HTML, CSS và JavaScript chạy được.
+Bước 4 Code ...  Thiết kế source  Code  Unit test  ...→ → → →
+Cần hiện thực những 
+gì?
+HTML: header , display, keypad, learning panel.
+CSS: card, grid, spacing, hover/focus, responsive.
+JavaScript: state, inputNumber , inputDecimal, 
+chooseOperator , backspace, clear , calculate, render .
+Bàn phím: 0-9, ., +, -, /, *, Enter , Backspace, Escape.
+button. addEventLi stener( "cl i ck",  handl eButtonCl i ck)
+functi on render( )  {
+  di spl ay. textContent = state. currentInput;
+}
+Code không phải bước “viết cho xong”, mà là bước hiện thực hóa trung thực những gì đã được chốt ở UI và source design.
+6
+--- PAGE 7 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+6. Unit test
+Logic calculator nên được kiểm tra độc lập trước khi phụ thuộc vào trình duyệt.
+Bước 5 Unit test ...  Code  Unit test  Local run  ...→ → → →
+Nhóm test chính
+Phép cộng, trừ, nhân, chia.
+Số thập phân.
+Chia cho 0 -> Error .
+Nhập nhiều dấu thập phân -> bỏ qua.
+Đổi operator liên tiếp.
+Nhập số sau khi đã bấm =.
+node tests/m odel _test. m j s
+PASS:  12 cal cul ator m odel  tests
+Giá trị sư phạm
+Tách lỗi logic khỏi lỗi giao diện.
+Tăng niềm tin trước khi chạy local và deploy.
+Giúp sinh viên hiểu khái niệm “pure function”.
+Tạo thói quen xác minh bằng test thay vì đoán cảm 
+tính.
+PASS: logic cốt lõi hoạt động đúng
+Unit test xác nhận “logic có đúng không” trước khi kiểm tra “giao diện có đẹp và dùng được không”.
+7
+--- PAGE 8 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+7. Local run
+Sau unit test, ứng dụng được chạy qua HTTP server để kiểm tra như một website thực thụ.
+Bước 6 Local run ...  Unit test  Local run  Git  ...→ → → →
+cd hel l o-cal cul ator-m vp-v1. 0
+python3 -m  http. server 8080 --bi nd 0. 0. 0. 0
+# Truy cập
+http: //l ocal host: 8080
+PASS tại bước local 
+run
+Mở được trên máy cục bộ, calculator tương tác 
+đúng, không lỗi đỏ rõ ràng trong console.
+Local run giúp sinh viên thấy rõ website cần HTTP server, đồng thời tạo cơ hội kiểm tra nhanh trước khi đưa vào Git/GitHub.
+8
+--- PAGE 9 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+8. Git
+Git quản lý phiên bản, tạo checkpoint và hỗ trợ quy trình phát triển có kiểm soát.
+Bước 7 Git ...  Local run  Git  GitHub  ...→ → → →
+gi t i ni t
+gi t add .
+gi t com m i t -m  "Ini ti al  Hel l o Cal cul ator M VP v1. 0"
+gi t status
+gi t l og --onel i ne -1
+PASS ở bước 
+Git
+Working tree clean, commit đầu tiên đã được tạo và 
+có thể truy vết bằng git log.
+Vì sao cần Git?
+Ghi lại lịch sử thay đổi có ý nghĩa.
+Khôi phục phiên bản khi có lỗi.
+Tạo nền tảng để đồng bộ với GitHub.
+Giúp sinh viên học tư duy incremental development.
+Git là cầu nối giữa phát triển cá nhân trên máy và phát triển/công bố mã nguồn ở mức repository.
+9
+--- PAGE 10 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+9. GitHub
+GitHub lưu trữ repository, đồng bộ source và chuẩn bị cho bước triển khai Pages.
+Bước 8 GitHub ...  Git  GitHub  GitHub Pages  ...→ → → →
+gi t rem ote add ori gi n https: //gi thub. com /USERNAM E/hel l o-
+cal cul ator-m vp-v1. gi t
+gi t push -u ori gi n m ai n
+PASS ở bước 
+GitHub
+Repository online hiển thị index.html, css/, js/, docs/, 
+tests/ và branch main đã được push thành công.
+Khai thác GitHub trong 
+dạy học
+Chia sẻ source cho giảng viên / bạn học.
+Dùng như portfolio học tập.
+Theo dõi commit và tiến độ.
+Làm nền cho GitHub Pages.
+GitHub biến source local thành một tài sản số có thể lưu trữ, chia sẻ, theo dõi và triển khai.
+10
+--- PAGE 11 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+10. GitHub Pages
+Từ repository mã nguồn đến website tĩnh có URL thật trên Internet.
+Bước 9 GitHub Pages ...  GitHub  GitHub Pages  Online test  ...→ → → →
+Thiết lập Pages
+Repository -> Settings -> Pages.
+Source: Deploy from a branch.
+Branch: main.
+Folder: /(root).
+Save và chờ deploy.
+PASS: “Your site is live” xuất hiện
+URL ví dụ
+https: //et4711hust-seee. gi thub. i o/hel l o-cal cul ator-m vp-v1/
+Ý nghĩa
+Sinh viên nhìn thấy rõ mối liên hệ giữa source code, 
+repository và website thật chạy trên Internet.
+GitHub Pages là điểm chuyển từ “code trên máy” sang “ứng dụng có thể truy cập công khai trên Internet”.
+11
+--- PAGE 12 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+11. Online test
+Website đã online phải được kiểm thử như một sản phẩm thật trên nhiều thiết bị và mạng truy cập.
+Bước 10 Online test ...  GitHub Pages  Online test  DevTools analysis→ → →
+Checklist online 
+test
+Mở URL bằng laptop/desktop qua Internet.
+Mở URL bằng smartphone (Wi-Fi hoặc 4G/5G).
+Thực hiện các test chức năng T01-T06.
+Kiểm tra responsive, đặc biệt L06 ở khoảng 320 px.
+Xác nhận Learning Panel và keypad hoạt động bình 
+thường.
+Điều kiện PASS
+URL truy cập được ổn định.
+Không có chức năng cốt lõi bị hỏng.
+Không tràn ngang trên thiết bị nhỏ.
+Giao diện và logic đồng nhất với bản local.
+PASS: website hoạt động tốt qua Internet
+Online test xác nhận ứng dụng không chỉ chạy “trên máy mình”, mà còn hoạt động trong bối cảnh sử dụng thực tế.
+12
+--- PAGE 13 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+12. DevTools analysis
+Bước cuối cùng là dùng DevTools để quan sát, giải thích và tối ưu website ở mức kỹ thuật.
+Bước 11 DevTools analysis Mô tả MVP  ...  Online test  DevTools analysis→ → →
+Nội dung phân 
+tích
+Elements: xác định DOM tree và vùng giao diện.
+Console: xem lỗi JavaScript / log.
+Responsive Mode: kiểm tra L06 ở 320 px.
+Network: hiểu tải tài nguyên cơ bản.
+Event / State: giải thích vì sao UI thay đổi sau thao 
+tác.
+Giá trị học tập
+Biến “trang web đang chạy” thành đối tượng có thể 
+quan sát.
+Giúp sinh viên nối lý thuyết với hành vi thật của trình 
+duyệt.
+Tạo nền cho debug và tối ưu về sau.
+PASS: giải thích được DOM, Event, State và lỗi
+DevTools không chỉ để sửa lỗi; đây còn là công cụ quan sát và học bản chất của Web App ở mức trình duyệt.
+13
+--- PAGE 14 ---
+HELLO CALCULATOR MVP v1.0 | QUY TRÌNH PHÁT TRIỂN ET4711 | Web Programming
+13. Tổng kết quy trình và đầu ra
+Khi hoàn thành chuỗi bước, sinh viên có cả sản phẩm chạy được và một quy trình phát triển có thể lặp lại.
+Đầu ra chính
+Web Calculator chạy được UI và source có cấu trúc rõ 
+ràng Có unit test và test checklist Website được triển khai bằng 
+GitHub Pages Biết phân tích bằng DevTools
+Thông điệp chính
+Một ứng dụng nhỏ như Hello Calculator đủ để minh họa 
+gần như trọn vẹn vòng đời phát triển Web cơ bản: từ ý 
+tưởng, thiết kế, hiện thực, kiểm thử đến triển khai và 
+phân tích.
+Gợi ý hoạt động cuối 
+buổi
+Yêu cầu sinh viên trình bày lại 11 bước bằng lời của mình.
+Cho sinh viên kiểm tra chéo URL GitHub Pages của nhau.
+Dùng DevTools để chỉ ra ít nhất 3 quan sát kỹ thuật.
+Bài học kết thúc khi sinh viên vừa có sản phẩm, vừa có ngôn ngữ và quy trình để mô tả cách sản phẩm được tạo ra.
+14

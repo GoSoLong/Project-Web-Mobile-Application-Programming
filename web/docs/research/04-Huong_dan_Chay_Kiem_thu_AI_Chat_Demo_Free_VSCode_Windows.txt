@@ -1,0 +1,151 @@
+--- PAGE 1 ---
+AI Chat Web App – Demo Free   |   Hướng dẫn Windows & VS Code
+HƯỚNG DẪN CHẠY & KIỂM THỬ
+AI CHAT WEB APP – DEMO FREE
+Windows 10/11 • Visual Studio Code • React + Vite • Node.js + Express
+Phiên bản tài liệu: 1.0  |  Đối chiếu theo mã nguồn AI_Chat_Web_App_Demo_Free.zip  |  09/10/2026
+1. Mục tiêu và kết quả mong đợi
+Tài liệu giúp lập trình viên dựng và vận hành bản Demo Free trên máy Windows, xác nhận các chức năng 
+chatbot, kiểm thử tự động và xử lý lỗi thường gặp. Demo trả lời theo kịch bản cố định và giả lập truyền dữ 
+liệu từng phần (streaming); không phải mô hình AI suy luận thực.
+ Chạy frontend tại http://localhost:5173 và backend tại http://localhost:3001.
+ Dùng chế độ “Demo miễn phí” mà không cần OPENAI_API_KEY và không tiêu thụ OpenAI credits.
+ Thực hiện được kiểm thử tương tác, lưu hội thoại và các lệnh npm test / npm run build.
+2. Chuẩn bị trên Windows
+Thành phần Yêu cầu / đường dẫn
+Windows Windows 10 hoặc 11
+Node.js và npm Node.js 22.12 trở lên; 
+https://nodejs.org/en/download
+Visual Studio Code https://code.visualstudio.com/download
+Mã nguồn AI_Chat_Web_App_Demo_Free.zip đã cung cấp
+Sau khi cài Node.js, đóng và mở lại VS Code để làm mới PATH. Mở Terminal > New Terminal và chạy:
+node -v
+npm -v
+Nếu không hiện phiên bản, xem mục 10. Không chạy PowerShell với quyền Administrator nếu không cần 
+thiết.
+3. Mở mã nguồn trong VS Code
+ Giải nén ZIP, ví dụ tại D:\Projects\chatgpt-node-react.
+ Trong VS Code chọn File > Open Folder > chọn thư mục chatgpt-node-react chứa package.json ở gốc.
+ Mở Explorer bên trái để xem thư mục client, server, package.json và README.md.
+ Chọn Terminal > New Terminal (PowerShell hoặc Command Prompt).
+cd D:\Projects\chatgpt-node-react
+dir package.json
+Nếu PowerShell không tìm thấy package.json, bạn đang ở sai thư mục. Dùng File > Open Folder mở đúng 
+thư mục chứa package.json gốc.
+--- PAGE 2 ---
+AI Chat Web App – Demo Free   |   Hướng dẫn Windows & VS Code
+4. Cài đặt dependencies
+npm install
+npm run install:all
+Lệnh đầu cài dependencies ở root (công cụ chạy đồng thời); lệnh sau cài gói cho server và client. Lần đầu 
+phải có Internet để tải thư viện. Không cần cài database.
+5. Tạo cấu hình chế độ Demo
+Nếu chưa có file server/.env, tạo bằng PowerShell:
+Copy-Item server/.env.example server/.env
+Nếu file đã tồn tại, giữ file và kiểm tra nội dung; tránh ghi đè API key đang dùng. Cấu hình tối thiểu:
+AI_MODE=demo
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-5.4-mini
+PORT=3001
+CLIENT_ORIGIN=http://localhost:5173
+Ở chế độ Demo, OPENAI_API_KEY để trống là đúng. Không chia sẻ hoặc commit file .env. Chế độ OpenAI thật 
+chỉ là tùy chọn và sẽ cần key, quyền truy cập model cùng credits.
+6. Khởi động và xác nhận dịch vụ
+npm run dev
+Giữ Terminal này mở: root script chạy đồng thời Vite frontend và Express backend. Truy cập 
+http://localhost:5173; kiểm tra API bằng http://localhost:3001/api/health. Trạng thái health có thể cho biết 
+chế độ và cấu hình; không dùng nó để kết luận OpenAI đã được thanh toán.
+Trên giao diện, chọn “Demo miễn phí” trong dropdown phía trên. Lựa chọn được lưu trong localStorage, vì 
+vậy nếu máy từng chọn “OpenAI thật”, hãy chuyển lại Demo.
+7. Kịch bản kiểm thử thủ công (UAT)
+ID Các bước thực hiện Kết quả mong đợi
+TC01 Mở localhost:5173 Trang AI Chat hiển thị, không lỗi 
+trắng trang
+TC02 Chọn Demo miễn phí; gửi “Xin 
+chào”
+Nhận nội dung mẫu có nhãn 
+[DEMO AI]
+TC03 Gửi “React là gì?” Chữ xuất hiện dần; không cần 
+API key
+TC04 Nhấn Dừng khi đang streaming Phản hồi dừng; UI có thể gửi tiếp
+TC05 Tạo cuộc hội thoại mới Có hội thoại mới và sidebar cập 
+nhật
+TC06 Chuyển giữa hai hội thoại Nội dung đúng với hội thoại được 
+chọn
+TC07 Đổi tên và xóa hội thoại Tiêu đề đổi, hội thoại bị xóa khỏi 
+danh sách
+--- PAGE 3 ---
+AI Chat Web App – Demo Free   |   Hướng dẫn Windows & VS Code
+TC08 Tải lại trang (F5), mở lại chat Lịch sử đã lưu còn tồn tại trong 
+JSON store
+TC09 Chọn OpenAI thật khi không có 
+API key
+Có thông báo cấu hình lỗi; Demo 
+vẫn dùng được
+TC10 Đóng Terminal backend rồi thử 
+chat
+Lỗi mạng được hiển thị, không 
+treo giao diện
+Chú ý: hủy stream có thể lưu phần phản hồi đã tạo; kiểm tra kết quả thực tế thay vì kỳ vọng mọi lần hủy 
+đều xóa nội dung.
+8. Kiểm thử tự động và build
+Mở Terminal thứ hai tại thư mục gốc (Terminal > New Terminal):
+npm test
+npm run build
+npm test chạy kiểm thử Node.js ở server (bao gồm logic Demo/stream/hủy và JSON store). npm run build 
+đóng gói frontend và tạo thư mục client/dist khi thành công. Đây không phải bộ kiểm thử end-to-end; các 
+bài UAT ở mục 7 vẫn cần thực hiện.
+9. Kiểm thử API tùy chọn bằng PowerShell
+Kiểm tra health (server phải đang chạy):
+Invoke-RestMethod http://localhost:3001/api/health
+Tạo hội thoại và đọc danh sách:
+$chat = Invoke-RestMethod -Method Post -Uri http://localhost:3001/api/chats
+$chat.id
+Invoke-RestMethod http://localhost:3001/api/chats
+Có thể gửi POST /api/chats/{id}/messages với body JSON {"message":"React là gì?","mode":"demo"}; endpoint 
+trả các dòng NDJSON start, delta, error, done. Để quan sát stream trực tiếp, ưu tiên giao diện web hoặc 
+curl.exe (không dùng alias curl của PowerShell).
+10. Khắc phục lỗi thường gặp
+Hiện tượng Nguyên nhân / cách xử lý
+node/npm không được nhận diện Cài Node.js 22.12+, khởi động lại VS Code; kiểm tra 
+node -v
+npm.ps1 bị chặn Dùng npm.cmd install / npm.cmd run dev hoặc đổi 
+Terminal mặc định sang Command Prompt
+Cannot find package.json Mở Terminal đúng thư mục gốc chứa package.json
+EADDRINUSE: 3001 hoặc 5173 Dừng phiên server cũ bằng Ctrl+C; kiểm tra netstat 
+-ano | findstr :3001
+Failed to fetch / NetworkError Kiểm tra npm run dev còn chạy; mở /api/health; 
+kiểm tra firewall/proxy
+Báo hết OpenAI credits Đổi dropdown về Demo miễn phí; kiểm tra 
+AI_MODE=demo nếu muốn mặc định
+--- PAGE 4 ---
+AI Chat Web App – Demo Free   |   Hướng dẫn Windows & VS Code
+Đã chọn Demo nhưng vẫn báo OpenAI Tải lại trang; chọn đúng Demo; kiểm tra 
+localStorage hoặc mở tab ẩn danh
+Dữ liệu chat không còn Kiểm tra server/data/chats.json, quyền ghi của thư 
+mục và việc chạy đúng một server
+npm run build thất bại Đọc dòng lỗi đầu tiên; kiểm tra node -v, npm install 
+và npm run install:all
+11. Cấu trúc mã nguồn liên quan
+Đường dẫn Vai trò
+client/src/App.jsx React UI, chọn chế độ, danh sách chat và 
+AbortController
+client/src/api.js REST API và đọc streaming NDJSON
+server/src/index.js Các endpoint, phân nhánh demo/openai, ghi lịch sử
+server/src/demo.js Phản hồi theo kịch bản, streaming giả lập
+server/src/demo.test.js Test Demo AI và hủy stream
+server/src/store.js Đọc / ghi JSON tuần tự
+server/src/store.test.js Kiểm thử JSON store
+server/data/chats.json Dữ liệu hội thoại được tạo khi chạy
+12. Checklist bàn giao và giới hạn triển khai
+ [ ] Node.js / npm hoạt động; VS Code mở đúng thư mục.
+ [ ] npm install và npm run install:all hoàn tất.
+ [ ] server/.env có AI_MODE=demo và OPENAI_API_KEY để trống.
+ [ ] npm run dev chạy; mở được frontend và health API.
+ [ ] TC01–TC10 đã được ghi kết quả PASS/FAIL.
+ [ ] npm test và npm run build hoàn tất; lưu log nếu thất bại.
+Giới hạn: phiên bản này là demo chạy local một người dùng; lưu trữ JSON chỉ phù hợp một tiến trình server, 
+chưa có xác thực/phân quyền. Trước khi public production cần database, login, HTTPS, quản lý secrets, rate 
+limit theo người dùng, monitoring và kiểm soát chi phí AI.
+Nguồn đối chiếu: README.md, package.json, server/.env.example và các file nguồn trong 
+AI_Chat_Web_App_Demo_Free.zip.
