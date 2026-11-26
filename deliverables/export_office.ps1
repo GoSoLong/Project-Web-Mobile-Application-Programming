@@ -7,8 +7,7 @@ $deck = $null
 try {
     $word = New-Object -ComObject Word.Application
     $word.Visible = $false
-    $word.DisplayAlerts = 0
-    $wordDoc = $word.Documents.Open((Join-Path $taskDir 'JourneyLink_Bao_cao_phan_tich_2026-11-26.docx'))
+    $wordDoc = $word.Documents.Open((Join-Path $taskDir 'JourneyLink_Bao_cao_phan_tich_2026-11-26.docx'),$false,$true)
     $wordDoc.ExportAsFixedFormat((Join-Path $taskDir 'JourneyLink_Bao_cao_phan_tich_2026-11-26.pdf'),17)
     $pages = $wordDoc.ComputeStatistics(2)
     Write-Output "Word pages: $pages"

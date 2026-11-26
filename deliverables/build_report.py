@@ -74,13 +74,13 @@ for name in ['firebase-web-live','production-overview','production-replay','prod
 
 doc=Document(); sec=doc.sections[0]
 sec.page_height=Cm(29.7); sec.page_width=Cm(21)
-sec.top_margin=Cm(2); sec.bottom_margin=Cm(1.8); sec.left_margin=Cm(2.25); sec.right_margin=Cm(1.9)
-normal=doc.styles['Normal']; normal.font.name='Arial'; normal.font.size=Pt(10.5); normal.font.color.rgb=RGBColor.from_string(INK)
-normal.paragraph_format.space_after=Pt(5); normal.paragraph_format.line_spacing=1.08
+sec.top_margin=Cm(1.8); sec.bottom_margin=Cm(1.6); sec.left_margin=Cm(2.25); sec.right_margin=Cm(1.9)
+normal=doc.styles['Normal']; normal.font.name='Arial'; normal.font.size=Pt(10); normal.font.color.rgb=RGBColor.from_string(INK)
+normal.paragraph_format.space_after=Pt(4); normal.paragraph_format.line_spacing=1.05
 doc.styles['Caption'].font.color.rgb=RGBColor.from_string(MUTED)
 for hn,size in [('Title',34),('Heading 1',21),('Heading 2',14),('Heading 3',11)]:
     st=doc.styles[hn]; st.font.name='Arial'; st.font.size=Pt(size); st.font.color.rgb=RGBColor.from_string(TEAL if hn!='Title' else NAVY)
-    st.paragraph_format.space_before=Pt(12); st.paragraph_format.space_after=Pt(8)
+    st.paragraph_format.space_before=Pt(9); st.paragraph_format.space_after=Pt(6)
 sec.header.paragraphs[0].text='JOURNEYLINK     /     BÁO CÁO PHÂN TÍCH DỰ ÁN'
 sec.header.paragraphs[0].style=doc.styles['Caption']
 foot=sec.footer.paragraphs[0]; foot.text='Hiện trạng 26/11/2026  •  JourneyLink                                         '
@@ -95,10 +95,10 @@ def table(headers,rows,widths=None):
     for row in t.rows:
         for c in row.cells:
             for para in c.paragraphs:
-                para.paragraph_format.space_after=Pt(3)
-                para.paragraph_format.space_before=Pt(2)
+                para.paragraph_format.space_after=Pt(2)
+                para.paragraph_format.space_before=Pt(1)
                 para.paragraph_format.line_spacing=1.03
-                for r in para.runs: r.font.size=Pt(9)
+                for r in para.runs: r.font.size=Pt(8.5)
     for idx,row in enumerate(t.rows):
         if idx:
             for cell in row.cells:
@@ -190,7 +190,7 @@ table(['Phạm vi','Dữ liệu được phép','Quy tắc'],[
  ('Vị trí trực tiếp','Vị trí hiện tại và trạng thái cập nhật','Không đồng nghĩa được nhận tên chuyến, điểm đến hoặc toàn bộ tuyến.'),
  ('Tuyến chuyến hiện tại','Phần tuyến đã ghi của liveJourneyIds được cấp','Gắn đúng ID chuyến; không tự cấp chuyến tương lai.'),
  ('Lịch sử','Một/nhiều chuyến hoàn thành, hoặc toàn bộ lịch sử','Cần quyền history; scope toàn bộ có thể bao gồm các chuyến hoàn thành sau này.')])
-pic(flow,'Hình 3.1. Vòng đời lời mời; hết hạn được suy ra từ thời gian.')
+pic(flow,'Hình 3.1. Vòng đời lời mời; hết hạn được suy ra từ thời gian.',5)
 h('3.3. Bất biến nghiệp vụ')
 for s in ['Quyền có hướng owner → viewer; quyền chiều ngược lại hoàn toàn độc lập.', 'Pending, revoked hoặc hết hạn không cấp quyền xem; expiresAt ≤ now là không còn hiệu lực.', 'Chủ không tự chấp nhận lời mời thay người nhận; người nhận không tự mở rộng quyền.', 'Pause chia sẻ live khác pause ghi GPS: thao tác đầu giới hạn người xem, thao tác sau ngừng lấy mẫu.', 'Live không tự chuyển thành history khi chuyến kết thúc; export kiểm tra lại quyền ở máy chủ.', 'Một tài khoản có tối đa một chuyến đang diễn ra; kết thúc cần ít nhất hai mẫu GPS.']: p(s,'List Bullet')
 h('3.4. Yêu cầu phi chức năng')
@@ -213,7 +213,7 @@ h('4.3. Đánh đổi kiến trúc')
 p('Ba adapter giúp trình diễn offline ở chế độ mẫu và tăng dần độ thực của hệ thống. Đổi lại, người vận hành phải chọn đúng chế độ, origin và tài khoản. Hai backend không tự đồng bộ dù dùng cùng email. Polling đơn giản để triển khai và kiểm thử, nhưng tạo lưu lượng định kỳ; snapshot toàn cục và revision dùng chung có thể gây tranh chấp khi tải tăng.')
 
 chapter('5. Mô hình dữ liệu và giao tiếp API')
-pic(erd,'Hình 5.1. Mô hình logic; chunk và receipt là chi tiết lưu trữ Firebase.')
+pic(erd,'Hình 5.1. Mô hình logic; chunk và receipt là chi tiết lưu trữ Firebase.',5)
 h('5.1. Các thực thể cốt lõi')
 table(['Thực thể','Thông tin và ràng buộc'],[
  ('User','id, name, email, circle, pauseLive; nhãn circle không tương đương quản trị nhóm đầy đủ.'),
@@ -236,7 +236,7 @@ table(['Nhóm','SQLite','Firebase'],[
 p('Các lệnh chính gồm profile, invite, grant, notification, sos, journey-start, journey-points, journey-pause, journey-resume và journey-finish. Actor lấy từ session hoặc token; không dùng ownerId do client tự khai để quyết định quyền. Snapshot được projection trước khi gửi về, thay vì chỉ giấu bằng giao diện.')
 
 chapter('6. Thu nhận GPS, đồng bộ và thuật toán')
-pic(gps,'Hình 6.1. Dòng dữ liệu GPS và nguyên tắc chỉ xóa sau ACK.')
+pic(gps,'Hình 6.1. Dòng dữ liệu GPS và nguyên tắc chỉ xóa sau ACK.',4.8)
 h('6.1. Thu nhận và lifecycle')
 p('Mobile đăng ký watchPositionAsync với độ chính xác High, timeInterval khoảng 5 giây và distanceInterval bằng 0. Nhịp thực tế phụ thuộc thiết bị/hệ điều hành; không cam kết đúng 5 giây. Bộ điều phối Mobile đồng bộ khoảng 4 giây, Web tài khoản khoảng 2 giây. Đây là các nhịp cấu hình, không phải phép đo độ trễ đầu cuối.')
 p('Expo Go chỉ ghi foreground. Khi ứng dụng ra nền, quá trình ghi được tạm dừng và giữ chuyến; khi trở lại, người dùng bấm tiếp tục. Outbox khôi phục chuyến đang recording thành paused sau restart, không tự bật GPS. Tạo chuyến mới cần kết nối để server cấp ID; sau đó có thể xếp hàng điểm, pause/resume/finish khi offline. Đăng xuất bị chặn khi còn chuyến chưa kết thúc hoặc chưa đồng bộ.')
@@ -252,7 +252,7 @@ table(['Chỉ số / thuật toán','Cách tính hiện tại','Giới hạn'],[
  ('Replay','Nội suy theo timestamp trong cùng segment, giữ trạng thái dừng, clamp đầu/cuối.','Không nội suy một tuyến giả qua gap.'),
  ('Analytics','Chỉ completed có quyền history; nhóm ngày UTC+7, điền ngày 0 và so kỳ liền trước.','Không đại diện dữ liệu toàn hệ thống nếu quyền người xem bị giới hạn.')])
 h('6.4. Geometry mẫu và dữ liệu thiết bị')
-p('Ba tuyến mẫu Hà Nội dùng geometry OSRM/OpenStreetMap đã đóng gói trong road-routes.json, giữ các đỉnh góc rẽ và chia đoạn tối đa 12 m. Đây là dữ liệu mô phỏng bám đường, không chứng minh GPS thiết bị đã được map matching. Dữ liệu device hiện nối các mẫu thực nhận. Accuracy > 1.000 m bị loại; ngưỡng này chỉ là kiểm tra đầu vào cơ bản, chưa đủ bảo đảm chất lượng đường đi.')
+p('Ba tuyến mẫu Hà Nội lấy geometry OSRM/OpenStreetMap đóng gói trong road-routes.json, giữ góc rẽ và chia đoạn tối đa 12 m. Dữ liệu device nối mẫu GPS, chưa map matching hoặc lọc nhiễu thực địa. Loại accuracy > 1.000 m chỉ là bước kiểm tra đầu vào, chưa bảo đảm độ chính xác tuyến.')
 
 chapter('7. Giao diện và trải nghiệm sử dụng')
 h('7.1. Tổ chức thông tin')
